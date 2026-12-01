@@ -13,6 +13,8 @@ metadata:
 
 Build the page a client would be glad to pay for: it looks finished, it is clearly about this subject, it tells the truth, and anyone can use it. Work in this order, because the order is what the evidence supports: pick a look and write real content first, polish what you see in screenshots, then fix the accessibility and honesty floor without undoing the look. Rules lists do not make pages beautiful; looking at the page and fixing the biggest visible gap does.
 
+For one page, the steps below are the whole process. For a product with several screens or flows (a booking system, a member area, an app), run the stages in [references/process.md](references/process.md) (discover, define, structure, wireframe, visual design, prototype, validate, deliver); the steps below are how each screen is built inside them.
+
 ## Contents
 
 - [The tool](#the-tool)
@@ -51,11 +53,13 @@ Done when: DESIGN.md names the look and says why it fits this subject.
 
 ### 3. Draft the page fast
 
-1. Link `assets/base.css` (copy it into the project), then `look.css`, then the page's own stylesheet. Add the look's font link from [references/fonts.md](references/fonts.md). Plain HTML and CSS unless the project already has a framework or the brief needs behaviour; a form posts to a named setting or shows what happens next, and a server is added only when the brief or the project needs one.
-2. Structure the page for its job using [references/page-types.md](references/page-types.md): a page that persuades, a form people must complete, a tool people operate, a page people read. Then read only the modules this page needs, at most three: [forms.md](references/forms.md) for a form, [tools.md](references/tools.md) for a tool or dashboard, [chinese.md](references/chinese.md) for a Chinese page, older visitors or WeChat, [craft.md](references/craft.md) for images, speed and motion.
-3. Write the real content from the facts: real names, times, prices, places, steps. Never invent a missing fact. Write around it where the page can do without it; show a placeholder (`<span class="placeholder">电话：待店主提供</span>`) only where visitors need that fact, such as how to contact or find the place, and keep placeholders out of the first screen and off the main action. List every missing fact in your reply.
-4. Put the subject's real thing in the first screen: a photograph the owner supplied, the timetable itself, the price list, or a drawn object from the subject's world (a bread tag tied with string, a seed packet, a pottery glaze tile, a tram route line), drawn in inline SVG in the look's colours. Every section shows something real; an icon in a tile is not content.
-5. Use the base classes: `band` sections in two or three grounds (`band--alt`, `band--accent`, `band--inverse`), `container`, `split`, `grid`, `stack`, `cluster`, `card` for objects only, `facts`, `list-divided`, `btn`, `field`, `choice`, `error-summary`. One icon family, drawn inline: Lucide (ISC) by default.
+1. Read [references/laws.md](references/laws.md) once: the design laws (Fitts, Hick, Gestalt, working memory, peak–end and the rest) as things to do on the page and to see on the stills.
+2. Start from the closest page in [templates/](templates/README.md) (landing, booking, sign-up, dashboard, price list, article, plans): each is accessible, works on a phone and has its states and behaviour built in. Copy it with `prototype.js`, keep its structure and attributes, and replace every line of its sample. Without a close template, start from the base classes.
+3. Link `assets/base.css` (copy it into the project), then `look.css`, then the page's own stylesheet. Add the look's font link from [references/fonts.md](references/fonts.md). Plain HTML and CSS unless the project already has a framework or the brief needs behaviour; a form posts to a named setting or shows what happens next, and a server is added only when the brief or the project needs one.
+4. Structure the page for its job using [references/page-types.md](references/page-types.md): a page that persuades, a form people must complete, a tool people operate, a page people read. Then read only the modules this page needs, at most three: [forms.md](references/forms.md) for a form, [tools.md](references/tools.md) for a tool or dashboard, [chinese.md](references/chinese.md) for a Chinese page, older visitors or WeChat, [craft.md](references/craft.md) for images, speed and motion.
+5. Write the real content from the facts: real names, times, prices, places, steps. Never invent a missing fact. Write around it where the page can do without it; show a placeholder (`<span class="placeholder">电话：待店主提供</span>`) only where visitors need that fact, such as how to contact or find the place, and keep placeholders out of the first screen and off the main action. List every missing fact in your reply.
+6. Put the subject's real thing in the first screen: a photograph the owner supplied, the timetable itself, the price list, or a drawn object from the subject's world (a bread tag tied with string, a seed packet, a pottery glaze tile, a tram route line), drawn in inline SVG in the look's colours. Every section shows something real; an icon in a tile is not content.
+7. Use the base classes: `band` sections in two or three grounds (`band--alt`, `band--accent`, `band--inverse`), `container`, `split`, `grid`, `stack`, `cluster`, `card` for objects only, `facts`, `list-divided`, `steps`, `stats`, `chips`, `price-list`, `review-list`, `btn`, `field`, `choice`, `error-summary`. One icon family, drawn inline: Lucide (ISC) by default.
 
 Done when: every section has real content, and the page opens without errors.
 
@@ -137,7 +141,10 @@ uie lint
 | [looks/README.md](looks/README.md) | in step 2: the ten looks, what each fits, its signature moves |
 | `looks/<id>.css`, `looks/<id>.DESIGN.md` | in steps 2 and 3: the chosen look's tokens and design file |
 | [assets/base.css](assets/base.css) | in step 3: the classes the page is built from |
+| [references/laws.md](references/laws.md) | in step 3, once: the design laws as page actions and checks |
+| [templates/README.md](templates/README.md) | in step 3: which template to start from and how to adapt it |
 | [references/page-types.md](references/page-types.md) | in step 3: how to structure each kind of page |
+| [references/process.md](references/process.md) | for a product with several screens or flows: the stages from discovery to hand-over |
 | [references/fonts.md](references/fonts.md) | in step 3: font links, Chinese fonts and licences |
 | [forms.md](references/forms.md), [tools.md](references/tools.md), [chinese.md](references/chinese.md), [craft.md](references/craft.md) | in step 3, only those the page needs |
 | [references/critic.md](references/critic.md) | never yourself: it is the brief for the subagent in step 7 |

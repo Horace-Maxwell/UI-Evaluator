@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a taster class: Riverside Clay (sample)</title>
+  <meta name="description" content="Sample booking flow: choose a date, give your details, check your answers, get a reference.">
+  <!-- Template: booking (Complete). One question group per step, a check-your-answers step, a reference at the end. -->
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" id="look" href="../looks/product-clean.css">
+  <style>
+    main { padding-block: var(--space-7) var(--space-9); }
+    .flow { display: flex; flex-direction: column; gap: var(--space-6); }
+    .progress { color: var(--ink-2); font-weight: var(--weight-strong); }
+    .progress-bar { height: 6px; border-radius: var(--radius-pill); background: var(--surface-3); overflow: hidden; }
+    .progress-bar span { display: block; height: 100%; transform-origin: left; transform: scaleX(var(--done, 0.333)); background: var(--primary); transition: transform var(--dur) var(--ease); }
+    @media (prefers-reduced-motion: reduce) { .progress-bar span { transition: none; } }
+    .slot-detail { display: block; color: var(--ink-2); }
+    .choice[data-full] { opacity: 0.6; cursor: not-allowed; }
+    .counts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 30rem) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .counts .choice { justify-content: center; }
+    .summary-box { padding: var(--space-5); border-radius: var(--radius-md); background: var(--surface-2); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .back { align-self: flex-start; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sample-banner"><div class="container">Sample content. Dates, prices and the studio are examples; nothing is booked or charged.</div></div>
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="landing.html">Riverside Clay</a>
+      <p class="muted small">Taster class · £35 a place</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container-narrow flow">
+      <div class="stack" style="--stack-gap: var(--space-2);">
+        <p class="progress" id="progress" aria-live="polite">Step 1 of 3</p>
+        <div class="progress-bar" aria-hidden="true"><span id="progress-bar"></span></div>
+      </div>
+
+      <form id="booking" class="flow" data-validate novalidate>
+        <div class="error-summary" data-error-summary role="alert" tabindex="-1" hidden></div>
+
+        <!-- Step 1: the choice, with the real detail inside each option (forms.md: choices). -->
+        <section data-step="1" class="flow" aria-labelledby="s1-title">
+          <h1 id="s1-title" class="step-title h2" tabindex="-1">Choose an evening</h1>
+          <p class="lede">Taster classes run on Thursdays from 6.30 to 9 pm. Each class has eight places.</p>
+          <fieldset class="choices" id="date" data-required data-error-required="Evening: choose the evening you want to come">
+            <legend class="legend">Which evening?</legend>
+            <!-- Filled by the script with the next four Thursdays so the prototype never shows a past date. -->
+          </fieldset>
+          <fieldset class="choices counts" id="places" data-required data-error-required="Places: choose how many places to book">
+            <legend class="legend">How many places?</legend>
+            <label class="choice"><input type="radio" name="places" value="1"> 1</label>
+            <label class="choice"><input type="radio" name="places" value="2"> 2</label>
+            <label class="choice"><input type="radio" name="places" value="3"> 3</label>
+            <label class="choice"><input type="radio" name="places" value="4"> 4</label>
+          </fieldset>
+          <div class="actions"><button class="btn" type="button" data-next="2">Continue</button></div>
+        </section>
+
+        <!-- Step 2: only what the booking needs; autocomplete on every field that has a token. -->
+        <section data-step="2" class="flow" aria-labelledby="s2-title" hidden>
+          <button class="btn btn--quiet back" type="button" data-next="1">Back</button>
+          <h1 id="s2-title" class="step-title h2" tabindex="-1">Your details</h1>
+          <p>We use these only to confirm your place and to tell you if a class has to move.</p>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="input w-30ch" id="name" name="name" autocomplete="name" required data-error-required="Full name: enter your name as you'd like it on the booking">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <p class="hint" id="email-hint">Your confirmation goes here.</p>
+            <input class="input w-30ch" id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" aria-describedby="email-hint" required data-error-required="Email address: enter the address your confirmation should go to">
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number (optional)</label>
+            <p class="hint" id="phone-hint">For a text if a class is cancelled on the day.</p>
+            <input class="input w-20ch" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phone-hint" data-normalise="digits" data-pattern="\+?[0-9]{10,14}" data-error-format="Mobile number: enter 10 to 14 digits, like 07700 900123">
+          </div>
+          <div class="field">
+            <label for="access">Anything we should know? (optional)</label>
+            <p class="hint" id="access-hint">For example, access needs or an allergy.</p>
+            <textarea class="textarea" id="access" name="access" data-max-chars="300" aria-describedby="access-hint access-count"></textarea>
+            <p class="hint" id="access-count" data-count-for="access" aria-live="polite"></p>
+          </div>
+          <div class="actions"><button class="btn" type="button" data-next="3">Continue</button></div>
+        </section>
+
+        <!-- Step 3: check your answers, with a Change link per answer (forms.md: long forms). -->
+        <section data-step="3" class="flow" aria-labelledby="s3-title" hidden>
+          <button class="btn btn--quiet back" type="button" data-next="2">Back</button>
+          <h1 id="s3-title" class="step-title h2" tabindex="-1">Check your booking</h1>
+          <dl class="review-list" id="review"></dl>
+          <div class="summary-box">
+            <p><strong>Total to pay at the studio: <span class="num" id="total">£35</span></strong></p>
+            <p class="small muted">You can move or cancel your place up to 48 hours before the class.</p>
+          </div>
+          <div class="actions"><button class="btn" type="submit" id="confirm">Confirm booking</button></div>
+        </section>
+      </form>
+
+      <!-- The end of the flow: the peak-end rule says this is what people remember. -->
+      <section id="done" class="panel-confirm flow" aria-labelledby="done-title" hidden>
+        <h1 id="done-title" class="h2" tabindex="-1">Your place is booked</h1>
+        <p class="tag" id="prototype-note" hidden>Prototype: nothing was sent</p>
+        <p class="lede">Your reference is <strong class="num" id="ref"></strong>.</p>
+        <dl class="facts" id="done-facts"></dl>
+        <h2 class="h4">What happens next</h2>
+        <ul class="stack" style="--stack-gap: var(--space-2); padding-inline-start: var(--space-5);">
+          <li>We email your confirmation within a few minutes. If it has not arrived in an hour, check your junk folder, then reply to any of our emails.</li>
+          <li>Arrive ten minutes early. Wear clothes that can get muddy.</li>
+          <li>Your piece is ready to collect two weeks after the class.</li>
+        </ul>
+        <div class="actions"><a class="btn btn--secondary" href="landing.html">Back to the studio page</a></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="prototype.js"></script>
+  <script>
+    // Where the booking is sent. Leave empty in a prototype: the confirmation then says that nothing was sent.
+    // Before launch, connect it, or replace the confirmation with what visitors should do instead (forms.md).
+    const ENDPOINT = '';
+    const PRICE = 35;
+    const FULL = new Set([1]); // which of the four evenings is full, as an example of that state
+
+    const form = document.getElementById('booking');
+    const steps = [...form.querySelectorAll('[data-step]')];
+    const dateSet = document.getElementById('date');
+    const fmt = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    // The next four Thursdays.
+    const d = new Date();
+    d.setDate(d.getDate() + ((4 - d.getDay() + 7) % 7 || 7));
+    for (let i = 0; i < 4; i++) {
+      const day = new Date(d);
+      day.setDate(d.getDate() + 7 * i);
+      const label = document.createElement('label');
+      label.className = 'choice';
+      const full = FULL.has(i);
+      if (full) label.dataset.full = '';
+      label.innerHTML = `<input type="radio" name="date" value="${day.toISOString().slice(0, 10)}" ${full ? 'disabled' : ''}>
+        <span><strong>${fmt.format(day)}</strong><span class="slot-detail">${full ? 'Full: join the waiting list on the studio page' : `6.30–9 pm · ${[5, 0, 2, 8][i]} places left`}</span></span>`;
+      dateSet.append(label);
+    }
+
+    function show(n) {
+      steps.forEach((s) => { s.hidden = s.dataset.step !== String(n); });
+      document.getElementById('progress').textContent = `Step ${n} of 3`;
+      document.getElementById('progress-bar').style.setProperty('--done', String(n / 3));
+      form.querySelector('[data-error-summary]').hidden = true;
+      if (n === 3) review();
+      document.getElementById(`s${n}-title`).focus();
+    }
+
+    form.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('[data-next]');
+      if (!btn) return;
+      const current = btn.closest('[data-step]');
+      const to = Number(btn.dataset.next);
+      // Validate only when going forward; going back never shows errors.
+      if (to > Number(current.dataset.step) && UIProto.validate(form, current).length) return;
+      show(to);
+    });
+
+    function answers() {
+      const data = new FormData(form);
+      const date = data.get('date');
+      return {
+        Evening: date ? `${fmt.format(new Date(date))}, 6.30–9 pm` : '',
+        Places: data.get('places') || '',
+        Name: data.get('name'),
+        Email: data.get('email'),
+        Mobile: data.get('phone') || 'Not given',
+        Notes: data.get('access') || 'None',
+      };
+    }
+    const STEP_OF = { Evening: 1, Places: 1, Name: 2, Email: 2, Mobile: 2, Notes: 2 };
+
+    function review() {
+      const list = document.getElementById('review');
+      list.innerHTML = '';
+      Object.entries(answers()).forEach(([k, v]) => {
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = v;
+        const change = document.createElement('dd');
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn btn--quiet'; b.dataset.next = STEP_OF[k];
+        b.innerHTML = `Change<span class="visually-hidden"> ${k.toLowerCase()}</span>`;
+        change.append(b);
+        list.append(dt, dd, change);
+      });
+      document.getElementById('total').textContent = `£${PRICE * Number(new FormData(form).get('places') || 1)}`;
+    }
+
+    form.addEventListener('valid-submit', async () => {
+      const btn = document.getElementById('confirm');
+      form.dataset.sending = 'true';
+      btn.disabled = true;
+      btn.textContent = 'Booking…';
+      let sent = false;
+      try {
+        if (ENDPOINT) { const r = await fetch(ENDPOINT, { method: 'POST', body: new FormData(form) }); sent = r.ok; }
+      } catch { sent = false; }
+      if (ENDPOINT && !sent) {
+        // Keep everything typed and say what to do; never claim a booking that did not happen.
+        form.dataset.sending = 'false'; btn.disabled = false; btn.textContent = 'Confirm booking';
+        UIProto.toast('We could not book your place. Nothing was charged. Try again, or book at the studio.');
+        return;
+      }
+      const a = answers();
+      document.getElementById('ref').textContent = 'RC-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      const facts = document.getElementById('done-facts');
+      ['Evening', 'Places', 'Email'].forEach((k) => {
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = a[k];
+        facts.append(dt, dd);
+      });
+      document.getElementById('prototype-note').hidden = !!ENDPOINT;
+      form.hidden = true;
+      document.getElementById('progress').parentElement.hidden = true;
+      document.getElementById('done').hidden = false;
+      document.getElementById('done-title').focus();
+    });
+
+    show(1);
+  </script>
+</body>
+</html>

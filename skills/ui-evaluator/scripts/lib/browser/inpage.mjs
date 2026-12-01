@@ -125,6 +125,11 @@ function uieHelpers() {
       const s = U.cs(el);
       if (s.visibility !== 'visible' || s.display === 'none') return false;
       if (s.contentVisibility === 'hidden') return false;
+      // The content of a closed <details> keeps its boxes but is not rendered (its ::details-content slot is
+      // content-visibility: hidden), so text there can neither overlap nor be read.
+      const closed = el.closest('details:not([open])');
+      if (closed && closed !== el && !el.closest('summary')) return false;
+      if (typeof el.checkVisibility === 'function' && !el.checkVisibility()) return false;
       const r = el.getBoundingClientRect();
       if (r.width * r.height < 2 && el.tagName !== 'BR') return false;
       if (U.effOpacity(el) < minOpacity) return false;

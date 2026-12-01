@@ -58,8 +58,10 @@ else {
 }
 
 // 1b. The ui-build skill (ADR-042): front matter, and a text budget. Its point is a short read before the first
-// line of CSS: the entry stays under 3,000 words, what is always read under 6,000, and the worst case with three
-// modules under 8,000. A rule added means a rule cut or merged.
+// line of CSS: the entry stays under 3,000 words, what is always read under 7,000, and the worst case with three
+// modules under 9,500. A rule added means a rule cut or merged. The budgets rose by 1,000 and 1,500 words in phase 3
+// for the design laws (always read: they decide the structure of every page) and for the templates' guide and the
+// multi-screen process (modules), at the owner's request that the laws, the templates and the full process ship.
 const wordsOf = (t) => t.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
 const buildText = fs.existsSync(path.join(BUILD, 'SKILL.md')) ? read(path.join(BUILD, 'SKILL.md')) : '';
 const bfm = frontMatter(buildText);
@@ -70,16 +72,17 @@ else {
   if (!description || description.length > 1024 || /[<>]/.test(description)) err('skills/ui-build/SKILL.md: description must be 1–1024 characters without angle brackets');
   const entry = wordsOf(bfm.body);
   if (entry > 3000) err(`skills/ui-build/SKILL.md: body has ${entry} words (budget 3,000)`);
-  // Always read: the entry, the catalogue, the facts file, page types and fonts. Modules: read only when the page
-  // needs them, at most three; each stays short. The critic's brief is read by the subagent, not the builder.
-  const ALWAYS = ['SKILL.md', 'looks/README.md', 'assets/PRODUCT.md', 'references/page-types.md', 'references/fonts.md'];
+  // Always read: the entry, the catalogue, the facts file, page types, fonts and the laws. Modules: read only when
+  // the page needs them (the templates' guide, the process, forms, tools, Chinese, craft); each stays short. The
+  // critic's brief is read by the subagent, not the builder.
+  const ALWAYS = ['SKILL.md', 'looks/README.md', 'assets/PRODUCT.md', 'references/page-types.md', 'references/fonts.md', 'references/laws.md'];
   const always = ALWAYS.map((r) => path.join(BUILD, r)).filter((p) => fs.existsSync(p)).reduce((n, p) => n + wordsOf(read(p)), 0);
-  const modules = walk(path.join(BUILD, 'references'), (p) => p.endsWith('.md')).filter((p) => !ALWAYS.includes(path.relative(BUILD, p)) && !/critic\.md$/.test(p)).map((p) => [p, wordsOf(read(p))]);
+  const modules = [...walk(path.join(BUILD, 'references'), (p) => p.endsWith('.md')), path.join(BUILD, 'templates/README.md')].filter((p) => fs.existsSync(p) && !ALWAYS.includes(path.relative(BUILD, p)) && !/critic\.md$/.test(p)).map((p) => [p, wordsOf(read(p))]);
   for (const [p, n] of modules) if (n > 1200) err(`${rel(p)}: ${n} words (a module stays under 1,200)`);
   const worst = always + modules.map(([, n]) => n).sort((x, y) => y - x).slice(0, 3).reduce((x, y) => x + y, 0);
-  if (always > 6000) err(`skills/ui-build always-read files have ${always} words (budget 6,000): cut or merge before adding`);
-  if (worst > 8000) err(`skills/ui-build read path with its three largest modules has ${worst} words (budget 8,000)`);
-  for (const m of buildText.matchAll(/\]\(((?:assets|looks|references)\/[\w./-]+)\)/g)) if (!fs.existsSync(path.join(BUILD, m[1]))) err(`skills/ui-build/SKILL.md: referenced path does not exist: ${m[1]}`);
+  if (always > 7000) err(`skills/ui-build always-read files have ${always} words (budget 7,000): cut or merge before adding`);
+  if (worst > 9500) err(`skills/ui-build read path with its three largest modules has ${worst} words (budget 9,500)`);
+  for (const m of buildText.matchAll(/\]\(((?:assets|looks|references|templates)\/[\w./-]+)\)/g)) if (!fs.existsSync(path.join(BUILD, m[1]))) err(`skills/ui-build/SKILL.md: referenced path does not exist: ${m[1]}`);
 }
 const looks = spawnSync(process.execPath, [path.join(ROOT, 'tools/build-looks.mjs'), '--check'], { encoding: 'utf8' });
 if (looks.status !== 0) err(`ui-build looks out of date with looks.json: ${(looks.stderr || looks.stdout).trim().split('\n')[0]}`);

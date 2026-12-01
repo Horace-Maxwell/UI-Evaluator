@@ -25,7 +25,8 @@ Screenshots of one page, for looking at your own work while you build. For each 
 and shoot.json with, per still: page height, whether the page is wider than the screen (horizontal overflow),
 console errors, failed requests and fonts that did not load.
 
-A file or folder is served on 127.0.0.1 from its own folder, so relative links to CSS, images and fonts work. Font
+A file or folder is served on 127.0.0.1 from the project folder when it lies inside one (else from its own folder),
+so relative links to CSS, images and fonts work, including links that go up a folder (../assets/base.css). Font
 services and CDNs the page links to are loaded. Only local URLs are opened unless --allow-remote is passed.
 Stills go to --out, or to .ui-evaluator/shots/<n>/ in the project (the nearest folder with .ui-evaluator/ or
 package.json, or the page's own folder).
@@ -34,16 +35,21 @@ invalid still) · 1 could not run.`;
 
 const slugOf = (s) => String(s).replace(/\.[a-z0-9]+$/i, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'page';
 
-/** What to open: a URL as given, or a file or folder served from its folder. */
-export function resolveTarget(raw, cwd = process.cwd()) {
+/** What to open: a URL as given, or a file or folder served from the project root when the page is inside it
+ *  (so links that go up a folder resolve), otherwise from the page's own folder. */
+export function resolveTarget(raw, cwd = process.cwd(), root = null) {
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) return { url: raw, name: slugOf(new URL(raw).pathname.split('/').filter(Boolean).pop() || 'page') };
   const abs = path.resolve(cwd, raw);
   if (!fs.existsSync(abs)) throw new UsageError(`no such file or folder: ${raw}`);
+  let dir = path.dirname(abs), file = path.basename(abs);
   if (fs.statSync(abs).isDirectory()) {
     if (!fs.existsSync(path.join(abs, 'index.html'))) throw new UsageError(`${raw} is a folder without an index.html; name the page file`);
-    return { serveRoot: abs, file: 'index.html', name: slugOf(path.basename(abs)) };
+    dir = abs; file = 'index.html';
   }
-  return { serveRoot: path.dirname(abs), file: path.basename(abs), name: slugOf(path.basename(abs)) };
+  const name = slugOf(path.basename(abs));
+  const rel = root ? path.relative(path.resolve(root), path.join(dir, file)) : '';
+  if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) return { serveRoot: path.resolve(root), file: rel.split(path.sep).join('/'), name };
+  return { serveRoot: dir, file, name };
 }
 
 /** Facts about the rendered page a still alone can hide. */
@@ -58,7 +64,7 @@ async function pageFacts(page) {
 export async function run(args, ctx) {
   const raw = args._?.[0];
   if (!raw) throw new UsageError('name a page: uie shoot <page.html | folder | url>');
-  const target = resolveTarget(String(raw));
+  const target = resolveTarget(String(raw), process.cwd(), ctx.root);
   const allowRemote = !!args['allow-remote'];
   const widths = parseWidths(args.widths) || [375, 1280];
   const themes = parseThemes(args.themes) || ['light'];

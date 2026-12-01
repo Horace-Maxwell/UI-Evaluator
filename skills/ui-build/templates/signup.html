@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join the waiting list: Riverside Clay (sample)</title>
+  <meta name="description" content="Sample sign-up form: say what it is for, ask only what is needed, show errors well, confirm what happens next.">
+  <!-- Template: sign-up (Complete). One page, one column, errors summarised and beside each field. -->
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" id="look" href="../looks/product-clean.css">
+  <style>
+    main { padding-block: var(--space-7) var(--space-9); }
+    .layout { display: grid; gap: var(--space-7); }
+    @media (min-width: 960px) { .layout { grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); align-items: start; } .aside { position: sticky; top: var(--space-6); } }
+    .flow { display: flex; flex-direction: column; gap: var(--space-6); }
+    .aside { padding: var(--space-6); border-radius: var(--radius-lg); background: var(--surface-2); }
+    .days { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sample-banner"><div class="container">Sample content. This form sends nothing until it is connected; see the note in the page's script.</div></div>
+  <header class="site-header">
+    <div class="container"><a class="wordmark" href="landing.html">Riverside Clay</a></div>
+  </header>
+
+  <main id="main">
+    <div class="container layout">
+      <div class="flow">
+        <!-- Before the first field: what it is for, how long it takes, what happens with the answers. -->
+        <div class="stack">
+          <h1 class="h2">Join the waiting list for the six-week course</h1>
+          <p class="lede">We email you when a place comes up, in the order people joined. It takes about a minute, and you can leave the list at any time.</p>
+        </div>
+
+        <form id="signup" class="flow" data-validate novalidate>
+          <div class="error-summary" data-error-summary role="alert" tabindex="-1" hidden></div>
+
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="input w-30ch" id="name" name="name" autocomplete="name" required data-error-required="Full name: enter your name">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <p class="hint" id="email-hint">We only use it to tell you about a place.</p>
+            <input class="input w-30ch" id="email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" aria-describedby="email-hint" required data-error-required="Email address: enter the address we should write to">
+          </div>
+
+          <fieldset class="choices days" id="days" data-required data-error-required="Evenings: choose at least one evening you could come">
+            <legend class="legend">Which evenings could you come?</legend>
+            <p class="hint">Choose all that apply.</p>
+            <label class="choice"><input type="checkbox" name="days" value="tue"> Tuesday</label>
+            <label class="choice"><input type="checkbox" name="days" value="wed"> Wednesday</label>
+            <label class="choice"><input type="checkbox" name="days" value="thu"> Thursday</label>
+          </fieldset>
+
+          <fieldset class="choices" id="experience" data-required data-error-required="Experience: choose the one closest to you">
+            <legend class="legend">Have you made pottery before?</legend>
+            <label class="choice"><input type="radio" name="experience" value="none"><span><strong>Never</strong><span class="hint" style="display: block;">The course starts from the beginning.</span></span></label>
+            <label class="choice"><input type="radio" name="experience" value="taster"><span><strong>A taster class</strong><span class="hint" style="display: block;">Here or somewhere else.</span></span></label>
+            <label class="choice"><input type="radio" name="experience" value="some"><span><strong>A course or more</strong><span class="hint" style="display: block;">You may prefer open studio sessions.</span></span></label>
+          </fieldset>
+
+          <div class="field">
+            <label for="note">Anything you'd like us to know? (optional)</label>
+            <textarea class="textarea" id="note" name="note" data-max-chars="200" aria-describedby="note-count"></textarea>
+            <p class="hint" id="note-count" data-count-for="note" aria-live="polite"></p>
+          </div>
+
+          <!-- Never preselected: consent is a choice the person makes. -->
+          <label class="choice"><input type="checkbox" id="consent" name="consent" required data-error-required="Agreement: tick the box so we can email you about a place"><span>I agree to receive emails about course places. Nothing else is sent, and every email has a link to leave the list.</span></label>
+
+          <div><button class="btn" type="submit" id="submit">Join the waiting list</button></div>
+        </form>
+
+        <section id="done" class="panel-confirm flow" aria-labelledby="done-title" hidden>
+          <h2 id="done-title" tabindex="-1">You're on the waiting list</h2>
+          <p class="tag" id="prototype-note" hidden>Prototype: nothing was sent</p>
+          <p class="lede">We have sent a confirmation to <strong id="done-email"></strong>.</p>
+          <h3 class="h4">What happens next</h3>
+          <p>When a place comes up on an evening you chose, we email you. You then have three days to book it before it goes to the next person.</p>
+          <p class="small muted">No email within an hour? Check your junk folder, then write to us from the studio page.</p>
+        </section>
+      </div>
+
+      <aside class="aside stack" aria-labelledby="aside-title">
+        <h2 id="aside-title" class="h4">About the course</h2>
+        <dl class="facts">
+          <dt>Length</dt><dd>Six weeks</dd>
+          <dt>When</dt><dd>Evenings, 7–9 pm</dd>
+          <dt>Cost</dt><dd class="num">£180</dd>
+          <dt>Includes</dt><dd>Clay, glazes and firing</dd>
+        </dl>
+        <p class="small muted">You pay only when you book a place.</p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="prototype.js"></script>
+  <script>
+    // Where the sign-up is sent. Leave empty in a prototype: the confirmation then says that nothing was sent.
+    const ENDPOINT = '';
+    const form = document.getElementById('signup');
+    form.addEventListener('valid-submit', async (ev) => {
+      const btn = document.getElementById('submit');
+      form.dataset.sending = 'true'; btn.disabled = true; btn.textContent = 'Sending…';
+      let sent = false;
+      try { if (ENDPOINT) sent = (await fetch(ENDPOINT, { method: 'POST', body: ev.detail })).ok; } catch { sent = false; }
+      if (ENDPOINT && !sent) {
+        form.dataset.sending = 'false'; btn.disabled = false; btn.textContent = 'Join the waiting list';
+        UIProto.toast('We could not add you to the list. Your answers are still here; try again in a minute.');
+        return;
+      }
+      document.getElementById('done-email').textContent = ev.detail.get('email');
+      document.getElementById('prototype-note').hidden = !!ENDPOINT;
+      form.hidden = true;
+      document.getElementById('done').hidden = false;
+      document.getElementById('done-title').focus();
+    });
+  </script>
+</body>
+</html>

@@ -77,7 +77,7 @@ Every finding carries a rule ID, a location and its evidence. The boxes below ar
 
 <img src="docs/assets/workflow-en.png" width="880" alt="The workflow from brief to report: setup, direct, build, audit, fix, verify, report. Audit and verify are independent checks. A dashed loop runs from audit to study, a test with real people, then to ingest, where their notes and answers become findings, and back to fix.">
 
-- **Build from a look and the product's facts.** The build skill ([ui-build](skills/ui-build/SKILL.md)) writes down what the brief says and what it leaves out, chooses one of ten curated looks for the subject, writes the real content, looks at screenshots and fixes the biggest visible gap in at most three rounds, then fixes the accessibility and honesty floor. `DESIGN.md` (Google's design.md format) records the look and why it fits.
+- **Build from a look and the product's facts.** The build skill ([ui-build](skills/ui-build/SKILL.md)) writes down what the brief says and what it leaves out, chooses one of ten curated looks for the subject, writes the real content, looks at screenshots and fixes the biggest visible gap in at most three rounds, then fixes the accessibility and honesty floor. `DESIGN.md` (Google's design.md format) records the look and why it fits. It starts from one of seven working templates (landing, booking, sign-up, dashboard, price list, article, plans), applies the design laws (Fitts, Hick, Gestalt, working memory, peak–end and more) as page actions, and for a product with several screens runs the full process from discovery and sitemap to prototype, validation and hand-over.
 - **Audit like a usability lab.** Deterministic browser checks run first: axe, keyboard, contrast on the composited background, layout, motion, target sizes and AI tells. Then isolated evaluators take over: three or more heuristic evaluators, cognitive walkthroughs per persona and journey, a design panel and an accessibility auditor. A verifier re-checks every candidate finding against the rendered page, and at least three raters rate its severity blind.
 - **Bring in real people.** Usability-test notes, survey answers, tickets and reviews are imported, scrubbed of personal data, grouped into themes with counts and linked to findings. Statistics such as SUS, SEQ, adjusted-Wald intervals and Krippendorff's α are computed by script, never by hand.
 - **Fix one thing at a time.** Each fix is re-tested and committed on its own, and a reviewer who did not make it confirms it. Loops have budgets and a risk stop.
@@ -137,7 +137,7 @@ flowchart LR
 | Knowledge | the rules behind every criterion (type, colour, layout, motion, components, copy, accessibility, AI tells, CJK, data), how reference teams compose a page and platform profiles | `skills/ui-evaluator/references/knowledge/` |
 | Methods and roles | heuristic evaluation, walkthroughs, verification, blind rating, fix loop; the instructions for each isolated role | `references/methods/`, `references/evaluators/`, generated into `agents/` |
 | `uie` CLI | everything deterministic: browser checks, lint, packets for isolated roles, the findings lifecycle, gates, reports, statistics. Node, no runtime dependencies besides Playwright | `skills/ui-evaluator/scripts/` |
-| Build skill | the build procedure, ten looks with fonts and tokens, modules for forms, tools, Chinese pages and craft, the starting stylesheet | `skills/ui-build/` |
+| Build skill | the build procedure, ten looks with fonts and tokens, the design laws, the full design process, seven working templates, modules for forms, tools, Chinese pages and craft, the starting stylesheet | `skills/ui-build/` |
 | Schemas and rules | JSON Schemas for every file the skill writes; `rules.json`, built from the quality bar | `skills/ui-evaluator/assets/` |
 | Claude Code plugin | nine slash commands, nine isolated subagents, the optional lint hook | `commands/`, `agents/`, `hooks/`, `.claude-plugin/` |
 | Your project's workspace | `PRODUCT.md` and `DESIGN.md` at the root; runs (captures, tool hits, evaluator outputs, merged findings, verdicts, ratings, gates, report) and the findings register in `.ui-evaluator/` | your project |
@@ -333,7 +333,8 @@ Not yet. It covers web front ends; native iOS, Android and desktop apps are out 
 
 ```
 skills/ui-build/          the build skill: SKILL.md, ten looks (generated from looks.json), the starting
-                          stylesheet, page types, fonts and modules for forms, tools, Chinese pages and craft
+                          stylesheet, seven templates, page types, fonts, the design laws, the full process
+                          and modules for forms, tools, Chinese pages and craft
 skills/ui-evaluator/      the audit skill: SKILL.md, references (workflows, methods, knowledge,
                           evaluator roles, templates), scripts (uie CLI), assets (schemas, rules, data)
 agents/                   Claude Code subagents generated from the evaluator roles

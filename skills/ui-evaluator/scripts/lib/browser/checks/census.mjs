@@ -345,6 +345,8 @@ function collectRhythm({ narrow }) {
     const inner = { l: r.left + parseFloat(s.borderLeftWidth), t: r.top + parseFloat(s.borderTopWidth), r: r.right - parseFloat(s.borderRightWidth), b: r.bottom - parseFloat(s.borderBottomWidth) };
     const ins = { top: tb.t - inner.t, bottom: inner.b - tb.b, left: tb.l - inner.l, right: inner.r - tb.r };
     if (Object.values(ins).some((v) => v < -1)) continue;
+    // A band as wide as the viewport, open at the sides: its side inset is the page gutter (LAY-05's concern).
+    if (r.width >= document.documentElement.clientWidth - 1 && !borders.includes('Left') && !borders.includes('Right')) { ins.left = null; ins.right = null; }
     // The size basis comes from the same text the inset was measured to: never from aria-hidden or hidden text.
     const firstText = [...el.querySelectorAll('*'), el].find((n) => U.ownText(n) && !n.closest('[aria-hidden="true"]') && U.cs(n).visibility !== 'hidden');
     const fontPx = parseFloat(U.cs(firstText || el).fontSize);
@@ -490,7 +492,7 @@ export async function run(ctx) {
     }
     for (const c of rh.cramped) {
       const probs = crampedPadding({ ...c.ins, fontPx: c.fontPx });
-      if (probs.length) hits.push(ctx.hit({ rule: 'LAY-04', title: `Cramped padding: "${c.text.slice(0, 40)}"`, description: `Inside this bordered or filled container (${round(c.fontPx, 1)} px text): ${probs.join('; ')}.`, location: where(c), evidence: [{ type: 'measurement', value: Object.fromEntries(Object.entries(c.ins).map(([k, v]) => [k, round(v, 1)])), detail: probs.join('; ') }] }));
+      if (probs.length) hits.push(ctx.hit({ rule: 'LAY-04', title: `Cramped padding: "${c.text.slice(0, 40)}"`, description: `Inside this bordered or filled container (${round(c.fontPx, 1)} px text): ${probs.join('; ')}.`, location: where(c), evidence: [{ type: 'measurement', value: Object.fromEntries(Object.entries(c.ins).map(([k, v]) => [k, v == null ? null : round(v, 1)])), detail: probs.join('; ') }] }));
     }
     // Advisory TYP-15 (no stranded last word in headings and short paragraphs) and I18N-12 (no CJK paragraph whose
     // last line holds one character, or one character and punctuation).

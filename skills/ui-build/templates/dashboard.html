@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookings: Riverside Clay (sample)</title>
+  <meta name="description" content="Sample tool screen: the one question it answers, summary numbers with thresholds, a list to work through, add, mark done with undo, every state designed.">
+  <!-- Template: dashboard (Operate). The first screen is the working tool. Audit it with: uie init --page dashboard.html --mode operate -->
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" id="look" href="../looks/product-clean.css">
+  <style>
+    main { padding-block: var(--space-5) var(--space-9); }
+    .app-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+    .app-head h1 { font-size: var(--step-3); }
+    .stats { margin-bottom: var(--space-6); }
+    .stat .num { font-size: var(--step-2); }
+    .stat[data-alert] { background: color-mix(in srgb, var(--warning) 14%, var(--surface)); }
+    .stat[data-alert] .threshold { color: var(--ink); font-weight: var(--weight-strong); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; justify-content: space-between; margin-bottom: var(--space-3); }
+    .toolbar .field { flex: 1 1 14rem; max-width: 22rem; }
+    .layout { display: grid; gap: var(--space-6); }
+    @media (min-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; } }
+    .add { padding: var(--space-5); border-radius: var(--radius-md); background: var(--surface-2); }
+    .add .input, .add .select { --control: 2.75rem; }
+    th button { all: unset; cursor: pointer; font-weight: var(--weight-strong); display: inline-flex; gap: var(--space-1); align-items: center; min-height: 2.75rem; }
+    th button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    thead th { background: var(--surface-2); padding-block: var(--space-1); vertical-align: middle; }
+    tbody tr:hover, tbody tr:focus-within { background: color-mix(in oklch, var(--accent-tint) 50%, var(--surface)); }
+    td { padding-block: var(--space-2); vertical-align: middle; }
+    .status { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: var(--weight-strong); white-space: nowrap; }
+    .status::before { content: ""; inline-size: 0.6rem; block-size: 0.6rem; border-radius: 50%; background: currentColor; }
+    .status[data-s="unpaid"] { color: var(--warning); }
+    .status[data-s="paid"] { color: var(--success); }
+    .status[data-s="done"] { color: var(--ink-2); }
+    .row-actions { text-align: end; }
+    .row-actions .btn { min-height: 2.75rem; padding-inline: var(--space-4); white-space: nowrap; }
+    @media (min-width: 1100px) { .head-add { display: none; } }
+    .empty { padding: var(--space-7) var(--space-5); text-align: center; border: 2px dashed var(--line); border-radius: var(--radius-md); }
+    .empty > * + * { margin-top: var(--space-3); }
+    .meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: space-between; margin-top: var(--space-3); color: var(--ink-2); }
+    /* Phones: compact two-line rows, never label-and-value cards (tools.md). */
+    @media (max-width: 640px) {
+      /* The sort buttons stay visible and reachable; the other headers go. */
+      thead { display: block; }
+      thead tr { display: flex; gap: var(--space-5); padding: 0 var(--space-3); background: var(--surface-2); border-bottom: 2px solid var(--line-strong); }
+      thead th { border: 0; padding: 0; background: transparent; }
+      thead th:not([aria-sort]) { display: none; }
+      table, tbody, tbody tr, td { display: block; }
+      tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--space-3); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+      td { border: 0; padding: 0; }
+      td[data-col="name"] { font-weight: var(--weight-strong); }
+      td[data-col="class"] { grid-column: 1; color: var(--ink-2); }
+      td[data-col="places"] { display: none; }
+      td[data-col="status"] { grid-column: 2; grid-row: 1; text-align: end; }
+      td.row-actions { grid-column: 2; grid-row: 2; text-align: end; }
+      .stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); gap: var(--space-2); }
+      .stat { padding: var(--space-3); }
+      .stat .small { display: none; }
+      .stat[data-alert] .small { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the bookings</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="landing.html">Riverside Clay</a>
+      <nav aria-label="Studio"><ul class="cluster" style="list-style: none; padding: 0;"><li><a href="#main" aria-current="page">Bookings</a></li><li><a href="catalogue.html">Price list</a></li></ul></nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="app-head">
+      <div class="stack" style="--stack-gap: var(--space-1);">
+        <!-- The one question the screen answers. -->
+        <h1>Who is coming this week?</h1>
+        <p class="muted" id="saved-note">Saved in this browser only. Clearing the browser's data removes it.</p>
+      </div>
+      <div class="cluster">
+        <a class="btn head-add" href="#add-name">Add a booking</a>
+        <button class="btn btn--secondary" type="button" id="export">Download as CSV</button>
+      </div>
+    </div>
+
+    <div class="sample-banner cluster" id="sample-note" style="padding-inline: var(--space-4); border-radius: var(--radius-md); margin-bottom: var(--space-5);"><p>These are example bookings.</p><button class="btn btn--secondary" type="button" id="clear-sample" style="min-height: 2.75rem;">Remove the examples</button></div>
+
+    <!-- Summary before detail: each number with its threshold written as a number. -->
+    <section class="stats" aria-label="This week">
+      <div class="stat"><span class="muted">Booked this week</span><span class="num" id="stat-booked">0</span><span class="small muted">of 16 places</span></div>
+      <div class="stat" id="stat-unpaid-box"><span class="muted">Not paid yet</span><span class="num" id="stat-unpaid">0</span><span class="small muted threshold" id="stat-unpaid-note">Chase when more than 2</span></div>
+      <div class="stat"><span class="muted">Places left Thursday</span><span class="num" id="stat-left">0</span><span class="small muted">of 8</span></div>
+    </section>
+
+    <div class="layout">
+      <section aria-labelledby="list-title">
+        <h2 id="list-title" class="visually-hidden">Bookings</h2>
+        <div class="toolbar">
+          <ul class="chips" aria-label="Show">
+            <li><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button></li>
+            <li><button class="chip" type="button" data-filter="unpaid" aria-pressed="false">Not paid</button></li>
+            <li><button class="chip" type="button" data-filter="done" aria-pressed="false">Came</button></li>
+          </ul>
+          <div class="field">
+            <label for="search">Find a name</label>
+            <input class="input" id="search" type="search" autocomplete="off" style="--control: 2.75rem;">
+          </div>
+        </div>
+
+        <div class="table-wrap" role="region" aria-labelledby="list-title" tabindex="0">
+          <table>
+            <caption class="visually-hidden">Bookings, sortable by name and class</caption>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="none"><button type="button" data-sort="name">Name</button></th>
+                <th scope="col" aria-sort="ascending"><button type="button" data-sort="class">Class</button></th>
+                <th scope="col" class="num">Places</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <!-- Empty states: what will appear here and the one action that fills it. -->
+        <div class="empty" id="empty" hidden>
+          <h3 class="h4" id="empty-title">No bookings yet</h3>
+          <p class="muted" id="empty-text">Bookings appear here as people book. Add one by hand for someone who phoned.</p>
+          <p><a class="btn" href="#add-name">Add a booking</a></p>
+        </div>
+        <p class="meta"><span id="count" aria-live="polite"></span><span>Sort by clicking a column name.</span></p>
+      </section>
+
+      <section class="add" aria-labelledby="add-title">
+        <form id="add" class="stack" data-validate novalidate>
+          <h2 id="add-title" class="h4">Add a booking</h2>
+          <div class="error-summary" data-error-summary role="alert" tabindex="-1" hidden></div>
+          <div class="field">
+            <label for="add-name">Name</label>
+            <input class="input" id="add-name" name="name" autocomplete="off" required data-error-required="Name: enter who the booking is for">
+          </div>
+          <div class="field">
+            <label for="add-class">Class</label>
+            <select class="select" id="add-class" name="class">
+              <option>Taster, Thursday</option>
+              <option>Course, Tuesday</option>
+              <option>Open studio, Saturday</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="add-places">Places</label>
+            <input class="input w-4ch" id="add-places" name="places" inputmode="numeric" value="1" data-pattern="[1-8]" data-error-format="Places: enter a number from 1 to 8">
+          </div>
+          <label class="choice"><input type="checkbox" name="paid" id="add-paid"> Already paid</label>
+          <button class="btn" type="submit">Add booking</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="prototype.js"></script>
+  <script>
+    const KEY = 'ui-build-template-bookings';
+    const EXAMPLES = [
+      { id: 1, name: 'Example: Sam Okafor', class: 'Taster, Thursday', places: 2, status: 'paid' },
+      { id: 2, name: 'Example: Mei Lin', class: 'Taster, Thursday', places: 1, status: 'unpaid' },
+      { id: 3, name: 'Example: Alexandra Montgomery-Whitfield', class: 'Course, Tuesday', places: 1, status: 'paid' },
+      { id: 4, name: 'Example: Priya Raman', class: 'Open studio, Saturday', places: 1, status: 'done' },
+      { id: 5, name: 'Example: Tomás Ruiz', class: 'Taster, Thursday', places: 3, status: 'unpaid' },
+      { id: 6, name: 'Example: Jo Park', class: 'Course, Tuesday', places: 1, status: 'unpaid' },
+    ];
+    const LABEL = { paid: 'Paid', unpaid: 'Not paid', done: 'Came' };
+    let state = UIProto.store.get(KEY, { rows: EXAMPLES, sample: true });
+    let filter = 'all', query = '', sort = { key: 'class', dir: 1 };
+    const save = () => { if (!UIProto.store.set(KEY, state)) document.getElementById('saved-note').textContent = 'Not saved: this browser blocks storage. Download a copy before you close the page.'; };
+
+    function render() {
+      const rows = state.rows
+        .filter((r) => filter === 'all' || r.status === filter)
+        .filter((r) => r.name.toLowerCase().includes(query))
+        .sort((a, b) => a[sort.key].localeCompare(b[sort.key]) * sort.dir);
+      const tbody = document.getElementById('rows');
+      tbody.innerHTML = '';
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td data-col="name"></td><td data-col="class"></td><td data-col="places" class="num">${r.places}</td>
+          <td data-col="status"><span class="status" data-s="${r.status}">${LABEL[r.status]}</span></td><td class="row-actions"></td>`;
+        tr.children[0].textContent = r.name;
+        tr.children[1].textContent = r.class;
+        const actions = tr.children[4];
+        if (r.status !== 'done') {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'btn btn--secondary';
+          b.innerHTML = r.status === 'unpaid' ? 'Mark paid' : 'Mark came';
+          b.setAttribute('aria-label', `${b.textContent}: ${r.name}`);
+          b.addEventListener('click', () => advance(r.id));
+          actions.append(b);
+        }
+        tbody.append(tr);
+      });
+
+      const total = state.rows.length;
+      const empty = document.getElementById('empty');
+      empty.hidden = rows.length > 0;
+      document.querySelector('.table-wrap').hidden = rows.length === 0;
+      document.getElementById('empty-title').textContent = total ? 'Nothing matches' : 'No bookings yet';
+      document.getElementById('empty-text').textContent = total ? 'Try another name, or show all bookings.' : 'Bookings appear here as people book. Add one by hand for someone who phoned.';
+      document.getElementById('count').textContent = `Showing ${rows.length} of ${total} bookings`;
+
+      const live = state.rows.filter((r) => r.status !== 'done');
+      const unpaid = state.rows.filter((r) => r.status === 'unpaid').length;
+      const thursday = live.filter((r) => r.class.startsWith('Taster')).reduce((n, r) => n + r.places, 0);
+      document.getElementById('stat-booked').textContent = live.reduce((n, r) => n + r.places, 0);
+      document.getElementById('stat-unpaid').textContent = unpaid;
+      document.getElementById('stat-unpaid-box').toggleAttribute('data-alert', unpaid > 2);
+      document.getElementById('stat-unpaid-note').textContent = unpaid > 2 ? 'More than 2: send reminders' : 'Chase when more than 2';
+      document.getElementById('stat-left').textContent = Math.max(0, 8 - thursday);
+      document.getElementById('sample-note').hidden = !state.sample;
+      document.querySelectorAll('th[aria-sort]').forEach((th) => {
+        const key = th.querySelector('button').dataset.sort;
+        th.setAttribute('aria-sort', key === sort.key ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none');
+      });
+    }
+
+    // Changes that alter data can be undone for a few seconds (tools.md).
+    function advance(id) {
+      const before = JSON.stringify(state);
+      const r = state.rows.find((x) => x.id === id);
+      r.status = r.status === 'unpaid' ? 'paid' : 'done';
+      save(); render();
+      UIProto.toast(`${r.name}: ${LABEL[r.status].toLowerCase()}`, () => { state = JSON.parse(before); save(); render(); });
+    }
+
+    document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+      filter = b.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    }));
+    document.getElementById('search').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); render(); });
+    document.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+      sort = { key: b.dataset.sort, dir: sort.key === b.dataset.sort ? -sort.dir : 1 };
+      render();
+    }));
+    document.getElementById('clear-sample').addEventListener('click', () => {
+      const before = JSON.stringify(state);
+      state = { rows: state.rows.filter((r) => !r.name.startsWith('Example:')), sample: false };
+      save(); render();
+      UIProto.toast('Examples removed', () => { state = JSON.parse(before); save(); render(); });
+    });
+    document.getElementById('add').addEventListener('valid-submit', (ev) => {
+      const f = ev.detail;
+      state.rows.push({ id: Date.now(), name: f.get('name').trim(), class: f.get('class'), places: Number(f.get('places')), status: f.get('paid') ? 'paid' : 'unpaid' });
+      save(); render();
+      ev.target.reset();
+      UIProto.toast(`Booking added for ${f.get('name').trim()}`);
+      document.getElementById('add-name').focus();
+    });
+    document.getElementById('export').addEventListener('click', () => {
+      const csv = ['Name,Class,Places,Status', ...state.rows.map((r) => [r.name, r.class, r.places, LABEL[r.status]].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'bookings.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    render();
+  </script>
+</body>
+</html>

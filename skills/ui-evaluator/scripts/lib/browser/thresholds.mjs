@@ -226,7 +226,8 @@ export function crampedPadding({ top, bottom, left, right, fontPx }) {
   const h = Math.max(8, 0.5 * fontPx);
   const out = [];
   if (Math.min(top, bottom) < v - 0.5) out.push(`vertical inset ${round(Math.min(top, bottom), 1)} px < ${round(v, 1)} px`);
-  if (Math.min(left, right) < h - 0.5) out.push(`horizontal inset ${round(Math.min(left, right), 1)} px < ${round(h, 1)} px`);
+  // A full-bleed band passes null for left and right: its side inset is the page gutter, which LAY-05 judges.
+  if (left != null && right != null && Math.min(left, right) < h - 0.5) out.push(`horizontal inset ${round(Math.min(left, right), 1)} px < ${round(h, 1)} px`);
   return out;
 }
 

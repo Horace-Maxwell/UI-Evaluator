@@ -4,6 +4,18 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 
 ## Unreleased
 
+### The rewrite, phase 3: laws, templates, the full process
+
+What a builder needs to hand over a good prototype at once: the design laws as things to do, working starting pages, and the whole design process for products with more than one screen.
+
+- **The design laws** (`skills/ui-build/references/laws.md`, read once per project): Fitts, Hick–Hyman, the response-time limits, the paradox of the active user, the Gestalt principles, Von Restorff, visual hierarchy, aesthetic–usability, working memory, recognition over recall, serial position, goal gradient, peak–end, cognitive load and choice overload; Norman's, Shneiderman's and Nielsen's principles of interaction; and Tesler's, Postel's and Occam's maxims. Each has an evidence grade (A–D, from the audit skill's heuristics), what to do on the page and how to see it on the stills.
+- **The full process** (`skills/ui-build/references/process.md`) for a product with several screens or flows: discover, define, structure (content inventory, sitemap, flows and states in `SITEMAP.md`), wireframe with a cognitive walkthrough, visual design, a working prototype, validation (floor, critic, audit, five people from the audience) and hand-over. One page still follows SKILL.md's steps alone.
+- **Seven templates** (`skills/ui-build/templates/`): landing, booking (three steps, check your answers, a reference), sign-up, dashboard (thresholds, filter, search, sort, add, undo, empty states, saved in the browser, CSV), price list, article and plans. They share one sample subject so together they show a small product, and `index.html` previews each in any of the ten looks (`?look=<id>`). A small script, `prototype.js`, adds validation with an error summary, character counts that count what people see, a toast with Undo and storage that fails quietly; a form that is not connected says "Prototype: nothing was sent" instead of claiming a submission. Every template passes `uie audit --quick` with no gate-level hit at 320–1440 px and `uie lint` clean, and `tests/browser/templates.test.mjs` checks this and drives the forms, the booking flow and the dashboard's undo.
+- **The base stylesheet** gains the components the templates share (steps, stats, chips, a price list, a review list, a toast, a confirmation panel), hints at body size, a secondary button on the surface colour (it failed contrast on a tinted band), and colour mixes with the warning colour in sRGB (in OKLCH they passed through purple).
+- **`uie shoot` serves a page from the project folder** when the page lies inside one, so links that go up a folder (`../assets/base.css`) load; before, such a page was shot unstyled.
+- **Two audit false positives fixed.** Text inside a closed `<details>` keeps its boxes but is not drawn; the layout check had reported it as overlapping the next question, and the shared visibility test now treats it as hidden. A full-width band's side padding is the page gutter, which LAY-05 judges; LAY-04 no longer reports it as cramped.
+- **The read budget** rises to 7,000 words always read (the laws join it) and 9,500 with three modules (the templates' guide and the process count as modules). The cap still holds: `npm run validate` fails above it.
+
 ### The rewrite, phase 2
 
 Builds that differ by product, read only what the page needs, and get a second pair of eyes; the audit stops judging what a modal dialog covers.

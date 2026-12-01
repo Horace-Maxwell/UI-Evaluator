@@ -16,7 +16,9 @@ function measure({ twoD, controls }) {
   const de = document.documentElement;
   const cw = de.clientWidth;
   const sw = de.scrollWidth;
-  const rendered = (el) => !!el && el.getClientRects().length > 0 && U.cs(el).visibility === 'visible' && U.effOpacity(el) > 0.05;
+  // Inside a closed <details> (other than its summary) boxes exist but nothing is painted.
+  const inClosedDetails = (el) => { const d = el.closest('details:not([open])'); return !!d && d !== el && !el.closest('summary'); };
+  const rendered = (el) => !!el && el.getClientRects().length > 0 && U.cs(el).visibility === 'visible' && U.effOpacity(el) > 0.05 && !inClosedDetails(el);
   const inTwoD = (el) => twoD.some((sel) => {
     try {
       return !!el.closest(sel);
