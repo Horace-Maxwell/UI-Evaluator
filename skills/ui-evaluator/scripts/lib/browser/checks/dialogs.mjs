@@ -125,7 +125,7 @@ function dialogState(id) {
       for (const sib of a.parentElement.children) {
         if (sib === a || ['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT', 'LINK', 'META'].includes(sib.tagName)) continue;
         if (sib.inert || sib.closest('[inert]') || sib.getAttribute('aria-hidden') === 'true') continue;
-        const perceivable = U.isVisible(sib) && (U.collapse(sib.innerText || '').length > 0 || sib.querySelector('a[href],button,input,select,textarea,img,svg,[tabindex]'));
+        const perceivable = U.isVisible(sib, { includeBehindModal: true }) && (U.collapse(sib.innerText || '').length > 0 || sib.querySelector('a[href],button,input,select,textarea,img,svg,[tabindex]'));
         if (!perceivable) continue;
         offenders.push(U.selector(sib));
       }

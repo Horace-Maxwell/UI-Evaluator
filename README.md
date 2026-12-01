@@ -77,7 +77,7 @@ Every finding carries a rule ID, a location and its evidence. The boxes below ar
 
 <img src="docs/assets/workflow-en.png" width="880" alt="The workflow from brief to report: setup, direct, build, audit, fix, verify, report. Audit and verify are independent checks. A dashed loop runs from audit to study, a test with real people, then to ingest, where their notes and answers become findings, and back to fix.">
 
-- **Build from a look and the product's facts.** The build skill ([ui-build](skills/ui-build/SKILL.md)) writes down what the brief says and what it leaves out, chooses one of nine curated looks for the subject, writes the real content, looks at screenshots and fixes the biggest visible gap in at most three rounds, then fixes the accessibility and honesty floor. `DESIGN.md` (Google's design.md format) records the look and why it fits.
+- **Build from a look and the product's facts.** The build skill ([ui-build](skills/ui-build/SKILL.md)) writes down what the brief says and what it leaves out, chooses one of ten curated looks for the subject, writes the real content, looks at screenshots and fixes the biggest visible gap in at most three rounds, then fixes the accessibility and honesty floor. `DESIGN.md` (Google's design.md format) records the look and why it fits.
 - **Audit like a usability lab.** Deterministic browser checks run first: axe, keyboard, contrast on the composited background, layout, motion, target sizes and AI tells. Then isolated evaluators take over: three or more heuristic evaluators, cognitive walkthroughs per persona and journey, a design panel and an accessibility auditor. A verifier re-checks every candidate finding against the rendered page, and at least three raters rate its severity blind.
 - **Bring in real people.** Usability-test notes, survey answers, tickets and reviews are imported, scrubbed of personal data, grouped into themes with counts and linked to findings. Statistics such as SUS, SEQ, adjusted-Wald intervals and Krippendorff's α are computed by script, never by hand.
 - **Fix one thing at a time.** Each fix is re-tested and committed on its own, and a reviewer who did not make it confirms it. Loops have budgets and a risk stop.
@@ -137,7 +137,7 @@ flowchart LR
 | Knowledge | the rules behind every criterion (type, colour, layout, motion, components, copy, accessibility, AI tells, CJK, data), how reference teams compose a page and platform profiles | `skills/ui-evaluator/references/knowledge/` |
 | Methods and roles | heuristic evaluation, walkthroughs, verification, blind rating, fix loop; the instructions for each isolated role | `references/methods/`, `references/evaluators/`, generated into `agents/` |
 | `uie` CLI | everything deterministic: browser checks, lint, packets for isolated roles, the findings lifecycle, gates, reports, statistics. Node, no runtime dependencies besides Playwright | `skills/ui-evaluator/scripts/` |
-| Build skill | the build procedure, nine looks with fonts and tokens, the starting stylesheet | `skills/ui-build/` |
+| Build skill | the build procedure, ten looks with fonts and tokens, modules for forms, tools, Chinese pages and craft, the starting stylesheet | `skills/ui-build/` |
 | Schemas and rules | JSON Schemas for every file the skill writes; `rules.json`, built from the quality bar | `skills/ui-evaluator/assets/` |
 | Claude Code plugin | nine slash commands, nine isolated subagents, the optional lint hook | `commands/`, `agents/`, `hooks/`, `.claude-plugin/` |
 | Your project's workspace | `PRODUCT.md` and `DESIGN.md` at the root; runs (captures, tool hits, evaluator outputs, merged findings, verdicts, ratings, gates, report) and the findings register in `.ui-evaluator/` | your project |
@@ -200,6 +200,7 @@ The agent runs the bundled CLI (`node skills/ui-evaluator/scripts/uie.mjs`, call
 | `uie findings …` | validate, merge, verify, rate, promote, queue, link and close findings |
 | `uie gates` · `uie report` | criterion and gate states and the assurance level; the report with its language lint |
 | `uie tokens check\|extract` | check `DESIGN.md` values; draft an as-built `DESIGN.md` from shipped source |
+| `uie look` · `uie shoot` | write a look into the project, with its own accent, ground hue or larger type; screenshots of one page at a few widths |
 | `uie roll` · `uie ledger` | seeded direction deal; the variety ledger |
 | `uie feedback import\|stats\|set\|themes\|selftest` | import and scrub feedback; counts; themes |
 | `uie study …` | outcomes, CIs, SUS, SEQ, UMUX-Lite, TLX, sample sizes, A/B sizing, SRM, RITE, Krippendorff's α |
@@ -210,7 +211,7 @@ Run `uie <command> --help` for options. Everything the CLI writes lives in `.ui-
 
 ## Ask for a look
 
-The build skill chooses a look for your subject on its own, or uses the one you name. There are nine, each with open-licence fonts for English and Chinese, a token file and a ready `DESIGN.md` whose colours already meet WCAG AA:
+The build skill chooses a look for your subject on its own, or uses the one you name. There are ten, each with open-licence fonts for English and Chinese, a token file and a ready `DESIGN.md` whose colours already meet WCAG AA:
 
 | Look | Fits | Say something like |
 |---|---|---|
@@ -219,12 +220,13 @@ The build skill chooses a look for your subject on its own, or uses the one you 
 | `bold-community` | clubs, sports teams, festivals, youth programmes | "bold and fun", "活泼一点" |
 | `ink-heritage` | heritage crafts, tea houses, family businesses with history; larger text for older visitors | "traditional Chinese", "有老字号的感觉" |
 | `nature-calm` | small hotels, retreats, gardens, wellbeing | "calm and natural", "自然安静" |
+| `modern-bright` | modern small brands, studios, services, launches | "clean and modern", "现代简洁" |
 | `product-clean` | a product with one strong thing to show | "like Apple's site", "苹果官网那种" |
 | `friendly-material` | apps and services with many actions | "Google / Material style" |
 | `civic-plain` | public services and forms people must get right | "plain like GOV.UK", "像政府服务网站那样朴素" |
 | `product-dark` | developer tools | "dark like Linear" |
 
-A look borrows a way of composing, never a company's identity: no logos, product names, product photography, device frames or fonts the product cannot license. Your product's own subject supplies the imagery and the words. The catalogue and how each look is made specific: [looks/README.md](skills/ui-build/looks/README.md).
+Two products in the same look need not look alike: `uie look <id> --accent <colour>` rebuilds the look around the owner's colour and keeps every pair accessible. A look borrows a way of composing, never a company's identity: no logos, product names, product photography, device frames or fonts the product cannot license. Your product's own subject supplies the imagery and the words. The catalogue and how each look is made specific: [looks/README.md](skills/ui-build/looks/README.md).
 
 ## How it avoids the AI look
 
@@ -330,8 +332,8 @@ Not yet. It covers web front ends; native iOS, Android and desktop apps are out 
 ## Repository layout
 
 ```
-skills/ui-build/          the build skill: SKILL.md, nine looks (generated from looks.json), the starting
-                          stylesheet, page types and fonts
+skills/ui-build/          the build skill: SKILL.md, ten looks (generated from looks.json), the starting
+                          stylesheet, page types, fonts and modules for forms, tools, Chinese pages and craft
 skills/ui-evaluator/      the audit skill: SKILL.md, references (workflows, methods, knowledge,
                           evaluator roles, templates), scripts (uie CLI), assets (schemas, rules, data)
 agents/                   Claude Code subagents generated from the evaluator roles

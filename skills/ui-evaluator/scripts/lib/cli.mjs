@@ -29,6 +29,7 @@ export const COMMANDS = {
   gates: { file: 'gates', summary: 'compute criterion and gate states and the assurance level' },
   report: { file: 'report', summary: 'render report.md / report.html / agree-disagree.csv and lint its language' },
   study: { file: 'study', summary: 'outcomes|ci|time|seq|sus|umux|tlx|desirability|samplesize|discovery|ab|srm|rite|alpha' },
+  look: { file: 'look', summary: 'write a ui-build look into the project, optionally with its own accent, ground hue or larger type' },
   roll: { file: 'roll', summary: 'seeded direction deal with ledger-aware structural parameters' },
   ledger: { file: 'ledger', summary: 'add|list|check the direction ledger' },
   feedback: { file: 'feedback', summary: 'import|stats|set|themes|selftest — normalise, scrub, classify and theme user feedback' },

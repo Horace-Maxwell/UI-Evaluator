@@ -48,6 +48,7 @@
 /* Larger text and targets for older readers or a "care" switch (zh-CN 适老化 asks for ≥ 18 px text, 60 px main
    targets). Put data-care on <html>, or let a look that serves older audiences set these by default. */
 :root[data-care] { --step-0: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem); --control: 3.75rem; --leading-body: 1.7; }
+:root[data-care] :is(.hint, .small, small, figcaption) { font-size: var(--step-0); color: var(--ink); }
 
 /* 2. Base ------------------------------------------------------------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
@@ -138,7 +139,7 @@ strong, b { font-weight: var(--weight-strong); }
 .facts dt { color: var(--ink-2); }
 .facts dd { margin: 0; font-weight: var(--weight-strong); }
 .tag { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--step--1); font-weight: var(--weight-strong); padding: 0.15em 0.6em; border-radius: var(--radius-pill); background: var(--accent-tint); color: var(--on-accent-tint); }
-.placeholder { background: color-mix(in oklch, var(--warning) 14%, var(--surface)); color: var(--ink); border-bottom: 2px dashed var(--warning); padding-inline: 0.2em; }
+.placeholder { display: inline-block; max-width: 100%; background: color-mix(in oklch, var(--warning) 14%, var(--surface)); color: var(--ink); border-bottom: 2px dashed var(--warning); padding-inline: 0.2em; }
 
 /* 6. Actions --------------------------------------------------------------------------------------------------- */
 .btn {
@@ -163,7 +164,14 @@ strong, b { font-weight: var(--weight-strong); }
   min-height: var(--control); padding: 0 var(--space-4); border: 2px solid var(--line-strong); border-radius: var(--radius-sm);
   background: var(--surface); color: var(--ink); width: 100%; max-width: var(--field-width, 100%);
 }
-.textarea { padding-block: var(--space-3); min-height: 8rem; field-sizing: content; }
+.textarea { padding-block: var(--space-3); min-height: 8rem; field-sizing: content; resize: vertical; }
+/* Native pickers keep their behaviour but take the look: the date field's icon in the ink colour, the file button as a
+   secondary button (the 2026-12-01 critic read both defaults as unfinished). */
+.input[type="date"], .input[type="time"] { padding-inline-end: var(--space-3); }
+.input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.8; }
+input[type="file"] { font: inherit; color: var(--ink-2); max-width: 100%; }
+input[type="file"]::file-selector-button { font: inherit; font-weight: var(--weight-strong); min-height: var(--control); margin-inline-end: var(--space-3); padding: 0 var(--space-5); border: 2px solid var(--primary); border-radius: var(--radius-control); background: transparent; color: var(--primary); cursor: pointer; }
+input[type="file"]::file-selector-button:hover { background: var(--accent-tint); }
 .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline-offset: 0; border-color: var(--focus); }
 .input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--error); }
 .error-message { color: var(--error); font-weight: var(--weight-strong); }
@@ -172,7 +180,12 @@ strong, b { font-weight: var(--weight-strong); }
 /* Choice cards on native radios and checkboxes. */
 .choices { display: grid; gap: var(--space-3); border: 0; padding: 0; margin: 0; }
 .choice { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border: 2px solid var(--line); border-radius: var(--radius-md); background: var(--surface); cursor: pointer; min-height: var(--control); }
-.choice input { inline-size: 1.4rem; block-size: 1.4rem; margin: 0.15rem 0 0; accent-color: var(--primary); flex: none; }
+.choice input { appearance: none; inline-size: 1.5rem; block-size: 1.5rem; margin: 0.1rem 0 0; flex: none; display: grid; place-content: center; border: 2px solid var(--line-strong); border-radius: 50%; background: var(--surface); }
+.choice input[type="checkbox"] { border-radius: var(--radius-sm); }
+.choice input::before { content: ""; inline-size: 0.75rem; block-size: 0.75rem; border-radius: inherit; background: var(--on-primary); transform: scale(0); transition: transform var(--dur) var(--ease); }
+.choice input:checked { background: var(--primary); border-color: var(--primary); }
+.choice input:checked::before { transform: scale(1); }
+.choice input:focus-visible { outline: none; }
 .choice:hover { border-color: var(--line-strong); }
 .choice:has(input:checked) { border-color: var(--primary); background: var(--accent-tint); }
 .choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -194,5 +207,5 @@ td.num, th.num { text-align: end; }
 
 /* 10. Preferences and print ------------------------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
-@media (forced-colors: active) { .btn, .choice, .card, .input, .select, .textarea { border: 2px solid CanvasText; } }
+@media (forced-colors: active) { .btn, .choice, .card, .input, .select, .textarea { border: 2px solid CanvasText; } .choice input { appearance: auto; } .choice input::before { display: none; } }
 @media print { .site-header nav, .btn, .skip-link { display: none; } body { background: #fff; color: #000; } .band { padding-block: var(--space-5); } }

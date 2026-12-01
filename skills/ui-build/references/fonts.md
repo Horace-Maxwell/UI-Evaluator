@@ -11,6 +11,7 @@ Every face below is free to use on a website, including commercial sites. Faces 
 | bold-community | Bricolage Grotesque | Figtree | SIL OFL 1.1 | `family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600&display=swap` |
 | ink-heritage | Noto Serif | Noto Sans | SIL OFL 1.1 | `family=Noto+Serif:wght@600;700&family=Noto+Sans:wght@400;600&display=swap` |
 | nature-calm | Cormorant Garamond | Nunito Sans | SIL OFL 1.1 | `family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600&display=swap` |
+| modern-bright | Plus Jakarta Sans | Plus Jakarta Sans | SIL OFL 1.1 | `family=Plus+Jakarta+Sans:wght@400;600;800&display=swap` |
 | product-clean | the platform face | the platform face | nothing loaded | none |
 | friendly-material | Roboto Flex | Roboto Flex | SIL OFL 1.1 | `family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&display=swap` |
 | civic-plain | Arial | Arial | system face | none |

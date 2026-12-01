@@ -16,25 +16,11 @@ Bands: alternate two grounds; give the section that matters most the accent band
 
 ## Complete: a form people must get right
 
-Sign-up, booking, application, enquiry.
-
-- Start with what people need to know before they begin: what it is for, how long it takes, what they need to have ready.
-- One column, labels above fields, a one-sentence hint where people would hesitate, field widths matched to the answer (`w-10ch` for a phone number, `w-4ch` for a postcode part).
-- Choices as large choice cards on native radios (`choices`, `choice`); dates and times as real lists of what is available, not free text.
-- Avoid `type="number"` for numbers that are not quantities (phone numbers, codes); use `inputmode="numeric"` and `autocomplete`.
-- On submit, validate, then show an error summary at the top that links to each field, and the message next to the field. Keep what people typed.
-- After submitting, say plainly what happens next and when ("We will call you to confirm by Friday"), and what to do if it does not.
-- Long forms: one question or one group per page, with a check-your-answers step before submitting.
+Sign-up, booking, application, enquiry. Say before the first field what it is for and what to have ready; one column; labels above fields; choices as large choice cards; errors summarised at the top and beside each field; after submitting, say what happens next. The details: [forms.md](forms.md).
 
 ## Operate: a tool people use again and again
 
-An order queue, a client list, a dashboard.
-
-- The first screen is the tool, working, with realistic example data clearly marked as an example; no hero, no marketing copy.
-- Name the one question the screen answers; show 3–6 numbers or lists that answer it, each with its threshold written as a number ("more than 3 overdue").
-- Dense but calm: 14–16 px text, tight rows with dividers, tabular figures, one accent for the primary action; status shown with a word or icon as well as colour.
-- Every list has its empty, loading, error and long-content states designed; test with the longest real names and the largest real numbers.
-- Actions that change data can be undone, or ask once before they cannot.
+An order queue, a client list, a dashboard. The first screen is the working tool with realistic, labelled example data; no hero; the one question it answers, with 3–6 numbers that carry thresholds; every state designed. The details: [tools.md](tools.md).
 
 ## Read: a page people read
 

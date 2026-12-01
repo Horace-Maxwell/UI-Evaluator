@@ -275,6 +275,22 @@ describe('interaction checks in Chromium', { skip, concurrency: 6 }, () => {
     assert.ok(e.incomplete_walks.length >= 1);
   });
 
+  test('an open native modal dialog: the content it covers is not judged for contrast or target size', async () => {
+    const closed = await audit('modal-open.html', ['contrast', 'targets']);
+    const at = (r, c, sel) => r.hits(c).filter((h) => (h.locations || []).some((l) => String(l.selector || '').includes(sel)));
+    assert.ok(at(closed, 'contrast', '#faint').length >= 1, 'faint text is reported when nothing covers it');
+    assert.ok(at(closed, 'targets', '#tiny').length >= 1, `a 14 px button is reported when nothing covers it: ${JSON.stringify(closed.hits('targets').map((h) => [h.title, (h.locations || []).map((l) => l.selector)]))}`);
+    const open = await audit('modal-open.html?open', ['contrast', 'targets']);
+    assert.equal(at(open, 'contrast', '#faint').length, 0, 'text behind an open modal is not judged');
+    assert.equal(at(open, 'targets', '#tiny').length, 0, 'a control behind an open modal is not judged');
+  });
+
+  test('text on a rotated element is sampled inside the element, not at the corners of its upright box', async () => {
+    const r = await audit('rotated-label.html', ['contrast']);
+    const text = r.hits('contrast').filter((h) => /A11Y-11/.test(JSON.stringify(h.criteria || [])));
+    assert.deepEqual(text.map((h) => h.title), [], 'light text on a dark rotated tag passes');
+  });
+
   test('int-bad-dialog: each broken clause of the modal contract is its own hit', async () => {
     const r = await audit('int-bad-dialog.html', ['dialogs']);
     const e = r.entry('dialogs');

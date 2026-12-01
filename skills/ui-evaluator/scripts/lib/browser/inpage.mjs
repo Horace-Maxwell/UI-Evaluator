@@ -80,11 +80,46 @@ function uieHelpers() {
       return { left: x1, top: y1, right: x2, bottom: y2, width: x2 - x1, height: y2 - y1 };
     });
 
+  /**
+   * The open modal dialog, if any: a <dialog> shown with showModal(), or a rendered element with aria-modal="true".
+   * While one is open, the page behind it is inert for the user (the browser makes it so for dialog:modal), so the
+   * checks judge the dialog and not the content it covers.
+   */
+  U.openModal = () => {
+    let m = null;
+    try {
+      m = document.querySelector('dialog:modal');
+    } catch {
+      m = null;
+    }
+    if (m) return m;
+    for (const el of document.querySelectorAll('[aria-modal="true"]')) {
+      const r = el.getBoundingClientRect();
+      const s = getComputedStyle(el);
+      if (r.width * r.height > 0 && s.display !== 'none' && s.visibility === 'visible') return el;
+    }
+    return null;
+  };
+  /** True for an element covered by an open modal: outside it, not one of its ancestors, not in an open popover. */
+  U.behindModal = (el) => {
+    const m = U.openModal();
+    if (!m || !el || el.nodeType !== 1) return false;
+    if (m.contains(el) || el.contains(m)) return false;
+    try {
+      if (el.closest(':popover-open')) return false;
+    } catch {
+      /* :popover-open unsupported */
+    }
+    return true;
+  };
+
   /** Visible to a sighted user at rest: rendered, not hidden, not transparent, not clipped away, not an sr-only box. */
-  U.isVisible = (el, { minOpacity = 0.05 } = {}) => {
+  // includeBehindModal: true for the dialogs check, which must see what an open modal covers.
+  U.isVisible = (el, { minOpacity = 0.05, includeBehindModal = false } = {}) => {
     if (!el) return false;
     if (el.nodeType !== 1) el = el.parentElement;
     if (!el || !el.isConnected) return false;
+    if (!includeBehindModal && U.behindModal(el)) return false;
     return memo(`vis${minOpacity}`, el, () => {
       if (!el.getClientRects().length) return false;
       const s = U.cs(el);
@@ -364,7 +399,18 @@ function uieHelpers() {
 
   const NATIVE_FOCUSABLE = 'a[href],area[href],button,input:not([type=hidden]),select,textarea,summary,iframe,[contenteditable=""],[contenteditable=true],audio[controls],video[controls]';
   U.isDisabled = (el) => !!(el.disabled || el.closest('fieldset[disabled]') && !el.closest('legend') && el.matches('button,input,select,textarea') || el.getAttribute('aria-disabled') === 'true');
-  U.isInert = (el) => !!el.closest('[inert]');
+  // Only a native modal dialog really makes the page behind it inert; an aria-modal="true" widget may not, and the
+  // dialogs check reports exactly that, so it is not treated as inert here.
+  U.isInert = (el) => {
+    if (el.closest('[inert]')) return true;
+    let native = null;
+    try {
+      native = document.querySelector('dialog:modal');
+    } catch {
+      native = null;
+    }
+    return !!native && U.behindModal(el) && !native.contains(el);
+  };
   U.tabbable = (el) => {
     if (!el || el.nodeType !== 1 || U.isInert(el)) return false;
     if (el.disabled) return false;

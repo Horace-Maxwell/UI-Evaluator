@@ -4,6 +4,20 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 
 ## Unreleased
 
+### The rewrite, phase 2
+
+Builds that differ by product, read only what the page needs, and get a second pair of eyes; the audit stops judging what a modal dialog covers.
+
+- **`uie look <id> [--accent <colour>] [--ground-hue <deg>] [--care]`** writes a look into the project around the owner's colour, a ground temperature or larger type for older readers. The colours are solved again, so every pair still passes, and an existing `DESIGN.md` is never overwritten (`DESIGN.look.md` instead). The generator moved into the CLI (`scripts/lib/looks/generate.mjs`); `tools/build-looks.mjs` uses it.
+- **A tenth look, `modern-bright`**, and choosing rules against the convergence the phase-1 trial showed (both English briefs got warm-craft, both Chinese briefs ink-heritage): choose by the subject's character, never by the language; ink-heritage only for a real tradition; colour makes two pages in one look different.
+- **Modules read only when the page needs them** (`skills/ui-build/references/`): `forms.md`, `tools.md`, `chinese.md` (with the 适老化 profile and WeChat rules) and `craft.md` (images, Core Web Vitals, motion, modern CSS). `npm run validate` keeps the entry under 3,000 words, the files always read under 6,000, each module under 1,200, and the worst case with three modules under 8,000.
+- **The polish loop keeps a log** (`.ui-evaluator/polish.md`), and **the screenshot critic has its own brief** (`references/critic.md`): yes or no, then three changes that each name where and what.
+- **`uie init --page <file or folder> [--mode]`** points the checks at a page made of files, so a builder's floor check needs no hand-edited config.
+- **Content behind an open modal dialog is no longer judged.** Contrast, layout, target and state checks skip what an open modal covers (`dialog:modal`, or a rendered `aria-modal="true"` element); only a native modal counts as making the background inert, so the dialogs check still reports an `aria-modal` dialog whose background stays live. The phase-1 and 2026-11-04 builds had reported overlap and contrast on the page behind a confirmation dialog.
+- **Text on a rotated element is sampled inside it.** The contrast check's pixel sampling used the upright box around turned text, whose corners lie on the page behind a tilted label, and reported light-on-dark text as failing; it now samples the middle of each line box when the element or an ancestor is rotated (a phase-2 trial page reported three such hits; `tests/fixtures/browser/rotated-label.html`).
+- **What the screenshot critic found, applied to the skill.** In the phase-2 trial the critic rejected all of the first pages for the same reasons, and the skill now says so: write around a missing fact the page can do without and keep placeholders out of the first screen; tell visitors in their own terms what to do when a form cannot send yet, never in words about configuration; for older readers every label and note is at the body size and colour (the care looks and `data-care` now do this for hints and small print); a drawing that would shrink below about 160 px on a phone moves below the text. Choice cards draw their own larger radio and checkbox, with the native control kept in forced-colours mode; a placeholder never breaks across lines.
+- **The starting stylesheet names only generic families**, so `uie lint` no longer counts its fallbacks as faces (TYP-05 and SLP-20 had fired on every ui-build page).
+
 ### The rewrite, phase 1 (ADR-042)
 
 Builds move to a separate skill that starts from a curated look and polishes from screenshots, and the tells become information. A person's blind judgements found the skill's builds less beautiful than plain Claude's in 9 of 12 pairs; the diagnosis (`docs/research/16-build-diagnosis.md`) traced it to the skill's own rules. This changes a gate (a single non-honesty tell no longer fails G4), so the release that carries it is 4.0.0. Whether the new builds look better is not yet measured.

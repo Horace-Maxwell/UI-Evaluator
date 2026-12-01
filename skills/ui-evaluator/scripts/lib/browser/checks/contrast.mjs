@@ -471,7 +471,18 @@ async function pixelSample(page, id, PNG, dsf = 1) {
     }
     el.setAttribute('data-uie-hide-text', '');
     const lines = U.lineBoxes(el).map((l) => ({ l: Math.max(0, l.left), t: Math.max(0, l.top), r: Math.min(innerWidth, l.right), b: Math.min(innerHeight, l.bottom) })).filter((l) => l.r - l.l > 1 && l.b - l.t > 1);
-    return { lines };
+    // A rotated element's line boxes are reported as upright rectangles around the turned text, so their corners lie
+    // outside the element (a tilted label on the page ground). Sampling then sees the page, not the label.
+    let rotated = false;
+    for (let a = el; a && a !== document.documentElement; a = a.parentElement) {
+      const t = getComputedStyle(a).transform;
+      const m = t && t !== 'none' ? new DOMMatrixReadOnly(t) : null;
+      if ((m && (Math.abs(m.b) > 0.005 || Math.abs(m.c) > 0.005)) || (getComputedStyle(a).rotate && getComputedStyle(a).rotate !== 'none')) {
+        rotated = true;
+        break;
+      }
+    }
+    return { lines, rotated };
   }, id);
   if (!info || !info.lines.length) {
     await page.evaluate((elId) => window.__uie.el(elId)?.removeAttribute('data-uie-hide-text'), id).catch(() => {});
@@ -490,7 +501,9 @@ async function pixelSample(page, id, PNG, dsf = 1) {
   const img = decodePng(PNG, buf);
   const samples = [];
   const step = 3;
-  for (const l of info.lines) {
+  for (const line of info.lines) {
+    // Rotated text: sample only the middle of each line box, which lies inside the turned element.
+    const l = info.rotated ? { l: line.l + (line.r - line.l) * 0.2, r: line.r - (line.r - line.l) * 0.2, t: line.t + (line.b - line.t) * 0.3, b: line.b - (line.b - line.t) * 0.3 } : line;
     for (let yy = l.t + 1; yy < l.b - 1; yy += step) {
       for (let xx = l.l + 1; xx < l.r - 1; xx += step) {
         const px = Math.round((xx - x) * dsf);

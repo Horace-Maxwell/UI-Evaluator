@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseDesign } from '../../skills/ui-evaluator/scripts/lib/tokens/design.mjs';
@@ -49,4 +50,29 @@ test('every look sets each colour token the base stylesheet declares', () => {
     const missing = colourTokens.filter((t) => !css.includes(`${t}:`));
     assert.deepEqual(missing, [], `${look.id} does not set ${missing.join(', ')}`);
   }
+});
+
+test('uie look: a customised look keeps every check, writes beside an existing DESIGN.md, refuses a grey accent', async (t) => {
+  const { customise } = await import('../../skills/ui-evaluator/scripts/lib/commands/look.mjs');
+  const { buildLook } = await import('../../skills/ui-evaluator/scripts/lib/looks/generate.mjs');
+  const fillAll = (text) => text.replace(/<[^<>\n]+>/g, 'x').replace(/\[[^\]\n]+\]/g, 'Filled.');
+  for (const [id, opts] of [['ink-heritage', { accent: '#2e6b5a' }], ['warm-craft', { accent: '#f2c94c', groundHue: 230 }], ['bold-community', { accent: 'oklch(0.7 0.15 300)', care: true }], ['editorial', { groundHue: 20 }], ['product-dark', { accent: '#ff0000' }]]) {
+    const base = spec.looks.find((l) => l.id === id);
+    const { look, notes } = customise(base, opts);
+    const d = parseDesign(fillAll(buildLook(look).design), { work: 'new' });
+    const k = checkTokens(d, { surfaces: [{ id: 'home', mode: 'persuade' }] });
+    assert.deepEqual([...d.problems, ...k.errors, ...k.warnings], [], `${id} ${JSON.stringify(opts)}`);
+    if (opts.accent && !base.dark) assert.ok(notes.some((n) => n.startsWith('accent')));
+  }
+  assert.throws(() => customise(spec.looks[0], { accent: '#888888' }), /nearly grey/);
+  assert.throws(() => customise(spec.looks[0], { groundHue: 400 }), /0 to 360/);
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uie-look-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(dir, 'DESIGN.md'), 'owner file');
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'skills/ui-evaluator/scripts/uie.mjs'), 'look', 'nature-calm', '--accent', '#3b6ea5', '--out', dir], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.equal(fs.readFileSync(path.join(dir, 'DESIGN.md'), 'utf8'), 'owner file', 'an existing DESIGN.md is never overwritten without --force');
+  assert.ok(fs.existsSync(path.join(dir, 'DESIGN.look.md')));
+  assert.match(fs.readFileSync(path.join(dir, 'look.css'), 'utf8'), /Customised for this project with uie look: accent from #3b6ea5/);
 });

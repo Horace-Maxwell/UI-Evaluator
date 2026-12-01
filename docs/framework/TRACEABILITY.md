@@ -663,9 +663,9 @@ Paths are relative to `skills/ui-evaluator/` unless they name a framework docume
 |---|---|---|---|
 | AIFE-001 | Learned taste comes only from user corrections (explicit correction, silent edit, repeated nudge, revert, conf… | deferred | rewrite plan of 2026-12-01, phase P3: design-tool adapters, assets and learned taste, after 4.0.0 if needed |
 | AIFE-002 | When a learned rule can be matched in code, it is emitted as a lint, token restriction or test with a one-line… | deferred | rewrite plan of 2026-12-01, phase P3: design-tool adapters, assets and learned taste, after 4.0.0 if needed |
-| AIFE-003 | Worst-case fixtures are plausible and schema-backed: limits come from Zod, the DB or `maxLength`, one mixed da… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| AIFE-004 | A "full house" fixture fills the most crowded screen with the most items, longest names and widest numbers, an… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| AIFE-005 | Every state the screen can be in is listed before the screen is designed. | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| AIFE-003 | Worst-case fixtures are plausible and schema-backed: limits come from Zod, the DB or `maxLength`, one mixed da… | implemented | skills/ui-build/references/tools.md (real limits of the data) |
+| AIFE-004 | A "full house" fixture fills the most crowded screen with the most items, longest names and widest numbers, an… | implemented | skills/ui-build/references/tools.md (worst realistic data, then uie shoot) |
+| AIFE-005 | Every state the screen can be in is listed before the screen is designed. | implemented | skills/ui-build/references/tools.md (every state listed before drawing) |
 | AIFE-006 | The finish gate runs as a Stop hook with at most N rounds and K waivers, each finding is fixed or waived with … | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | AIFE-007 | The end-of-turn scan covers every UI file changed since the session began, not only files seen through editor … | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | AIFE-008 | Body text has letter-spacing ≥0, no font size is set in `vw` alone, text never overflows or overlaps, dynamic … | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
@@ -676,9 +676,9 @@ Paths are relative to `skills/ui-evaluator/` unless they name a framework docume
 | AIFE-013 | Desktop apps (Electron, WebView2) can be audited read-only over CDP. | deferred | rewrite plan of 2026-12-01, phase P3: design-tool adapters, assets and learned taste, after 4.0.0 if needed |
 | AIFE-014 | Motion guidance lives in one table read by both build and review, and review returns a Block or Approve verdic… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | AIFE-015 | App screens are explored as 2–5 coded variants behind a switcher, the user answers with a one-line choice id s… | partial | skills/ui-build/SKILL.md §2 (two or three looks behind a switcher, one-line choice); no tooling yet |
-| AIFE-016 | Any two directions offered share at most one of layout, type, colour and key imagery, and one is redone if a s… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| AIFE-016 | Any two directions offered share at most one of layout, type, colour and key imagery, and one is redone if a s… | partial | uie look --accent and the looks/README.md colour rule make two pages in one look differ; the squint check between offered directions is not implemented |
 | AIFE-017 | A named reference product sets the quality bar, not the style. | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| AIFE-018 | Operational tools stay quiet and dense with the usable app as the first screen and no hero, card mosaic or exp… | implemented | skills/ui-build/references/page-types.md (Operate) |
+| AIFE-018 | Operational tools stay quiet and dense with the usable app as the first screen and no hero, card mosaic or exp… | implemented | skills/ui-build/references/tools.md, skills/ui-build/references/page-types.md (Operate) |
 | AIFE-019 | Live project context is injected into the skill at load time (e.g. `!npx shadcn info --json`), and each critic… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | AIFE-020 | UI-Evaluator's own eval has a no-skill control arm, functional Playwright acceptance beside blind visual revie… | deferred | rewrite plan of 2026-12-01, phase P4: the pilot and full benchmark with three human judges |
 | AIFE-021 | At most three focused modules are loaded per task, chosen by output type, and DESIGN.md is read as a map with … | implemented | skills/ui-build/SKILL.md (read path of five files), tools/validate-skill.mjs (budget) |
@@ -688,26 +688,26 @@ Paths are relative to `skills/ui-evaluator/` unless they name a framework docume
 
 | ID | Practice | Disposition | Where (criteria, files) or reason |
 |---|---|---|---|
-| DSYS-001 | Any control or information revealed only on `:hover` also has a focus or tap path and, where essential, a menu… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| DSYS-001 | Any control or information revealed only on `:hover` also has a focus or tap path and, where essential, a menu… | implemented | skills/ui-build/references/craft.md, forms.md, tools.md (hover never the only path) |
 | DSYS-002 | Text at alpha below 0.55 on light surfaces, or any text tier under 4.5:1, is used only for placeholders and de… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | DSYS-003 | White text on the primary fill reaches 4.5:1, and when it does not the same hue is darkened (WeUI care style) … | implemented | skills/ui-build/SKILL.md §6 (darken along the hue), tools/build-looks.mjs (fills solved along their hue) |
-| DSYS-004 | A switchable zh-CN `care` (适老化) profile sets primary text ≥18 px, main targets 60 px, close buttons only at to… | partial | skills/ui-build/assets/base.css data-care mode and the care looks; the full 适老化 profile is phase P2 |
-| DSYS-005 | A WeChat-hosted profile keeps the top-right capsule area free, uses 2–5 tabs (preferably ≤4) and one tab bar p… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| DSYS-006 | Loaders are local first, at most one animated loader shows per view, long loads offer cancel plus progress, an… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| DSYS-007 | Toasts never carry errors or the only copy of information, and auto-dismissing toasts last at least about 5 s … | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| DSYS-004 | A switchable zh-CN `care` (适老化) profile sets primary text ≥18 px, main targets 60 px, close buttons only at to… | implemented | skills/ui-build/references/chinese.md (适老化), uie look --care, skills/ui-build/assets/base.css data-care |
+| DSYS-005 | A WeChat-hosted profile keeps the top-right capsule area free, uses 2–5 tabs (preferably ≤4) and one tab bar p… | implemented | skills/ui-build/references/chinese.md (Inside WeChat) |
+| DSYS-006 | Loaders are local first, at most one animated loader shows per view, long loads offer cancel plus progress, an… | implemented | skills/ui-build/references/tools.md (loading) |
+| DSYS-007 | Toasts never carry errors or the only copy of information, and auto-dismissing toasts last at least about 5 s … | implemented | skills/ui-build/references/tools.md (actions) |
 | DSYS-008 | Compact modes change control heights and gaps through tokens, and the base spacing unit (`--spacing`) is never… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| DSYS-009 | Durations come from a small named set (e.g. 50, 100, 200 and 400 ms as in SLDS, or 100, 200 and 300 ms as in A… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| DSYS-010 | CJK body line height is at least the Latin body line height plus 0.2 (Spectrum 1.7 against 1.5), supporting I1… | partial | skills/ui-build/assets/base.css :lang(zh) line heights; I18N-05 unchanged |
-| DSYS-011 | Emphasis in CJK text may use a heavier weight (Spectrum extra-bold) as an allowed alternative under I18N-08. | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| DSYS-009 | Durations come from a small named set (e.g. 50, 100, 200 and 400 ms as in SLDS, or 100, 200 and 300 ms as in A… | implemented | skills/ui-build/references/craft.md (motion), looks DESIGN.md motion durations |
+| DSYS-010 | CJK body line height is at least the Latin body line height plus 0.2 (Spectrum 1.7 against 1.5), supporting I1… | implemented | skills/ui-build/references/chinese.md, skills/ui-build/assets/base.css :lang(zh) |
+| DSYS-011 | Emphasis in CJK text may use a heavier weight (Spectrum extra-bold) as an allowed alternative under I18N-08. | implemented | skills/ui-build/references/chinese.md (emphasis) |
 | DSYS-012 | Prose is 45–60 ch wide and headings 20–35 ch (SLDS), cross-checked against the USWDS 64–72 ex range. | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | DSYS-013 | Marketing sections use a padding ladder of 48 → 64 → 96 ("normal") or 64 → 80 → 128 ("spacious") px at below 7… | partial | skills/ui-build/assets/base.css --band-pad 64/96/128 px |
 | DSYS-014 | On persuade pages the largest heading scales 40 → 56 → 64 px with line height 1.1–1.15, while body stays at 16… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | DSYS-015 | Adjacent elements do not mix radius families, pills are reserved for one role (buttons, or avatars and badges,… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | DSYS-016 | Surfaces come in three layers (layout, container, elevated), elevated surfaces differ by shadow in light theme… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| DSYS-017 | Dense tables have no zebra striping by default, highlight the row on hover or focus, and put the header row on… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| DSYS-018 | Length limits and counters count user-perceived characters with `Intl.Segmenter`, especially for CJK and emoji… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| DSYS-017 | Dense tables have no zebra striping by default, highlight the row on hover or focus, and put the header row on… | implemented | skills/ui-build/references/tools.md (tables) |
+| DSYS-018 | Length limits and counters count user-perceived characters with `Intl.Segmenter`, especially for CJK and emoji… | implemented | skills/ui-build/references/forms.md (Intl.Segmenter) |
 | DSYS-019 | Breadcrumbs wrap instead of truncating, accordion icons sit at the start, and modals open with focus on a safe… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| DSYS-020 | Alert headings start with the alert type ("Error: …", "Warning: …"), so status is not carried by colour alone. | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| DSYS-020 | Alert headings start with the alert type ("Error: …", "Warning: …"), so status is not carried by colour alone. | implemented | skills/ui-build/references/forms.md (errors start with the field name) |
 | DSYS-021 | The anti-slop "default look" signatures cover all eight shadcn styles (Vega, Nova, Maia, Lyra, Mira, Luma, Rhe… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | DSYS-022 | When a project depends on antd, Carbon or shadcn, the system's own `DESIGN.md`, MCP server or registry is read… | partial | skills/ui-build/SKILL.md §2: a project design system outranks a look; MCP and registry reads are phase P3 |
 | DSYS-023 | On coarse-pointer devices controls take a larger height set (Spectrum 24/32/40/48 → 30/40/50/60), applied prog… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
@@ -741,46 +741,46 @@ Paths are relative to `skills/ui-evaluator/` unless they name a framework docume
 
 | ID | Practice | Disposition | Where (criteria, files) or reason |
 |---|---|---|---|
-| FCRAFT-001 | At p75 of page loads, measured separately for mobile and desktop, LCP is ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| FCRAFT-002 | The LCP image's `src`/`srcset` is in the initial HTML, it carries `fetchpriority="high"` (at most one or two s… | partial | skills/ui-build/SKILL.md, The floor (first-screen image not lazy-loaded); no check yet |
-| FCRAFT-003 | Every `<img>` and `<video>` has `width` and `height` (or `aspect-ratio`), all `srcset` candidates share one as… | partial | skills/ui-build/SKILL.md, The floor (width and height or aspect ratio); no check yet |
-| FCRAFT-004 | Interaction handlers update the UI first and then yield, never write styles and read layout in the same task, … | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| FCRAFT-001 | At p75 of page loads, measured separately for mobile and desktop, LCP is ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. | implemented | skills/ui-build/references/craft.md (speed on a phone); no check yet beyond FUN-07 |
+| FCRAFT-002 | The LCP image's `src`/`srcset` is in the initial HTML, it carries `fetchpriority="high"` (at most one or two s… | implemented | skills/ui-build/references/craft.md (images), skills/ui-build/SKILL.md (the floor) |
+| FCRAFT-003 | Every `<img>` and `<video>` has `width` and `height` (or `aspect-ratio`), all `srcset` candidates share one as… | implemented | skills/ui-build/references/craft.md (images), skills/ui-build/SKILL.md (the floor) |
+| FCRAFT-004 | Interaction handlers update the UI first and then yield, never write styles and read layout in the same task, … | implemented | skills/ui-build/references/craft.md (speed on a phone) |
 | FCRAFT-005 | When the audience includes mainland China, fonts are self-hosted WOFF2 subsets or system stacks, never loaded … | implemented | skills/ui-build/references/fonts.md (mainland China) |
 | FCRAFT-006 | Component layout uses intrinsic primitives with content-based thresholds (Stack, Cluster, Sidebar, Switcher, C… | implemented | skills/ui-build/assets/base.css §4 layout primitives |
-| FCRAFT-007 | Components that appear at several widths respond to their container with size queries, and style queries are u… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| FCRAFT-008 | Sibling cards align titles, prices and buttons with `grid-template-rows: subgrid`, not fixed heights or JS. | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| FCRAFT-007 | Components that appear at several widths respond to their container with size queries, and style queries are u… | implemented | skills/ui-build/references/craft.md (modern CSS) |
+| FCRAFT-008 | Sibling cards align titles, prices and buttons with `grid-template-rows: subgrid`, not fixed heights or JS. | implemented | skills/ui-build/references/craft.md (modern CSS) |
 | FCRAFT-009 | Section padding and gutters use Utopia space pairs in one `clamp()` each (viewport 360 → 1240 px, base 18 → 20… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | FCRAFT-010 | Body text is 15–25 px with 45–90 characters per line, paragraphs use an indent or a gap but never both, all-ca… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | FCRAFT-011 | Headings use `text-wrap: balance` (effective only up to six lines in Chromium), and `text-wrap: pretty` is use… | implemented | skills/ui-build/assets/base.css (text-wrap balance and pretty) |
 | FCRAFT-012 | Buttons, badges and icon rows may use `text-box: trim-both cap alphabetic` for optical centring, only as an en… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | FCRAFT-013 | Hanging punctuation is done with a negative `text-indent` on display pull-quotes only, never relying on `hangi… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | FCRAFT-014 | Each theme colour token is defined once with `light-dark()` under `color-scheme: light dark`, not in a duplica… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| FCRAFT-015 | Hover, tint and on-colour roles are derived from the accent with `color-mix()`, relative colour or `contrast-c… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| FCRAFT-016 | Pressed buttons scale to 0.97, entrances start at scale ≥ 0.9, enter and exit use ease-out, UI motion stays un… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| FCRAFT-015 | Hover, tint and on-colour roles are derived from the accent with `color-mix()`, relative colour or `contrast-c… | implemented | skills/ui-build/references/craft.md (modern CSS) |
+| FCRAFT-016 | Pressed buttons scale to 0.97, entrances start at scale ≥ 0.9, enter and exit use ease-out, UI motion stays un… | implemented | skills/ui-build/references/craft.md (motion) |
 | FCRAFT-017 | Gestures apply the delta immediately and animate only past a threshold, destructive gesture actions fire only … | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | FCRAFT-018 | Springs are written with generated `linear()` stops behind `@supports (animation-timing-function: linear(0, 1)… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| FCRAFT-019 | Popovers and dialogs animate in and out with `@starting-style` and `transition-behavior: allow-discrete`, and … | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| FCRAFT-019 | Popovers and dialogs animate in and out with `@starting-style` and `transition-behavior: allow-discrete`, and … | implemented | skills/ui-build/references/craft.md (motion) |
 | FCRAFT-020 | Multi-page sites may opt in to cross-document view transitions with `@view-transition { navigation: auto; }` i… | implemented | skills/ui-build/assets/base.css (@view-transition under no-preference) |
 | FCRAFT-021 | Scroll-driven animations sit inside `@supports (animation-timeline: view())` and a reduced-motion query, with … | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| FCRAFT-022 | Toggles, menus and modals use native primitives (`popover`, invoker commands, `<details name>`, `<dialog>`) be… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| FCRAFT-023 | Fixed-format fields are sized in characters, numbers use `inputmode="numeric"` with `type="text"` (never `type… | implemented | skills/ui-build/references/page-types.md (Complete), assets/base.css field widths |
+| FCRAFT-022 | Toggles, menus and modals use native primitives (`popover`, invoker commands, `<details name>`, `<dialog>`) be… | implemented | skills/ui-build/references/craft.md (modern CSS) |
+| FCRAFT-023 | Fixed-format fields are sized in characters, numbers use `inputmode="numeric"` with `type="text"` (never `type… | implemented | skills/ui-build/references/forms.md, skills/ui-build/assets/base.css field widths |
 | FCRAFT-024 | Text areas auto-grow with `field-sizing: content`, capped by `max-block-size` and floored by `min-block-size`,… | implemented | skills/ui-build/assets/base.css .textarea (field-sizing: content) |
-| FCRAFT-025 | A native `<select>` is styled with `appearance: base-select` only as an enhancement, and selects are never reb… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| FCRAFT-025 | A native `<select>` is styled with `appearance: base-select` only as an enhancement, and selects are never reb… | implemented | skills/ui-build/references/forms.md (choices) |
 | FCRAFT-026 | Single-file pages scope component styles with `@scope`, including a lower boundary where needed, instead of BE… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| FCRAFT-027 | Hand-drawn SVG icons follow Lucide's grid (24 × 24, ≥ 1 px padding, 2 px strokes, round joins and caps), image… | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
+| FCRAFT-027 | Hand-drawn SVG icons follow Lucide's grid (24 × 24, ≥ 1 px padding, 2 px strokes, round joins and caps), image… | implemented | skills/ui-build/references/craft.md (images and drawings) |
 
 ## 15 · Evidence on generated UI (EVID)
 
 | ID | Practice | Disposition | Where (criteria, files) or reason |
 |---|---|---|---|
 | EVID-001 | The build loop feeds rendered screenshots back to the agent as feedback, not only execution results. | implemented | skills/ui-build/SKILL.md §4–5, uie shoot (scripts/lib/commands/shoot.mjs) |
-| EVID-002 | A VLM critic reviews the rendered page for up to three refinement cycles. | partial | skills/ui-build/SKILL.md §7: one isolated screenshot critic, one round |
-| EVID-003 | Each repair round targets one prioritised rubric item, carries a history of earlier fixes, and the best-scorin… | implemented | skills/ui-build/SKILL.md §5: one gap per round, at most three, the best version kept |
+| EVID-002 | A VLM critic reviews the rendered page for up to three refinement cycles. | partial | skills/ui-build/references/critic.md: one isolated screenshot critic, one round |
+| EVID-003 | Each repair round targets one prioritised rubric item, carries a history of earlier fixes, and the best-scorin… | implemented | skills/ui-build/SKILL.md §5 (one gap per round, polish.md log, the best version kept) |
 | EVID-004 | Generation includes a self-critique step on the rendered GUI, bounded to avoid token cost without gain. | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | EVID-005 | Generation retrieves several grounded examples (k around 7, not 1) as references. | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | EVID-006 | Pages are generated with real content, never placeholder text. | implemented | skills/ui-build/SKILL.md §1, §3 and Honesty: real content from PRODUCT.md, visible placeholders |
 | EVID-007 | LLM critique is prompted with expert few-shot exemplar critiques and visual prompting (annotated regions). | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
-| EVID-008 | Critique is localised and grounded in specific regions, the way sketch annotations are, not a holistic ranking… | partial | skills/ui-build/SKILL.md §7: the critic names three changes, each in one sentence |
+| EVID-008 | Critique is localised and grounded in specific regions, the way sketch annotations are, not a holistic ranking… | implemented | skills/ui-build/references/critic.md (each change names where on the page and what) |
 | EVID-009 | Every prohibition in the build guidance is paired with a concrete alternative, and typography and colour rules… | partial | skills/ui-build/looks/README.md and SKILL.md state what to do; the ui-evaluator knowledge files are not yet rewritten (phase P2) |
 | EVID-010 | Page generation is not forced into a structured output format such as JSON. | deferred | rewrite plan of 2026-12-01, phase P2: build modules, the polish loop and the floor pass |
 | EVID-011 | The benchmark's primary question is "Which would you deliver to the client?" as a forced choice, with "more be… | deferred | rewrite plan of 2026-12-01, phase P4: the pilot and full benchmark with three human judges |
