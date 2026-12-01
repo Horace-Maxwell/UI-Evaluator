@@ -21,6 +21,7 @@ export const COMMANDS = {
   packet: { file: 'packet', summary: 'build the input packet for an isolated role' },
   wait: { file: 'wait', summary: 'wait inside the turn until subagents\' output files arrive' },
   next: { file: 'next', summary: 'where the audit run stands, and the next command to run' },
+  shoot: { file: 'shoot', summary: 'screenshots of one page at a few widths, with overflow, errors and failed fonts', browser: true },
   probe: { file: 'probe', summary: 'perform an interaction recipe and record evidence', browser: true },
   journey: { file: 'journey', summary: 'replay a journey and check its success condition', browser: true },
   findings: { file: 'findings', summary: 'validate|merge|split|apply-verdicts|rate|queue|set|dismiss|link|list|show|agreement|promote' },

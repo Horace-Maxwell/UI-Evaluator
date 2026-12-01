@@ -1,5 +1,7 @@
 # Workflow: build
 
+> **Since 4.0.0 (ADR-042), new pages are built with the ui-build skill** (`../../../ui-build/SKILL.md`): a curated look, real content, screenshot polish, then the floor. This workflow remains for changes inside a project that is being audited and fixed here.
+
 Implement UI to the locked direction and to the floor, with mechanical checks running during the build. The builder can run checks and fix what they find. The builder never certifies quality: the verdict comes from the independent `audit`, because people grading their own work skew positive.
 
 ## Contents

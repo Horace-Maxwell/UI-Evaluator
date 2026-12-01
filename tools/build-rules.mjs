@@ -40,7 +40,7 @@ const OVERLAY = {
   'CMP-04': { check: 'states', sev: 3 }, 'CMP-05': { eval: 'tool-or-judged', check: 'states', sev: 3 }, 'CMP-06': { check: 'targets', sev: 2 },
   'CPY-01': { check: 'copy', sev: 2 }, 'CPY-02': { check: 'copy', sev: 2, waivable: false }, 'CPY-03': { check: 'copy', sev: 1 }, 'CPY-04': { check: 'forms', sev: 3 },
   'I18N-01': { check: 'i18n', sev: 2, scope: 'cjk' }, 'I18N-02': { check: 'i18n', sev: 2, scope: 'cjk' }, 'I18N-03': { check: 'lint', sev: 2 },
-  'DEC-01': { eval: 'product' }, 'DEC-02': { eval: 'design' }, 'DEC-03': { eval: 'direction' }, 'DEC-04': { eval: 'ledger' },
+  'DEC-01': { eval: 'product' }, 'DEC-02': { eval: 'design' }, 'DEC-03': { eval: 'direction' }, 'DEC-04': { eval: 'ledger', advisory: true }, 'DEC-05': { eval: 'tell-density' },
   'USE-01': { eval: 'he-protocol' }, 'USE-02': { eval: 'consolidation' }, 'USE-03': { eval: 'verification' }, 'USE-04': { eval: 'ratings' },
   'USE-05': { eval: 'no-open-p0' }, 'USE-06': { eval: 'p1-decisions' }, 'USE-07': { eval: 'cw' }, 'USE-08': { eval: 'task-suitability' },
   'USE-09': { eval: 'coverage' }, 'USE-10': { eval: 'cross-screen' }, 'USE-11': { eval: 'hax' },
@@ -50,6 +50,7 @@ const OVERLAY = {
   'EMP-04': { eval: 'critical-tasks' }, 'EMP-05': { eval: 'retests' }, 'EMP-06': { eval: 'honest-metrics' },
   'EMP-07': { eval: 'desirability', optional: true }, 'EMP-08': { eval: 'experiment', optional: true },
 };
+const HONESTY_TELLS = new Set(['SLP-11', 'SLP-12', 'SLP-13']);
 const HARD_SEV = { 'SLP-01': 2, 'SLP-02': 2, 'SLP-03': 2, 'SLP-04': 1, 'SLP-05': 1, 'SLP-06': 2, 'SLP-07': 1, 'SLP-08': 2, 'SLP-09': 2, 'SLP-10': 2, 'SLP-11': 2, 'SLP-12': 3, 'SLP-13': 3, 'SLP-14': 2, 'SLP-15': 1 };
 
 const GATE_OF = (id) => {
@@ -117,10 +118,13 @@ function build() {
     const advisory = !!o.advisory || /advisory/i.test(r.threshold || '') && /never fails|advisory until calibrated/i.test(r.threshold || '');
     rules[r.id] = {
       ...r,
-      level: advisory ? 'advisory' : 'gate',
+      level: advisory || (r.id.startsWith('SLP-') && !HONESTY_TELLS.has(r.id)) ? 'advisory' : 'gate',
       calibrating: /\[calibrating\]/i.test(r.threshold || ''),
       waivable: o.waivable !== undefined ? o.waivable : !['G0', 'G1', 'G2'].includes(r.gate),
       acceptable_via_brief: r.id.startsWith('SLP-') ? !['SLP-12', 'SLP-13'].includes(r.id) : undefined,
+      // ADR-042: of the tells, only the honesty ones (SLP-11 simulated liveness, SLP-12 fabricated proof, SLP-13
+      // placeholder identities) gate G4 one by one; the others are advisory and count toward tell density (DEC-05).
+      ...(r.id.startsWith('SLP-') ? { honesty: HONESTY_TELLS.has(r.id) } : {}),
       default_severity: o.sev ?? HARD_SEV[r.id] ?? (r.id.startsWith('SLP-') ? 1 : null),
       check: o.check || null,
       eval: o.eval || (o.check ? 'tool' : null),

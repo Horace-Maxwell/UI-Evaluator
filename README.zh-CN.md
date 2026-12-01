@@ -77,7 +77,7 @@ npx github:Horace-Maxwell/UI-Evaluator demo --lang zh
 
 <img src="docs/assets/workflow-zh.png" width="880" alt="从需求到报告的工作流：准备、定方向、构建、审计、修复、验证、报告。审计和验证是独立核查。一条虚线从审计出发，经过研究（设计一轮真人测试）和导入（把记录和回答变成问题记录），回到修复。">
 
-- **从产品出发，而不是从默认值出发。** `PRODUCT.md` 记录用户是谁、每个页面唯一要完成的事；`DESIGN.md`（采用 Google 的 design.md 格式）记录设计令牌和决策。带种子的抽签会发出三个方向，其中一个来自模型最想选的前两名之外；方向台账防止下一个项目重复这一个。
+- **从一套风格和产品事实出发。** 构建技能（[ui-build](skills/ui-build/SKILL.md)）先写下需求给了什么、缺了什么，再按题材从九套精选风格里挑一套，写入真实内容，看截图修最明显的问题（最多三轮），最后补齐无障碍和诚实底线。`DESIGN.md`（采用 Google 的 design.md 格式）记录选了哪套风格、为什么合适。
 - **像可用性实验室那样审计。** 先跑确定性的浏览器检查：axe、键盘、在合成背景上算对比度、布局、动效、触控目标和 AI 痕迹。然后交给彼此隔离的评估者：至少三名启发式评估员、按用户画像和关键旅程做的认知走查、设计评审小组和无障碍审查员。每条候选问题都由验证者在渲染出的页面上复核，严重度由至少三名评分者盲评。
 - **引入真实用户。** 可用性测试记录、问卷回答、工单和评论会被导入并清除个人信息，归纳成带计数的主题，再和问题记录关联。SUS、SEQ、调整 Wald 区间、Krippendorff α 等统计一律由脚本计算，绝不手算。
 - **一次只修一个问题。** 每次修复单独复测、单独提交，并由没有参与修复的复核者确认。循环有预算上限和风险熔断。
@@ -105,7 +105,7 @@ npx github:Horace-Maxwell/UI-Evaluator demo --lang zh
 | G1 功能完整性 | 每个页面都能加载，控制台无报错，关键旅程走得通，任何宽度下都没有横向溢出或文字被截断，布局偏移 ≤ 0.1 | L1 |
 | G2 无障碍 | WCAG 2.2 AA：axe、键盘、焦点可见且不被遮挡、对话框、320 px 下可重排、目标尺寸、对比度、表单、语言 | 可自动检查的部分计入 L1，全部计入 L2 |
 | G3 工艺底线 | 字号、行高与行长，颜色和间距令牌，圆角，层次，动效与减少动态，组件状态，文案 | L1 |
-| G4 刻意性 | `PRODUCT.md` 和 `DESIGN.md`、有记录的方向决策、零个硬性 AI 痕迹、每个软性痕迹都有处置 | L1 |
+| G4 刻意性 | `PRODUCT.md` 和 `DESIGN.md`、有记录的风格或方向、没有编造的证明、占位身份或假装实时、任一页面的 AI 痕迹少于四种 | L1 |
 | G5 分析式可用性 | 隔离的启发式评估员和认知走查，经过合并、验证和盲评；没有未处理的 P0，每个 P1 都有决定 | L2 |
 | G6 设计评审 | 至少三名隔离的评审判断针对性、品牌契合度和吸引力；评分只作参考，从不作为通过依据 | L2 |
 | G7 实证验证 | 每轮约五名用户的主持式测试，关键任务无协助完成率至少 80%，观察到的问题修复后复测 | L4 |
@@ -120,7 +120,7 @@ npx github:Horace-Maxwell/UI-Evaluator demo --lang zh
 flowchart LR
   ask["你的请求"] --> router["SKILL.md<br/>识别请求、选择流程"]
   router --> wf["工作流<br/>setup · direct · build · audit<br/>fix · verify · report · study · ingest"]
-  wf -. 读取 .-> know["知识库<br/>规则、风格预设、参考级构图、<br/>方法、角色说明"]
+  wf -. 读取 .-> know["知识库<br/>规则、参考级构图、<br/>方法、角色说明"]
   wf --> cli["uie 命令行"]
   cli --> checks["浏览器检查<br/>（Playwright + axe）"]
   cli --> packets["输入包"] --> roles["隔离角色<br/>9 个子代理"]
@@ -134,10 +134,10 @@ flowchart LR
 |---|---|---|
 | 路由 | 读懂请求，选出要跑的工作流、审计深度，以及在当前输入条件下能做到什么 | [`SKILL.md`](skills/ui-evaluator/SKILL.md) |
 | 工作流 | 分步骤的流程，每个都写明前置条件、产出、需要用户确认的节点和完成标准 | `skills/ui-evaluator/references/workflows/` |
-| 知识库 | 每条标准背后的规则（字体、颜色、布局、动效、组件、文案、无障碍、AI 痕迹、中日韩排版、数据展示），一线团队如何构图，风格预设和平台约定 | `skills/ui-evaluator/references/knowledge/` |
+| 知识库 | 每条标准背后的规则（字体、颜色、布局、动效、组件、文案、无障碍、AI 痕迹、中日韩排版、数据展示），一线团队如何构图和平台约定 | `skills/ui-evaluator/references/knowledge/` |
 | 方法与角色 | 启发式评估、认知走查、验证、盲评、修复循环；每个隔离角色的工作说明 | `references/methods/`、`references/evaluators/`，生成到 `agents/` |
 | `uie` 命令行 | 所有确定性的工作：浏览器检查、静态检查、给隔离角色打包输入、发现项的整个生命周期、门槛、报告、统计。Node 编写，除 Playwright 外没有运行时依赖 | `skills/ui-evaluator/scripts/` |
-| 起步样式表与风格预设 | `reference.css` 和四个风格令牌文件，供 `build` 使用 | `skills/ui-evaluator/assets/base/` |
+| 构建技能 | 构建步骤、九套带字体和令牌的风格、起步样式表 | `skills/ui-build/` |
 | 数据结构与规则 | 技能写出的每种文件都有 JSON Schema；`rules.json` 由质量标准生成 | `skills/ui-evaluator/assets/` |
 | Claude Code 插件 | 9 个斜杠命令、9 个隔离子代理、可选的检查钩子 | `commands/`、`agents/`、`hooks/`、`.claude-plugin/` |
 | 你项目里的工作区 | 根目录的 `PRODUCT.md` 和 `DESIGN.md`；`.ui-evaluator/` 里的每次运行（截图、工具命中、评估者产出、合并后的发现项、验证结论、评分、门槛、报告）和发现项登记册 | 你的项目 |
@@ -176,8 +176,8 @@ npx skills add Horace-Maxwell/UI-Evaluator
 | 命令 | 工作流 |
 |---|---|
 | `/ui-evaluator:setup` | 产品语境、工具、`PRODUCT.md`、关键旅程、评审范围 |
-| `/ui-evaluator:direct` | 新作品的设计方向：候选方向、种子抽签、趋同测试、锁定 `DESIGN.md` |
-| `/ui-evaluator:build` | 按底线构建：先令牌（取自起步样式表，指定了风格时再加风格预设），按一线团队的方法构图，状态齐全、文案、响应式、无障碍、最后才加动效，并做完成度检查 |
+| `/ui-evaluator:direct` | 可选：想先比较几个方向时用，然后再构建 |
+| `/ui-evaluator:build` | 构建技能：整理事实、选一套风格、写真实内容、看截图打磨，最后补齐无障碍和诚实底线 |
 | `/ui-evaluator:audit` | 取证、确定性检查、隔离评估、验证、盲评、门禁、报告 |
 | `/ui-evaluator:study` | 规划可用性测试、问卷或实验 |
 | `/ui-evaluator:ingest` | 把用户反馈和研究结果变成主题、关联问题并重新评级 |
@@ -210,30 +210,33 @@ npx skills add Horace-Maxwell/UI-Evaluator
 
 ## 指定风格
 
-直接说出想要的风格，技能就按那种风格来设计。四个预设来自 [reference-grade.md](skills/ui-evaluator/references/knowledge/reference-grade.md) 背后的研究：各团队自己发布的设计准则，加上在他们线上页面实测的样式数值。
+构建技能会按题材自己挑一套风格，你也可以直接点名。一共九套，每套都配好中英文开源字体、令牌文件和一份现成的 `DESIGN.md`，配色已经达到 WCAG AA：
 
-| 预设 | 你可以这样说 | 得到的效果 |
+| 风格 | 适合 | 你可以这样说 |
 |---|---|---|
-| `apple` | “做成苹果官网那种”“like Apple's site” | 白色与浅灰交替的整幅色带，系统字体 600 字重，48–80 px 的陈述式大标题，所有可点击元素只用一种蓝，胶囊按钮，无阴影的 28 px 圆角块 |
-| `google` | “Google / Material 3 风格” | 白底配淡色调色带，Roboto Flex 500 字重，一个实心胶囊按钮配一个色调按钮，48 px 的 chip，28 px 圆角容器，用表面色调代替阴影 |
-| `govuk` | “像政府服务网站那样朴素好用”“plain like GOV.UK” | 一条蓝色页头，19 px Arial，粗体标题，直角，绿色主按钮和黄色焦点态，长表单一页一问 |
-| `product-dark` | “暗色开发者工具风格”“like Linear / Vercel” | 近黑色单一底色，Inter 紧排大标题，浅色文字，白色主按钮，8 px 圆角，发丝细线，用产品自己的界面当配图 |
+| `warm-craft` 手作暖色 | 面包店、手作工坊、街坊小店 | “温暖手作感” |
+| `editorial` 编辑感 | 作品集、工作室、展览、文化活动 | “杂志感” |
+| `bold-community` 活力社区 | 俱乐部、球队、节庆活动、青少年项目 | “活泼一点” |
+| `ink-heritage` 书卷老字号 | 传统手艺、茶馆、老字号；默认更大的字，照顾年长访客 | “有老字号的感觉” |
+| `nature-calm` 自然安静 | 小酒店、休养地、花园、身心健康 | “自然安静” |
+| `product-clean` 产品级简洁 | 有一样东西值得放大展示的产品 | “苹果官网那种” |
+| `friendly-material` 友好 Material | 操作较多的应用和服务 | “Google / Material 风格” |
+| `civic-plain` 朴素可靠 | 公共服务、必须填对的表单 | “像政府服务网站那样朴素” |
+| `product-dark` 暗色产品 | 开发者工具 | “像 Linear 那样的暗色” |
 
-<img src="docs/assets/styles.png" width="880" alt="同一个演示页面在四个预设下的样子（1280 px）：apple 是白色与浅灰色带加一条黑色预约色带；google 是淡蓝灰色带加炭灰色预约色带；govuk 是直角、绿色按钮和蓝色色带；product-dark 是近黑底色加一条浅色预约色带。">
-
-工作方式：`direct` 把预设写进 `DESIGN.md`（`ui-evaluator.style`），不再为外观抽签；`build` 先加载起步样式表 `assets/base/reference.css`，再加载预设的令牌文件 `assets/base/styles/<名字>.css`。配图和文案仍然来自你的产品本身。风格借的是构图方法，不是公司身份：不用对方的标志、产品名、产品照片或伪造的设备外框；每个预设下无障碍底线都照样成立（某个体系自己的数值低于底线时，比如 GOV.UK 的行高，预设会把它调上来）。如果你没指定风格，技能会从你的产品所在的世界里抽取方向，再按这些团队的方法去构图。完整的配方、规则和如何新增预设，见 [styles.md](skills/ui-evaluator/references/knowledge/styles.md)。
+风格借的是构图方法，不是公司身份：不用对方的标志、产品名、产品照片、设备外框或无权使用的字体。配图和文案来自你的产品本身。风格目录以及怎样让一套风格变成你的产品专属的，见 [looks/README.md](skills/ui-build/looks/README.md)。
 
 ## 它如何避免“AI 味”
 
 “AI 味”来自没人做过决定的默认值。这个技能让决定变得可见、可检查：
 
 1. **语境优先。** 每个界面在 `PRODUCT.md` 里只有一个任务和一种模式（说服、操作、阅读、体验）；品牌用 3–5 组“是 X，而不是 Y”来描述。
-2. **方向来自受众的世界，而不是模型的偏好。** `uie roll` 用种子抽出三个方向：一个来自模型排名前二之外，一个是模型自己的首选（附“似曾相识”风险说明），一个是常规方案；再用替换测试、品类测试和相似度测试做决定。
-3. **AI 痕迹有名字、有计数。** 渐变文字、每段都有的大写小标题、三张一样的图标卡片、编造的社会认同、界面状态上的弹跳缓动……这些痕迹在代码和渲染结果中都会被检查。硬性痕迹必须不存在；软性痕迹必须有处置：已修复、在 `DESIGN.md` 中写明理由后接受、提出异议或延后处理。
+2. **用题材让风格变成专属的。** 构建从一套精选风格出发，再用题材自己的物件、用语和真实信息让它只属于这个产品。熟悉、完成度高的页面第一眼更受欢迎，具体内容让它不和别人撞。
+3. **AI 痕迹有名字、有计数。** 渐变文字、每段都有的大写小标题、三张一样的图标卡片、编造的社会认同、界面状态上的弹跳缓动……这些痕迹在代码和渲染结果中都会被检查。编造的证明、占位身份和假装实时一律不通过；其他痕迹作为提示报告，同一页面出现四种及以上才不通过（[ADR-042](docs/framework/DECISIONS.md#adr-042--builds-start-from-a-curated-look-and-the-tells-become-information)）。
 4. **隔离的评审** 只看截图来判断设计是否专属于这个产品、是否符合品牌、是否有吸引力，必须先写下结论才能看检测器输出，并且永远看不到构建者的设计说明。
-5. **方向台账** 防止下一个项目重复上一个项目的展示字体和页面结构。
-6. **有可以照着做的范本，而不只是禁忌清单。** [reference-grade.md](skills/ui-evaluator/references/knowledge/reference-grade.md) 记录了 Apple、Google、GOV.UK、Carbon、Stripe、Linear 等团队怎样把页面做出完成感：用整幅色带换底色而不是每节套卡片，首屏有真正的分量，卡片只给对象，每段都展示真实的东西。上面的风格预设可以按你的要求直接套用其中一种。
-7. **也不能光秃秃。** 避开默认值不等于把页面删空。构建最后有一道完成度检查，评审的吸引力裁定会让“干净但寡淡”的页面不通过。题材本身的材质（比如书法班的宣纸和印章）被当作要结合产品具体内容来用的参照，而不是要躲开的痕迹（[ADR-035](docs/framework/DECISIONS.md#adr-035--appeal-is-judged-and-gates-g6)）。
+5. **靠截图而不是规则来打磨。** 构建者看 375 和 1280 宽度的截图，修最明显的问题并保留最好的版本；能开子代理时，再请一位只看截图的评审指出最要紧的三处修改。
+6. **有可以照着做的范本，而不只是禁忌清单。** [reference-grade.md](skills/ui-evaluator/references/knowledge/reference-grade.md) 记录了 Apple、Google、GOV.UK、Carbon、Stripe、Linear 等团队怎样把页面做出完成感：用整幅色带换底色而不是每节套卡片，首屏有真正的分量，卡片只给对象，每段都展示真实的东西。上面的九套风格就是把这些研究落到了实处。
+7. **也不能光秃秃。** 避开默认值不等于把页面删空。构建最后有一份十项的完成度清单，评审的吸引力裁定会让“干净但寡淡”的页面不通过。题材本身的材质（比如书法班的宣纸和印章）被当作要结合产品具体内容来用的参照，而不是要躲开的痕迹（[ADR-035](docs/framework/DECISIONS.md#adr-035--appeal-is-judged-and-gates-g6)）。
 
 ## 实测结果
 
@@ -313,7 +316,7 @@ npx skills add Horace-Maxwell/UI-Evaluator
 <details>
 <summary><b>它标出的问题其实没问题。</b></summary>
 
-软性痕迹可以在 `DESIGN.md` 里写明理由后接受，任何问题记录都可以提出异议；但编造的证明和占位身份（SLP-12、SLP-13）永远不能被接受。如果是检测器本身判错了，请用“A finding is wrong”表单提交 issue，这些反馈会用来校准检测器。
+从 4.0.0 起，除非同一页面出现四种及以上，AI 痕迹只作提示；痕迹也可以在 `DESIGN.md` 里写明理由后接受，任何问题记录都可以提出异议；但编造的证明和占位身份（SLP-12、SLP-13）永远不能被接受。如果是检测器本身判错了，请用“A finding is wrong”表单提交 issue，这些反馈会用来校准检测器。
 
 </details>
 
@@ -327,8 +330,9 @@ npx skills add Horace-Maxwell/UI-Evaluator
 ## 仓库结构
 
 ```
-skills/ui-evaluator/      可移植的技能：SKILL.md、参考资料（工作流、方法、知识、评估角色、模板）、
-                          scripts（uie 命令行）、assets（数据结构、规则、数据，base/ 里是起步样式表和风格预设）
+skills/ui-build/          构建技能：SKILL.md、九套风格（由 looks.json 生成）、起步样式表、页面类型和字体
+skills/ui-evaluator/      审计技能：SKILL.md、参考资料（工作流、方法、知识、评估角色、模板）、
+                          scripts（uie 命令行）、assets（数据结构、规则、数据）
 agents/                   由评估角色自动生成的 Claude Code 子智能体
 commands/  hooks/         Claude Code 斜杠命令和可选的检查钩子
 .claude-plugin/           插件清单和插件市场条目

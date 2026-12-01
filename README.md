@@ -77,7 +77,7 @@ Every finding carries a rule ID, a location and its evidence. The boxes below ar
 
 <img src="docs/assets/workflow-en.png" width="880" alt="The workflow from brief to report: setup, direct, build, audit, fix, verify, report. Audit and verify are independent checks. A dashed loop runs from audit to study, a test with real people, then to ingest, where their notes and answers become findings, and back to fix.">
 
-- **Build from the product, not from defaults.** `PRODUCT.md` records who the users are and the one job of each page. `DESIGN.md` (Google's design.md format) records tokens and decisions. A seeded roll deals three directions, one of them from beyond the model's favourites, and a ledger keeps the next project from repeating this one.
+- **Build from a look and the product's facts.** The build skill ([ui-build](skills/ui-build/SKILL.md)) writes down what the brief says and what it leaves out, chooses one of nine curated looks for the subject, writes the real content, looks at screenshots and fixes the biggest visible gap in at most three rounds, then fixes the accessibility and honesty floor. `DESIGN.md` (Google's design.md format) records the look and why it fits.
 - **Audit like a usability lab.** Deterministic browser checks run first: axe, keyboard, contrast on the composited background, layout, motion, target sizes and AI tells. Then isolated evaluators take over: three or more heuristic evaluators, cognitive walkthroughs per persona and journey, a design panel and an accessibility auditor. A verifier re-checks every candidate finding against the rendered page, and at least three raters rate its severity blind.
 - **Bring in real people.** Usability-test notes, survey answers, tickets and reviews are imported, scrubbed of personal data, grouped into themes with counts and linked to findings. Statistics such as SUS, SEQ, adjusted-Wald intervals and Krippendorff's α are computed by script, never by hand.
 - **Fix one thing at a time.** Each fix is re-tested and committed on its own, and a reviewer who did not make it confirms it. Loops have budgets and a risk stop.
@@ -105,7 +105,7 @@ Each criterion is `pass`, `fail`, `not_run`, `not_applicable`, `degraded` or `wa
 | G1 Functional integrity | every route loads, no console errors, critical journeys complete, no overflow or clipped text at any width, layout shift ≤ 0.1 | L1 |
 | G2 Accessibility | WCAG 2.2 AA: axe, keyboard, visible and unobscured focus, dialogs, reflow at 320 px, target size, contrast, forms, language | L1 for the automatable parts, L2 for all |
 | G3 Craft floor | type size, line height and measure, colour and spacing tokens, radii, depth, motion and reduced motion, component states, copy | L1 |
-| G4 Deliberateness | `PRODUCT.md` and `DESIGN.md`, a recorded direction, no hard AI tells, a decision for every soft one | L1 |
+| G4 Deliberateness | `PRODUCT.md` and `DESIGN.md`, a recorded look or direction, no invented proof, placeholder identities or fake liveness, fewer than four AI tells on any page | L1 |
 | G5 Analytical usability | isolated heuristic evaluators and walkthroughs, merged, verified and rated blind; no open P0, a decision for every P1 | L2 |
 | G6 Design panel | at least three isolated critics judge specificity, brand fit and appeal; scores are reported but never pass a page | L2 |
 | G7 Empirical validation | moderated rounds of about five people, critical tasks completed unassisted by at least 80%, observed problems fixed and re-tested | L4 |
@@ -120,7 +120,7 @@ Every criterion has an ID, a threshold, a way to verify it and a source in [QUAL
 flowchart LR
   ask["Your request"] --> router["SKILL.md<br/>routes the request"]
   router --> wf["Workflows<br/>setup · direct · build · audit<br/>fix · verify · report · study · ingest"]
-  wf -. read .-> know["Knowledge<br/>rules, styles, reference-grade,<br/>methods, role instructions"]
+  wf -. read .-> know["Knowledge<br/>rules, reference-grade,<br/>methods, role instructions"]
   wf --> cli["uie CLI"]
   cli --> checks["Browser checks<br/>(Playwright + axe)"]
   cli --> packets["Packets"] --> roles["Isolated roles<br/>9 subagents"]
@@ -134,10 +134,10 @@ flowchart LR
 |---|---|---|
 | Router | reads the request, picks the workflows, the depth and what the input allows | [`SKILL.md`](skills/ui-evaluator/SKILL.md) |
 | Workflows | step-by-step procedures, each with preconditions, outputs, checkpoints and exit criteria | `skills/ui-evaluator/references/workflows/` |
-| Knowledge | the rules behind every criterion (type, colour, layout, motion, components, copy, accessibility, AI tells, CJK, data), how reference teams compose a page, the style presets and platform profiles | `skills/ui-evaluator/references/knowledge/` |
+| Knowledge | the rules behind every criterion (type, colour, layout, motion, components, copy, accessibility, AI tells, CJK, data), how reference teams compose a page and platform profiles | `skills/ui-evaluator/references/knowledge/` |
 | Methods and roles | heuristic evaluation, walkthroughs, verification, blind rating, fix loop; the instructions for each isolated role | `references/methods/`, `references/evaluators/`, generated into `agents/` |
 | `uie` CLI | everything deterministic: browser checks, lint, packets for isolated roles, the findings lifecycle, gates, reports, statistics. Node, no runtime dependencies besides Playwright | `skills/ui-evaluator/scripts/` |
-| Starting stylesheet and presets | `reference.css` and the four style token files used by `build` | `skills/ui-evaluator/assets/base/` |
+| Build skill | the build procedure, nine looks with fonts and tokens, the starting stylesheet | `skills/ui-build/` |
 | Schemas and rules | JSON Schemas for every file the skill writes; `rules.json`, built from the quality bar | `skills/ui-evaluator/assets/` |
 | Claude Code plugin | nine slash commands, nine isolated subagents, the optional lint hook | `commands/`, `agents/`, `hooks/`, `.claude-plugin/` |
 | Your project's workspace | `PRODUCT.md` and `DESIGN.md` at the root; runs (captures, tool hits, evaluator outputs, merged findings, verdicts, ratings, gates, report) and the findings register in `.ui-evaluator/` | your project |
@@ -176,8 +176,8 @@ Audits come at three depths: quick (reaches at most L1), standard (the default, 
 | Command | Workflow |
 |---|---|
 | `/ui-evaluator:setup` | product context, tooling, `PRODUCT.md`, journeys, scope |
-| `/ui-evaluator:direct` | design direction for new work: candidates, seeded roll, convergence tests, locked `DESIGN.md` |
-| `/ui-evaluator:build` | build to the floor: tokens first (from the starting stylesheet and a style preset, if named), composed the way reference teams compose, full states, copy, responsive, accessibility, motion last, finish pass |
+| `/ui-evaluator:direct` | optional: several directions for an owner who wants to choose, before building |
+| `/ui-evaluator:build` | the ui-build skill: facts, a curated look, real content, screenshot polish, then the accessibility and honesty floor |
 | `/ui-evaluator:audit` | evidence, deterministic checks, isolated evaluators, verification, blind rating, gates, report |
 | `/ui-evaluator:study` | plan a usability test, survey or experiment |
 | `/ui-evaluator:ingest` | user feedback and study results into themes, linked findings and re-rated severity |
@@ -210,30 +210,33 @@ Run `uie <command> --help` for options. Everything the CLI writes lives in `.ui-
 
 ## Ask for a look
 
-Name the look you want and the skill designs in it directly. Four presets come from the research behind [reference-grade.md](skills/ui-evaluator/references/knowledge/reference-grade.md): each team's own guidance and the styles measured on its shipped pages.
+The build skill chooses a look for your subject on its own, or uses the one you name. There are nine, each with open-licence fonts for English and Chinese, a token file and a ready `DESIGN.md` whose colours already meet WCAG AA:
 
-| Preset | Say something like | What you get |
+| Look | Fits | Say something like |
 |---|---|---|
-| `apple` | "make it look like Apple's site", "苹果官网那种" | white and light-grey bands, the platform face at 600 weight, a 48–80 px statement headline, one blue for everything clickable, pill buttons, shadowless 28 px tiles |
-| `google` | "Google / Material style", "做成 Material 3 风格" | white with pale tonal bands, Roboto Flex at 500 weight, one filled pill and one tonal pill, 48 px chips, 28 px containers, surface tones instead of shadows |
-| `govuk` | "plain like GOV.UK", "像政府服务网站那样朴素好用" | one blue header band, 19 px Arial, bold headings, square corners, the green button and the yellow focus state, one question per page |
-| `product-dark` | "dark like Linear or Vercel", "暗色开发者工具风格" | one near-black ground, Inter with a tight display, light ink, a white primary button, 8 px corners, hairline borders, the product's own UI as the imagery |
+| `warm-craft` | bakeries, workshops, makers, neighbourhood services | "warm and handmade", "温暖手作感" |
+| `editorial` | portfolios, studios, galleries, cultural events | "like a magazine", "杂志感" |
+| `bold-community` | clubs, sports teams, festivals, youth programmes | "bold and fun", "活泼一点" |
+| `ink-heritage` | heritage crafts, tea houses, family businesses with history; larger text for older visitors | "traditional Chinese", "有老字号的感觉" |
+| `nature-calm` | small hotels, retreats, gardens, wellbeing | "calm and natural", "自然安静" |
+| `product-clean` | a product with one strong thing to show | "like Apple's site", "苹果官网那种" |
+| `friendly-material` | apps and services with many actions | "Google / Material style" |
+| `civic-plain` | public services and forms people must get right | "plain like GOV.UK", "像政府服务网站那样朴素" |
+| `product-dark` | developer tools | "dark like Linear" |
 
-<img src="docs/assets/styles.png" width="880" alt="The same demo page in the four presets at 1280 pixels: apple with white and light-grey bands and a black booking band; google with pale blue-grey bands and a charcoal booking band; govuk with square corners, a green button and a blue band; product-dark on a near-black ground with a light booking band.">
-
-How it works: `direct` records the preset in `DESIGN.md` (`ui-evaluator.style`) instead of rolling for a look, and `build` loads the starting stylesheet `assets/base/reference.css` and then the preset's token file `assets/base/styles/<name>.css`. The product's own subject still supplies the imagery and the copy. A style borrows a way of composing, never a company's identity: no logos, product names, product photography or fake device chrome, and the accessibility floor holds under every preset (where a system's own value falls below it, such as GOV.UK's line height, the preset raises it). With no look named, the skill deals a direction from your product's world and composes it the way these teams do. Recipes, rules and how to add a preset: [styles.md](skills/ui-evaluator/references/knowledge/styles.md).
+A look borrows a way of composing, never a company's identity: no logos, product names, product photography, device frames or fonts the product cannot license. Your product's own subject supplies the imagery and the words. The catalogue and how each look is made specific: [looks/README.md](skills/ui-build/looks/README.md).
 
 ## How it avoids the AI look
 
 The generic look comes from defaults that nobody decided. The skill makes decisions visible and checkable:
 
 1. **Context first.** Each surface has one job and one mode (persuade, operate, read, experience) in `PRODUCT.md`. A brand is described as three to five "X, not Y" attributes.
-2. **Directions from the audience's world,** not from the model's favourite. `uie roll` deals three directions with a seed: one from beyond the model's top two, the model's own pick with a familiarity note, and the conventional option. Swap, category and similarity tests decide.
-3. **Tells are named and counted.** A catalogue of AI tells (gradient text, tracked-caps eyebrows on every section, three equal icon cards, invented social proof, bounce easing on UI state…) is checked in code and in the render. Hard tells must be absent. Soft tells need a decision: fixed, accepted in `DESIGN.md` with a reason, disputed or deferred.
+2. **A look made specific by the subject.** The build starts from a curated look and makes it this product's with the subject's own object, words and real information. Familiar, finished pages beat unfamiliar ones at first sight; the specifics make them nobody else's.
+3. **Tells are named and counted.** A catalogue of AI tells (gradient text, tracked-caps eyebrows on every section, three equal icon cards, invented social proof, bounce easing on UI state…) is checked in code and in the render and reported with its density. Invented proof, placeholder identities and fake liveness always fail; any other tell is information, and four or more on one page fail ([ADR-042](docs/framework/DECISIONS.md#adr-042--builds-start-from-a-curated-look-and-the-tells-become-information)).
 4. **Isolated critics** judge specificity, brand fit and appeal from screenshots before they may see detector output, and never see the builder's rationale.
-5. **A ledger** stops the next project from repeating the last one's display face and page structure.
-6. **Models to compose by, not only things to avoid.** [reference-grade.md](skills/ui-evaluator/references/knowledge/reference-grade.md) records how Apple, Google, GOV.UK, Carbon, Stripe, Linear and others make a page look finished: bands instead of a card around every section, a hero with real scale, cards only for objects, the real thing in every band. The style presets above apply one of them on request.
-7. **Not bare either.** Avoiding defaults must not leave a page empty. The build ends with a finish pass, and the critics' appeal verdict fails a page that is clean but plain. The subject's own materials, such as a calligraphy class's paper and seal, are references to use with the product's specifics, not tells to avoid ([ADR-035](docs/framework/DECISIONS.md#adr-035--appeal-is-judged-and-gates-g6)).
+5. **Screenshots, not rules, drive the polish.** The builder looks at its page at 375 and 1280 px, fixes the biggest visible gap, and keeps the best version; where it can start a subagent, a critic who sees only the screenshots names the three changes that matter most.
+6. **Models to compose by, not only things to avoid.** [reference-grade.md](skills/ui-evaluator/references/knowledge/reference-grade.md) records how Apple, Google, GOV.UK, Carbon, Stripe, Linear and others make a page look finished: bands instead of a card around every section, a hero with real scale, cards only for objects, the real thing in every band. The looks above apply that research.
+7. **Not bare either.** Avoiding defaults must not leave a page empty. The build ends with a ten-point finish checklist, and the critics' appeal verdict fails a page that is clean but plain. The subject's own materials, such as a calligraphy class's paper and seal, are references to use with the product's specifics, not tells to avoid ([ADR-035](docs/framework/DECISIONS.md#adr-035--appeal-is-judged-and-gates-g6)).
 
 ## Measured results
 
@@ -313,7 +316,7 @@ No. It runs the automatable WCAG 2.2 AA checks and lists the rest for a person. 
 <details>
 <summary><b>It flagged something that is fine.</b></summary>
 
-A soft tell can be accepted in `DESIGN.md` with a reason, and any finding can be disputed; invented proof and placeholder identities (SLP-12, SLP-13) can never be accepted. If a detector is simply wrong, please open an issue with the "A finding is wrong" form: these reports calibrate the detectors.
+Since 4.0.0 a tell is information unless a page carries four or more, and a tell can be accepted in `DESIGN.md` with a reason; any finding can be disputed; invented proof and placeholder identities (SLP-12, SLP-13) can never be accepted. If a detector is simply wrong, please open an issue with the "A finding is wrong" form: these reports calibrate the detectors.
 
 </details>
 
@@ -327,9 +330,10 @@ Not yet. It covers web front ends; native iOS, Android and desktop apps are out 
 ## Repository layout
 
 ```
-skills/ui-evaluator/      the portable skill: SKILL.md, references (workflows, methods, knowledge,
-                          evaluator roles, templates), scripts (uie CLI), assets (schemas, rules, data,
-                          base/: the starting stylesheet and the style presets)
+skills/ui-build/          the build skill: SKILL.md, nine looks (generated from looks.json), the starting
+                          stylesheet, page types and fonts
+skills/ui-evaluator/      the audit skill: SKILL.md, references (workflows, methods, knowledge,
+                          evaluator roles, templates), scripts (uie CLI), assets (schemas, rules, data)
 agents/                   Claude Code subagents generated from the evaluator roles
 commands/  hooks/         Claude Code slash commands and the optional lint hook
 .claude-plugin/           plugin manifest and marketplace entry

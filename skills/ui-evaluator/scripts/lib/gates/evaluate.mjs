@@ -382,6 +382,15 @@ const E = {
   },
   direction(I) {
     const work = I.config.project?.work || 'existing';
+    // ADR-042: a look from the ui-build skill, recorded in DESIGN.md (ui-evaluator.look) with the reason it fits in
+    // the Direction contract section, is a direction record: the builder chose it for the subject, in place of a roll.
+    const look = I.design?.uie?.look;
+    if (look) {
+      const lookFile = path.join(SKILL_DIR, '..', 'ui-build', 'looks', `${look}.css`);
+      if (!exists(lookFile)) return st('fail', `DESIGN.md names the look "${look}", which the ui-build skill does not have`, ['DESIGN.md']);
+      const contract = (I.design.sections || []).includes('Direction contract');
+      return contract ? st('pass', `the look "${look}", with the reason it fits in the Direction contract`, ['DESIGN.md']) : st('fail', `DESIGN.md names the look "${look}" but has no Direction contract saying why it fits`, ['DESIGN.md']);
+    }
     if (work === 'existing') return st('not_applicable', 'no new direction in scope (project.work = existing)');
     const dirs = listDir(I.directionsDir).filter((d) => exists(path.join(I.directionsDir, d, 'decision.md')));
     if (!dirs.length) return st('fail', 'no direction record (directions/<id>/decision.md)');
@@ -407,6 +416,8 @@ const E = {
   ledger(I) {
     const work = I.config.project?.work || 'existing';
     if (work === 'existing') return st('not_applicable', 'no new direction in scope');
+    // ADR-042: advisory. A look is meant to be reused, so variety across builds is measured by the benchmark.
+    if (I.design?.uie?.look && !(I.ledger.entries || []).length) return st('not_applicable', `the look "${I.design.uie.look}" was chosen for the subject; no ledger is kept for looks (ADR-042)`);
     if (!(I.ledger.entries || []).length) return st('fail', 'no ledger entry for the new direction (`uie ledger add`)');
     const v = ledgerVariety(I.ledger);
     // ADR-034: the opt-in cross-project ledger is advisory and never changes the state.
@@ -419,6 +430,28 @@ const E = {
     }
     if (v.first) return st('not_applicable', `first direction in this project (${latest?.id}): nothing earlier to differ from; variety comes from the seeded roll${advisory}`, ['.ui-evaluator/ledger.json']);
     return v.ok ? st('pass', `${v.detail}${advisory}`, ['.ui-evaluator/ledger.json']) : st('fail', `${v.detail}${advisory}`, ['.ui-evaluator/ledger.json']);
+  },
+  // ADR-042: the tells other than the honesty ones are information one by one; a page that carries four or more
+  // distinct ones (Krebs' high tier) reads as generic, and that fails G4. Accepted, experimental and honesty tells are
+  // not counted (the honesty tells gate on their own).
+  'tell-density'(I) {
+    const cs = checkState(I, ['tells', 'copy']);
+    if (!cs.ran) return st('not_run', 'the tells and copy checks did not run');
+    const perPage = new Map();
+    for (const rule of Object.values(I.rules || {})) {
+      if (!rule.id.startsWith('SLP-') || rule.honesty || rule.experimental || rule.class === 'experimental') continue;
+      for (const f of activeFindingsFor(I, rule.id)) {
+        if (f.requested) continue;
+        for (const r of routesOf(f)) {
+          if (!perPage.has(r)) perPage.set(r, new Set());
+          perPage.get(r).add(rule.id);
+        }
+      }
+    }
+    const dense = [...perPage].filter(([, ids]) => ids.size >= 4);
+    const most = [...perPage].sort((a, b) => b[1].size - a[1].size)[0];
+    if (dense.length) return st('fail', `${dense.map(([r, ids]) => `${r || '(no route)'}: ${ids.size} distinct tells (${[...ids].join(', ')})`).join('; ')}; 4 or more on a page reads as generic`);
+    return st('pass', most ? `at most ${most[1].size} distinct tell(s) on a page (${most[0] || '(no route)'}: ${[...most[1]].join(', ')}); below 4` : 'no tells');
   },
   'he-protocol'(I) {
     const he = I.outputs.filter((o) => o.role === 'heuristic-evaluator');
@@ -686,7 +719,9 @@ export function withCatalogueTells(rules) {
       gate: 'G4',
       title: t.title,
       class: 'soft',
-      level: 'gate',
+      // ADR-042: catalogue tells are information; together they count toward tell density (DEC-05).
+      level: 'advisory',
+      honesty: false,
       eval: 'tool',
       check: null,
       waivable: true,

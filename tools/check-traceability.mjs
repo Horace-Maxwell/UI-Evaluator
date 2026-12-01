@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RESEARCH = path.join(ROOT, 'docs/research');
 const TRACE = path.join(ROOT, 'docs/framework/TRACEABILITY.md');
-const PREFIXES = ['IMP', 'DSL', 'LOOP', 'EVAL', 'PLAT', 'HCI', 'CRAFT', 'TOOL', 'PKG', 'PROC'];
+const PREFIXES = ['IMP', 'DSL', 'LOOP', 'EVAL', 'PLAT', 'HCI', 'CRAFT', 'TOOL', 'PKG', 'PROC', 'AIFE', 'DSYS', 'DTOOL', 'FCRAFT', 'EVID', 'BDX'];
 const DISPOSITIONS = new Set(['implemented', 'partial', 'rejected', 'deferred']);
 const ID_RE = new RegExp(`\\b(${PREFIXES.join('|')})-(\\d{2,3})((?:/\\d{2,3})*)\\b`, 'g');
 
@@ -55,6 +55,7 @@ function walk(dir, exts, acc = []) {
 export function citations() {
   const files = [
     ...walk(path.join(ROOT, 'skills/ui-evaluator'), new Set(['.md', '.mjs', '.json'])),
+    ...walk(path.join(ROOT, 'skills/ui-build'), new Set(['.md', '.css', '.json'])),
     ...walk(path.join(ROOT, 'docs/framework'), new Set(['.md'])).filter((f) => !/TRACEABILITY/.test(f)),
     ...walk(path.join(ROOT, 'commands'), new Set(['.md'])),
     ...walk(path.join(ROOT, 'agents'), new Set(['.md'])),
@@ -109,6 +110,12 @@ const NOTE_TITLES = {
   '08': 'Accessibility and verification tooling (TOOL)',
   '09': 'Agent Skills packaging (PKG)',
   '10': 'Design-process frameworks (PROC)',
+  '11': 'AI frontend skills, late 2026 (AIFE)',
+  '12': 'Design systems update (DSYS)',
+  '13': 'Design tools and design-to-code (DTOOL)',
+  '14': 'Frontend craft (FCRAFT)',
+  '15': 'Evidence on generated UI (EVID)',
+  '16': 'Build diagnosis (BDX)',
 };
 
 /** Where an item lives, most specific first: criteria, then skill files, then framework sections. */
@@ -179,7 +186,7 @@ function main() {
       continue;
     }
     if (!DISPOSITIONS.has(r.disposition)) problems.push(`${it.id}: disposition "${r.disposition}" is not implemented, partial, rejected or deferred`);
-    else if ((r.disposition === 'implemented' || r.disposition === 'partial') && !/[\w-]+\.(md|mjs|json)|\b[A-Z0-9]{2,5}-\d{2}\b|§/.test(r.where)) problems.push(`${it.id}: ${r.disposition} but names no file, criterion or section`);
+    else if ((r.disposition === 'implemented' || r.disposition === 'partial') && !/[\w-]+\.(md|mjs|json|css)|\b[A-Z0-9]{2,5}-\d{2}\b|§/.test(r.where)) problems.push(`${it.id}: ${r.disposition} but names no file, criterion or section`);
     else if ((r.disposition === 'rejected' || r.disposition === 'deferred') && r.where.length < 12) problems.push(`${it.id}: ${r.disposition} without a reason`);
   }
   const known = new Set(items.map((i) => i.id));

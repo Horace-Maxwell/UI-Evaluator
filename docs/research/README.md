@@ -1,6 +1,8 @@
 # Research notes — the evidence base
 
-These eleven notes are the evidence the framework is built on. They were written between 2026-10-01 and 2026-10-02 from **primary sources**: repository source code and issue trackers, official design-system token sources, W3C specifications, peer-reviewed papers, and vendor documentation read in full. Every note ends with a numbered **adopt list**: testable practices with their sources and licence notes. Together the notes hold **592 adopt items**. The framework cites them in square brackets (e.g. `[CRAFT-018]`), and [TRACEABILITY](../framework/TRACEABILITY.md) records where each one is implemented, or why it was rejected.
+These seventeen notes are the evidence the framework is built on. Notes 00–10 were written between 2026-10-01 and 2026-10-02 from **primary sources**: repository source code and issue trackers, official design-system token sources, W3C specifications, peer-reviewed papers, and vendor documentation read in full. Every note ends with a numbered **adopt list**: testable practices with their sources and licence notes. Together the notes hold **719 adopt items**. The framework cites them in square brackets (e.g. `[CRAFT-018]`), and [TRACEABILITY](../framework/TRACEABILITY.md) records where each one is implemented, or why it was rejected.
+
+Notes 11–16 were written on 2026-12-01 for the rewrite planned that day, from web sources read that day. Note 16 is different in kind: it diagnoses this repository's own build path and benchmark results. Their adopt items are tracked in TRACEABILITY like the others.
 
 ## The notes
 
@@ -17,6 +19,12 @@ These eleven notes are the evidence the framework is built on. They were written
 | 08 | [Accessibility and verification tooling](08-accessibility-and-verification-tooling.md) | WCAG 2.2 AA coverage by engines, contrast, targets, keyboard and focus, preferences, semantics, CJK; Playwright, axe, Lighthouse, pa11y, visual regression, CSS analytics, DOM→source mapping; experiments E1–E10 | TOOL-01…44 | 13k words |
 | 09 | [Agent Skills packaging](09-agent-skills-packaging.md) | The Agent Skills specification; Claude Code, Codex, Cursor and Gemini CLI specifics; `npx skills` distribution | PKG-01…10 | 1.1k words |
 | 10 | [Design-process frameworks](10-design-process-frameworks.md) | Double Diamond and the GV Design Sprint, as staging for the create side | PROC-001…005 | 0.7k words |
+| 11 | [AI frontend skills](11-ai-frontend-skills.md) | What teaches agents UI design on 2026-12-01: code-gated finish hooks in Impeccable, taste-skill and gstack; learning taste from corrections; OpenAI GPT-5.5 and Anthropic Opus 5.5 guidance; leaked builder prompts; the thin evidence that design skills help | AIFE-001…022 (22 items) | 4.8k words |
+| 12 | [Design systems update](12-design-systems-update.md) | Addendum to note 05: SLDS 2, USWDS 3.14, Spectrum 2, OpenHarmony, WeChat and WeUI care mode, the 适老化 specification, Ant Design 6 and its DESIGN.md, the shadcn styles and bases, Tailwind v4, Primer Brand, guideline changes since 2026-10-01 | DSYS-001…024 (24 items) | 5.8k words |
+| 13 | [Design tools](13-design-tools.md) | Design tools as MCP servers (Figma, Penpot, Sketch, Paper, Stitch and others), design-to-code and prompt-to-app generators, DTCG tokens, visual tests, licensed icons, images and fonts | DTOOL-001…019 (19 items) | 4.2k words |
+| 14 | [Frontend craft](14-frontend-craft.md) | What a hand-built page needs, checked against the knowledge files: Core Web Vitals, intrinsic layout, fluid space, 2024–2026 CSS with Baseline status, native components, form mechanics, icons and labels | FCRAFT-001…027 (27 items) | 5.5k words |
+| 15 | [Generated-UI evidence](15-generated-ui-evidence.md) | Benchmarks and arenas, judge agreement, interventions that helped or hurt, homogeneity, and a measurement protocol with sample sizes for the skill's own benchmark | EVID-001…022 (22 items) | 5.3k words |
+| 16 | [Build diagnosis](16-build-diagnosis.md) | Why the skill's builds lost to a plain agent in the human-judged rounds: load, conflicting instructions, ranked causes, what to keep, cut and restructure | BDX-001…013 (13 items) | 4.9k words |
 
 Course material: Alexandra Ion, *Evaluation: Analytical vs Empirical* (CMU HCII lecture). It is the methodological backbone. Its mapping is in [FRAMEWORK Appendix A](../framework/FRAMEWORK.md#appendix-a--the-cmu-lecture-element-by-element).
 

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = path.join(ROOT, 'skills/ui-evaluator');
+const BUILD = path.join(ROOT, 'skills/ui-build');
 const errors = [];
 const warnings = [];
 const err = (m) => errors.push(m);
@@ -56,8 +57,29 @@ else {
   if (bodyLines > 500) err(`SKILL.md: body has ${bodyLines} lines (budget 500)`);
 }
 
+// 1b. The ui-build skill (ADR-042): front matter, and a text budget. Its point is a short read before the first
+// line of CSS, so its entry stays under 3,000 words and its whole read path under 7,000: a rule added means a rule
+// cut or merged.
+const wordsOf = (t) => t.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
+const buildText = fs.existsSync(path.join(BUILD, 'SKILL.md')) ? read(path.join(BUILD, 'SKILL.md')) : '';
+const bfm = frontMatter(buildText);
+if (!bfm) err('skills/ui-build/SKILL.md: missing or without YAML front matter');
+else {
+  const { name, description } = bfm.fields;
+  if (name !== 'ui-build') err(`skills/ui-build/SKILL.md: name "${name}" must equal the directory name "ui-build"`);
+  if (!description || description.length > 1024 || /[<>]/.test(description)) err('skills/ui-build/SKILL.md: description must be 1–1024 characters without angle brackets');
+  const entry = wordsOf(bfm.body);
+  if (entry > 3000) err(`skills/ui-build/SKILL.md: body has ${entry} words (budget 3,000)`);
+  const readPath = [path.join(BUILD, 'SKILL.md'), path.join(BUILD, 'looks/README.md'), path.join(BUILD, 'assets/PRODUCT.md'), ...walk(path.join(BUILD, 'references'), (p) => p.endsWith('.md'))];
+  const total = readPath.filter((p) => fs.existsSync(p)).reduce((n, p) => n + wordsOf(read(p)), 0);
+  if (total > 7000) err(`skills/ui-build read path has ${total} words (budget 7,000): cut or merge before adding`);
+  for (const m of buildText.matchAll(/\]\(((?:assets|looks|references)\/[\w./-]+)\)/g)) if (!fs.existsSync(path.join(BUILD, m[1]))) err(`skills/ui-build/SKILL.md: referenced path does not exist: ${m[1]}`);
+}
+const looks = spawnSync(process.execPath, [path.join(ROOT, 'tools/build-looks.mjs'), '--check'], { encoding: 'utf8' });
+if (looks.status !== 0) err(`ui-build looks out of date with looks.json: ${(looks.stderr || looks.stdout).trim().split('\n')[0]}`);
+
 // 2. Relative links resolve, in the skill, the docs and the wrapper.
-const mdFiles = [...walk(SKILL, (p) => p.endsWith('.md')), ...walk(path.join(ROOT, 'docs'), (p) => p.endsWith('.md')), ...walk(path.join(ROOT, 'commands'), (p) => p.endsWith('.md')), path.join(ROOT, 'README.md'), path.join(ROOT, 'README.zh-CN.md')].filter((p) => fs.existsSync(p));
+const mdFiles = [...walk(SKILL, (p) => p.endsWith('.md')), ...walk(BUILD, (p) => p.endsWith('.md')), ...walk(path.join(ROOT, 'docs'), (p) => p.endsWith('.md')), ...walk(path.join(ROOT, 'commands'), (p) => p.endsWith('.md')), path.join(ROOT, 'README.md'), path.join(ROOT, 'README.zh-CN.md')].filter((p) => fs.existsSync(p));
 const slug = (h) => h.trim().toLowerCase().replace(/[`*_~]/g, '').replace(/[^\p{Letter}\p{Number}\s-]/gu, '').replace(/\s/g, '-');
 const anchorCache = new Map();
 function anchorsOf(file) {
@@ -102,7 +124,7 @@ for (const f of walk(path.join(SKILL, 'references'), (p) => p.endsWith('.md'))) 
 // 5. Every `uie <command>` named in guidance exists.
 const cli = read(path.join(SKILL, 'scripts/lib/cli.mjs'));
 const commands = new Set([...cli.matchAll(/^\s{2}([a-z]+): \{ file:/gm)].map((m) => m[1]));
-for (const f of [path.join(SKILL, 'SKILL.md'), ...walk(path.join(SKILL, 'references'), (p) => p.endsWith('.md'))]) {
+for (const f of [path.join(SKILL, 'SKILL.md'), ...walk(path.join(SKILL, 'references'), (p) => p.endsWith('.md')), ...walk(BUILD, (p) => p.endsWith('.md'))]) {
   for (const m of read(f).matchAll(/`uie ([a-z]+)\b/g)) if (!commands.has(m[1])) err(`${rel(f)}: \`uie ${m[1]}\` is not a CLI command`);
 }
 
@@ -118,7 +140,7 @@ const GLOBAL_FLAGS = new Set(['root', 'json', 'quiet', 'help']);
 const checkIndex = path.join(SKILL, 'scripts/lib/browser/checks/index.mjs');
 const CHECK_NAMES = new Set(fs.existsSync(checkIndex) ? [...read(checkIndex).matchAll(/from '\.\/([a-z-]+)\.mjs'/g)].map((m) => m[1]) : []);
 const invocationProblems = new Set();
-const guidance = [path.join(SKILL, 'SKILL.md'), ...walk(path.join(SKILL, 'references'), (p) => p.endsWith('.md')), ...walk(path.join(ROOT, 'commands'), (p) => p.endsWith('.md'))];
+const guidance = [path.join(SKILL, 'SKILL.md'), ...walk(path.join(SKILL, 'references'), (p) => p.endsWith('.md')), ...walk(BUILD, (p) => p.endsWith('.md')), ...walk(path.join(ROOT, 'commands'), (p) => p.endsWith('.md'))];
 for (const f of guidance) {
   const t = read(f);
   const invs = [...t.matchAll(/`(uie [^`\n]+)`/g)].map((m) => m[1]);
@@ -156,7 +178,7 @@ for (const pr of invocationProblems) err(pr);
 // 5c. Eval fixture products never appear in the skill, so the skill cannot teach to the test (EVALUATION-PLAN §8).
 const fixturesDir = path.join(ROOT, 'evals/fixtures');
 if (fs.existsSync(fixturesDir)) {
-  const skillFiles = walk(SKILL, (p) => /\.(md|json|mjs|yaml)$/.test(p)).map((p) => [p, read(p).toLowerCase()]);
+  const skillFiles = [...walk(SKILL, (p) => /\.(md|json|mjs|yaml)$/.test(p)), ...walk(BUILD, (p) => /\.(md|json|css)$/.test(p))].map((p) => [p, read(p).toLowerCase()]);
   for (const name of fs.readdirSync(fixturesDir)) {
     const fj = path.join(fixturesDir, name, 'fixture.json');
     if (!fs.existsSync(fj)) continue;
@@ -186,7 +208,8 @@ const market = json('.claude-plugin/marketplace.json');
 const pkg = json('skills/ui-evaluator/scripts/package.json');
 const skillVersion = (skillText.match(/version:\s*"?([\d.]+)"?/) || [])[1];
 const codex = json('.codex-plugin/plugin.json');
-const versions = { 'plugin.json': plugin?.version, '.codex-plugin/plugin.json': codex?.version, 'SKILL.md metadata': skillVersion, 'scripts/package.json': pkg?.version };
+const buildVersion = (buildText.match(/version:\s*"?([\d.]+)"?/) || [])[1];
+const versions = { 'plugin.json': plugin?.version, '.codex-plugin/plugin.json': codex?.version, 'SKILL.md metadata': skillVersion, 'ui-build SKILL.md metadata': buildVersion, 'scripts/package.json': pkg?.version };
 if (codex && codex.name !== plugin?.name) err('.codex-plugin/plugin.json names a different plugin than .claude-plugin/plugin.json');
 if (new Set(Object.values(versions)).size !== 1) err(`versions disagree: ${JSON.stringify(versions)}`);
 if (market && !(market.plugins || []).some((pl) => pl.name === plugin?.name)) err('marketplace.json does not list the plugin by its name');
@@ -216,7 +239,7 @@ for (const f of walk(path.join(SKILL, 'assets'), (p) => p.endsWith('.json'))) {
     err(`${rel(f)}: ${e.message}`);
   }
 }
-const shipped = [SKILL, path.join(ROOT, 'agents'), path.join(ROOT, 'commands'), path.join(ROOT, 'hooks'), path.join(ROOT, '.claude-plugin')];
+const shipped = [SKILL, BUILD, path.join(ROOT, 'agents'), path.join(ROOT, 'commands'), path.join(ROOT, 'hooks'), path.join(ROOT, '.claude-plugin')];
 for (const dir of shipped) {
   for (const f of walk(dir, (p) => /\.(md|mjs|json|csv|html)$/.test(p))) {
     const t = read(f);

@@ -1,5 +1,7 @@
 # Workflow: direct
 
+> **Optional since 4.0.0 (ADR-042).** The ui-build skill chooses a curated look for the subject without a roll. Run this workflow when the owner wants to compare several directions before building.
+
 Choose a deliberate visual direction before any UI code is written, and lock it into `DESIGN.md`. This workflow is the main defence against generic output. Generated UIs look "AI-made" when nothing in them was decided for this product, so the job here is to force decisions that come from the product's own world, and to break the model's habit of picking the same top idea.
 
 ## Contents

@@ -505,3 +505,48 @@ test('a split the verifier judged in the same pass needs no second verifier pass
   assert.deepEqual(statuses(), ['confirmed', 'rejected', 'split']);
   assert.equal(JSON.parse(run('gates', '--json').stdout).criteria['USE-03'].state, 'pass');
 });
+
+test('ADR-042: one non-honesty tell is information; four on a page fail DEC-05; honesty tells still gate G4', (t) => {
+  const { root, runDir } = workspace();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const rules = loadRules();
+  const run = (findings) => {
+    const I = loadInputs(root, runDir);
+    I.checks = { ...I.checks, tells: { state: 'ran' }, lint: { state: 'ran' }, copy: { state: 'ran' } };
+    I.runFindings = findings;
+    return evaluateGates(I, rules, { target: 'L1' });
+  };
+  const one = run([tell('SLP-05', 'open')]);
+  assert.equal(one.criteria['SLP-05'].advisory, true);
+  assert.ok(!one.gates.G4.failing.includes('SLP-05'), 'a single eyebrow tell no longer fails G4');
+  assert.equal(one.criteria['DEC-05'].state, 'pass');
+  const dense = run(['SLP-05', 'SLP-06', 'SLP-07', 'SLP-04'].map((id) => tell(id, 'open', '/')));
+  assert.equal(dense.criteria['DEC-05'].state, 'fail');
+  assert.ok(dense.gates.G4.failing.includes('DEC-05'));
+  const spread = run([tell('SLP-05', 'open', '/'), tell('SLP-06', 'open', '/'), tell('SLP-07', 'open', '/about'), tell('SLP-04', 'open', '/about')]);
+  assert.equal(spread.criteria['DEC-05'].state, 'pass', 'density is counted per page');
+  const honest = run([tell('SLP-12', 'open')]);
+  assert.equal(honest.criteria['SLP-12'].advisory, false);
+  assert.ok(honest.gates.G4.failing.includes('SLP-12'), 'fabricated proof still fails G4');
+  const noTells = loadInputs(root, runDir);
+  noTells.runFindings = [];
+  assert.equal(evaluateGates(noTells, rules, { target: 'L1' }).criteria['DEC-05'].state, 'not_run', 'density needs the tells check to have run');
+});
+
+test('ADR-042: DEC-03 accepts a ui-build look with a Direction contract; DEC-04 is advisory', (t) => {
+  const { root, runDir } = workspace();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const rules = loadRules();
+  const run = (design) => {
+    const I = loadInputs(root, runDir);
+    I.config.project = { ...(I.config.project || {}), work: 'new' };
+    I.design = design;
+    return evaluateGates(I, rules, { target: 'L1' }).criteria;
+  };
+  const ok = run({ uie: { look: 'warm-craft' }, sections: ['Overview', 'Direction contract'], problems: [] });
+  assert.equal(ok['DEC-03'].state, 'pass');
+  assert.equal(ok['DEC-04'].state, 'not_applicable');
+  assert.equal(ok['DEC-04'].advisory, true);
+  assert.equal(run({ uie: { look: 'warm-craft' }, sections: ['Overview'], problems: [] })['DEC-03'].state, 'fail', 'the look needs a reason');
+  assert.equal(run({ uie: { look: 'no-such-look' }, sections: ['Direction contract'], problems: [] })['DEC-03'].state, 'fail');
+});

@@ -1,5 +1,7 @@
 # Anti-slop: the tell catalogue
 
+> **Information, not a build constraint (ADR-042, 4.0.0).** The tells below are reported by audits with their density tier. Only the honesty tells (SLP-11, SLP-12, SLP-13) fail a gate on their own; four or more distinct tells on one page fail DEC-05. A person's blind judgement found that builds steered away from these patterns, including the warm, serif and illustrated looks of §5, looked worse than plain builds (`docs/research/16-build-diagnosis.md`). Use the catalogue to describe what makes a page read as generic, never as a list of looks a builder must avoid.
+
 This file is the versioned catalogue of AI tells behind gate G4 (deliberateness and anti-slop): what each tell looks like, why generated UIs produce it, how `uie lint` and `uie audit` detect it, when it is legitimate, and how to resolve it by deciding instead of swapping [FRAMEWORK §11; CRAFT-013]. Read it in `direct` to know which looks are off-limits unless chosen, in `build` when the lint hook reports an `SLP-` ID, in `audit` when writing the tell report, and in `fix` before resolving any tell. If you are a design critic, write your specificity verdict before reading §2 and §4, for the same anti-anchoring reason that detector output is sealed [CRAFT-012]. Craft rules live in the sibling knowledge files and are linked, not restated. Machine-readable twins: `assets/data/tells.json` and `assets/data/saturated-faces.json`. Gate IDs, names and thresholds come from QUALITY-BAR G4 unchanged. Dated content is as of 2026-10.
 
 ## Contents

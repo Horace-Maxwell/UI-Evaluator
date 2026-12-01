@@ -1,0 +1,198 @@
+/* ui-build base stylesheet. Link it first, then one look (looks/<id>.css), then the page's own CSS.
+   It holds structure, not identity: every colour, face, size and radius comes from the look's tokens. The fallback
+   values below only keep an un-themed page readable; never ship without a look.
+   Plain CSS, no build step, no JavaScript. Uses features that are Baseline in 2026 (light-dark(), color-mix(),
+   :has(), text-wrap, field-sizing where present); each degrades to a working page where it is missing. */
+
+/* 1. Tokens a look may set (fallbacks only) ------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --surface: #fbfaf8; --surface-2: #f3f1ed; --surface-3: #e9e6e0;
+  --ink: #1f1d1a; --ink-2: #5a564f; --line: #dcd8d0; --line-strong: #8a857b;
+  --primary: #2f4a7a; --primary-hover: #263d66; --on-primary: #ffffff; --focus: #2f4a7a; --selection: #dfe6f3;
+  --accent-tint: #e8edf6; --on-accent-tint: #1d2f50;
+  --error: #b3261e; --on-error: #ffffff; --success: #1e6b3a; --on-success: #ffffff;
+  --warning: #8a5a00; --on-warning: #ffffff; --info: #2f4a7a; --on-info: #ffffff;
+  --band-alt: var(--surface-2); --band-accent: var(--accent-tint); --on-band-accent: var(--ink);
+  --band-inverse: var(--ink); --on-band-inverse: var(--surface);
+
+  /* Generic families only: the look names the faces, so a static scan never counts a fallback here as a face. */
+  --font-text: sans-serif; --font-display: var(--font-text); --font-mono: monospace;
+  --weight-text: 400; --weight-strong: 600; --weight-heading: 600; --weight-display: 700;
+  --track-display: -0.02em; --leading-body: 1.6; --leading-heading: 1.25; --leading-display: 1.1;
+
+  /* Fluid type steps (Utopia method: 360 px to 1240 px). A look replaces them with its own scale. */
+  --step--1: clamp(0.833rem, 0.8rem + 0.15vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.13rem + 0.31vw, 1.406rem);
+  --step-2: clamp(1.44rem, 1.32rem + 0.53vw, 1.758rem);
+  --step-3: clamp(1.728rem, 1.53rem + 0.86vw, 2.197rem);
+  --step-4: clamp(2.074rem, 1.77rem + 1.34vw, 2.747rem);
+  --step-5: clamp(2.488rem, 2.03rem + 2.04vw, 3.433rem);
+  --step-6: clamp(2.986rem, 2.31rem + 3.01vw, 4.292rem);
+
+  /* One 4 px spacing scale; sizes between steps are never used. */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+  --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem; --space-10: 8rem;
+  --gutter: var(--space-4); --band-pad: var(--space-8);
+  --container: 72rem; --measure: 38rem; --measure-cjk: 34rem;
+
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 16px; --radius-control: var(--radius-md); --radius-pill: 999px;
+  --shadow-1: none; --shadow-2: 0 8px 24px color-mix(in oklch, var(--ink) 14%, transparent);
+  --control: 3rem; --control-gap: var(--space-3);
+  --ease: cubic-bezier(0.2, 0, 0, 1); --dur: 160ms;
+}
+@media (min-width: 768px) { :root { --gutter: var(--space-6); --band-pad: var(--space-9); } }
+@media (min-width: 1200px) { :root { --band-pad: var(--space-10); } }
+
+/* Larger text and targets for older readers or a "care" switch (zh-CN 适老化 asks for ≥ 18 px text, 60 px main
+   targets). Put data-care on <html>, or let a look that serves older audiences set these by default. */
+:root[data-care] { --step-0: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem); --control: 3.75rem; --leading-body: 1.7; }
+
+/* 2. Base ------------------------------------------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; hanging-punctuation: first last; }
+body {
+  margin: 0; background: var(--surface); color: var(--ink);
+  font: var(--weight-text) var(--step-0) / var(--leading-body) var(--font-text);
+  font-synthesis-weight: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg, video, canvas, picture { display: block; max-width: 100%; height: auto; }
+img { font-style: italic; } /* alt text reads as alt text when the image fails */
+input, button, select, textarea { font: inherit; color: inherit; }
+p, li, dd, figcaption, blockquote { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; }
+p, ul, ol, dl, figure, blockquote { margin: 0; }
+a { color: var(--primary); text-decoration-thickness: from-font; text-underline-offset: 0.18em; }
+a:hover { color: var(--primary-hover); }
+::selection { background: var(--selection); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: var(--space-4); top: -100px; z-index: 100; background: var(--surface); color: var(--ink); padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); }
+.skip-link:focus { top: var(--space-4); }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+/* CJK: taller lines, no tracking, an explicit stack (the look's --font-cjk-* when it sets them). */
+:lang(zh), :lang(ja), :lang(ko) { --leading-body: 1.75; --leading-heading: 1.4; --leading-display: 1.25; --track-display: 0; --measure: var(--measure-cjk); }
+:lang(zh) body, body:lang(zh) { font-family: var(--font-text-cjk, var(--font-text)); }
+:lang(zh) :is(h1, h2, h3, .display) { font-family: var(--font-display-cjk, var(--font-display)); }
+
+/* 3. Type roles ------------------------------------------------------------------------------------------------ */
+.display, h1 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--step-6); line-height: var(--leading-display); letter-spacing: var(--track-display); }
+h2, .h2 { font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--step-4); line-height: var(--leading-heading); letter-spacing: calc(var(--track-display) / 2); }
+h3, .h3 { font-weight: var(--weight-heading); font-size: var(--step-2); line-height: var(--leading-heading); }
+h4, .h4 { font-weight: var(--weight-strong); font-size: var(--step-1); line-height: var(--leading-heading); }
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink); max-width: var(--measure); }
+.small, small { font-size: var(--step--1); }
+.muted { color: var(--ink-2); }
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: var(--space-4); }
+.num, td.num, .tabular { font-variant-numeric: tabular-nums; }
+strong, b { font-weight: var(--weight-strong); }
+
+/* 4. Layout primitives (Every Layout's ideas: the layout adapts to its content, not to named breakpoints) -------- */
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.container-narrow { width: min(100% - 2 * var(--gutter), var(--measure)); margin-inline: auto; }
+.stack { display: flex; flex-direction: column; gap: var(--stack-gap, var(--space-4)); }
+.stack-lg { --stack-gap: var(--space-6); }
+.cluster { display: flex; flex-wrap: wrap; gap: var(--cluster-gap, var(--space-3)); align-items: center; }
+/* Sidebar: side part keeps its width, main part takes the rest, they stack when the main would drop below 55%. */
+.with-sidebar { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.with-sidebar > :first-child { flex-basis: var(--sidebar, 20rem); flex-grow: 1; }
+.with-sidebar > :last-child { flex-basis: 0; flex-grow: 999; min-inline-size: 55%; }
+/* Switcher: a row of equal parts that becomes a column below the threshold. */
+.switcher { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.switcher > * { flex-grow: 1; flex-basis: calc((var(--switch-at, 44rem) - 100%) * 999); }
+/* Grid of objects: as many columns of at least --min as fit. */
+.grid { display: grid; gap: var(--grid-gap, var(--space-5)); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 16rem)), 1fr)); }
+.grid > *, .switcher > *, .with-sidebar > * { min-width: 0; }
+/* Split: text beside the subject's object on wide screens, object first on phones when it carries the meaning. */
+.split { display: grid; gap: var(--space-7); align-items: center; }
+@media (min-width: 880px) { .split { grid-template-columns: 1fr 1fr; } .split--wide-media { grid-template-columns: 5fr 7fr; } }
+
+/* Bands: full-bleed sections in two or three ground tones instead of a card around every section. */
+.band { padding-block: var(--band-pad); }
+.band--tight { padding-block: var(--space-7); }
+.band--alt { background: var(--band-alt); }
+.band--accent { background: var(--band-accent); color: var(--on-band-accent); }
+.band--inverse {
+  --surface: var(--band-inverse); --ink: var(--on-band-inverse); --ink-2: color-mix(in oklch, var(--on-band-inverse) 78%, var(--band-inverse));
+  --line: color-mix(in oklch, var(--on-band-inverse) 24%, var(--band-inverse)); --line-strong: color-mix(in oklch, var(--on-band-inverse) 60%, var(--band-inverse));
+  --focus: var(--on-band-inverse); --primary: var(--on-band-inverse); --primary-hover: color-mix(in oklch, var(--on-band-inverse) 85%, var(--band-inverse)); --on-primary: var(--band-inverse);
+  background: var(--band-inverse); color: var(--on-band-inverse);
+}
+.section-head { display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--measure); margin-bottom: var(--space-7); }
+
+/* 5. Objects ------------------------------------------------------------------------------------------------- */
+/* A card is an object (a class, a plan, a product, a person), never a wrapper for a section. */
+.card { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-1); display: flex; flex-direction: column; gap: var(--space-3); }
+.band--alt .card, .band--accent .card { border-color: transparent; }
+.card--raised { box-shadow: var(--shadow-2); border-color: transparent; }
+.media { border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-2); }
+.media > img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: var(--ratio, 4 / 3); }
+.list-divided { list-style: none; padding: 0; }
+.list-divided > li { padding-block: var(--space-4); border-top: 1px solid var(--line); }
+.list-divided > li:last-child { border-bottom: 1px solid var(--line); }
+.facts { display: grid; grid-template-columns: minmax(7rem, max-content) 1fr; gap: var(--space-3) var(--space-5); }
+.facts dt { color: var(--ink-2); }
+.facts dd { margin: 0; font-weight: var(--weight-strong); }
+.tag { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--step--1); font-weight: var(--weight-strong); padding: 0.15em 0.6em; border-radius: var(--radius-pill); background: var(--accent-tint); color: var(--on-accent-tint); }
+.placeholder { background: color-mix(in oklch, var(--warning) 14%, var(--surface)); color: var(--ink); border-bottom: 2px dashed var(--warning); padding-inline: 0.2em; }
+
+/* 6. Actions --------------------------------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--control); padding: 0 var(--space-5); border: 2px solid var(--primary); border-radius: var(--radius-control);
+  background: var(--primary); color: var(--on-primary); font-weight: var(--weight-strong); text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.btn:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--on-primary); }
+.btn:active { transform: translateY(1px); }
+.btn--secondary { background: transparent; color: var(--primary); }
+.btn--secondary:hover { background: var(--accent-tint); color: var(--primary-hover); }
+.btn--quiet { background: transparent; border-color: transparent; color: var(--primary); padding-inline: var(--space-2); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.btn--block { width: 100%; }
+
+/* 7. Forms ----------------------------------------------------------------------------------------------------- */
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field > label, .legend { font-weight: var(--weight-strong); }
+.hint { color: var(--ink-2); font-size: var(--step--1); }
+.input, .select, .textarea {
+  min-height: var(--control); padding: 0 var(--space-4); border: 2px solid var(--line-strong); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--ink); width: 100%; max-width: var(--field-width, 100%);
+}
+.textarea { padding-block: var(--space-3); min-height: 8rem; field-sizing: content; }
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline-offset: 0; border-color: var(--focus); }
+.input[aria-invalid="true"], .select[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: var(--error); }
+.error-message { color: var(--error); font-weight: var(--weight-strong); }
+/* Width matched to the expected answer (GOV.UK): a phone number is not a paragraph. */
+.w-4ch { --field-width: 8ch; } .w-10ch { --field-width: 14ch; } .w-20ch { --field-width: 26ch; } .w-30ch { --field-width: 36ch; }
+/* Choice cards on native radios and checkboxes. */
+.choices { display: grid; gap: var(--space-3); border: 0; padding: 0; margin: 0; }
+.choice { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border: 2px solid var(--line); border-radius: var(--radius-md); background: var(--surface); cursor: pointer; min-height: var(--control); }
+.choice input { inline-size: 1.4rem; block-size: 1.4rem; margin: 0.15rem 0 0; accent-color: var(--primary); flex: none; }
+.choice:hover { border-color: var(--line-strong); }
+.choice:has(input:checked) { border-color: var(--primary); background: var(--accent-tint); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.error-summary { border: 3px solid var(--error); border-radius: var(--radius-md); padding: var(--space-5); background: var(--surface); }
+.error-summary h2 { font-size: var(--step-1); }
+
+/* 8. Tables and data ------------------------------------------------------------------------------------------- */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: start; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-weight: var(--weight-strong); border-bottom: 2px solid var(--line-strong); }
+td.num, th.num { text-align: end; }
+
+/* 9. Page frame ------------------------------------------------------------------------------------------------ */
+.site-header { padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+.site-header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.wordmark { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--step-1); letter-spacing: var(--track-display); text-decoration: none; color: var(--ink); }
+.site-footer { padding-block: var(--space-8); background: var(--band-alt); color: var(--ink-2); font-size: var(--step--1); }
+
+/* 10. Preferences and print ------------------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) { .btn, .choice, .card, .input, .select, .textarea { border: 2px solid CanvasText; } }
+@media print { .site-header nav, .btn, .skip-link { display: none; } body { background: #fff; color: #000; } .band { padding-block: var(--space-5); } }
