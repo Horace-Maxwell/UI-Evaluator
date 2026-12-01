@@ -72,22 +72,26 @@ const page = (zh, css, body) => `<!doctype html><html><head><meta charset="utf-8
 const fileUrl = (p) => pathToFileURL(p).href;
 
 // ---------------------------------------------------------------- banner and social preview
-function banner(lang, social = false) {
+function banner(lang, social = false, dark = false) {
   const zh = lang === 'zh';
+  // The dark banner is the same sheet in the README's dark theme (GitHub shows it through <picture>).
+  const darkVars = dark ? '#frame { --paper:#171512; --ink:#EEEAE0; --ink2:#B9B2A5; --rule:#4A443B; --red:#F08A72; --sheet:#201D19; }' : '#frame { --sheet:#FBF9F3; }';
+  const tick = TICK.replace('stroke="#C2341B"', 'stroke="var(--red)"');
   const gates = zh ? ['证据', '功能', '无障碍', '工艺底线', '无 AI 痕迹', '可用性', '设计评审', '真实用户'] : ['Evidence', 'Function', 'Accessibility', 'Craft floor', 'No AI tells', 'Usability', 'Design panel', 'Real users'];
-  let rows = gates.map((name, i) => `<div class="row"><span class="mono gid">G${i}</span><span class="gname">${name}</span>${i <= 4 ? TICK : '<span class="box"></span>'}</div>`).join('');
+  let rows = gates.map((name, i) => `<div class="row"><span class="mono gid">G${i}</span><span class="gname">${name}</span>${i <= 4 ? tick : '<span class="box"></span>'}</div>`).join('');
   // Brackets: G0–G4 make L1, G5–G6 add L2, G7 gives L4 (L3 is a person's confirmation, not a gate).
   rows += [[3, 114, 'L1'], [123, 42, 'L2'], [171, 18, 'L4']].map(([t, h, lab]) => `<div class="lvl" style="top:${t}px;height:${h}px"><span>${lab}</span></div>`).join('');
-  const tagline = zh ? '构建、审计、修复网页界面，<br>做到可以核验的标准。' : 'Build, audit and fix web interfaces<br>to a bar you can check.';
-  const spec = zh ? 'WCAG 2.2 AA · 工艺底线 · 零 AI 痕迹 · 独立评估' : 'WCAG 2.2 AA · craft floor · zero AI tells · isolated evaluators';
+  const tagline = zh ? '按可核查的规则，<br>做网页、审网页、修网页。' : 'Build, review and fix web pages<br>against rules you can check.';
+  const spec = zh ? 'WCAG 2.2 AA · 内容不编造 · 没有千篇一律的 AI 味' : 'WCAG 2.2 AA · no made-up content · no generic AI look';
   return page(zh, `
+${darkVars}
 #frame { height:${social ? 440 : 320}px; }
 .inner { position:absolute; left:0; right:0; top:${social ? 60 : 0}px; height:320px; }
 .word { position:absolute; left:52px; top:58px; font-family:"Avenir Next Condensed","Avenir Next",sans-serif; font-weight:700; font-size:98px; line-height:1; letter-spacing:-1.5px; }
 .tag { position:absolute; left:56px; top:178px; font-size:22px; line-height:1.35; color:var(--ink); font-weight:500; }
 .zh .tag { font-size:21px; line-height:1.5; }
 .spec { position:absolute; left:56px; bottom:38px; font-size:12px; color:var(--ink2); }
-.card { position:absolute; right:70px; top:38px; width:262px; border:1.5px solid var(--ink); background:#FBF9F3; padding:12px 14px 10px; }
+.card { position:absolute; right:70px; top:38px; width:262px; border:1.5px solid var(--ink); background:var(--sheet); padding:12px 14px 10px; }
 .card h2 { font-size:13px; font-weight:600; margin-bottom:6px; }
 .row { display:flex; align-items:center; height:24px; border-top:1px solid var(--rule); font-size:14px; }
 .gid { width:32px; font-size:12px; color:var(--ink2); }
@@ -273,6 +277,7 @@ checkCaptions();
 const pages = { 'social-preview': () => banner('en', true) };
 for (const lang of ['en', 'zh']) {
   pages[`banner-${lang}`] = () => banner(lang);
+  pages[`banner-${lang}-dark`] = () => banner(lang, false, true);
   pages[`before-after-cafe-${lang}`] = () => pair(lang, 'cafe');
   pages[`before-after-calligraphy-${lang}`] = () => pair(lang, 'calligraphy');
   pages[`audit-annotated-${lang}`] = () => audit(lang);

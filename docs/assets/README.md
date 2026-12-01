@@ -4,7 +4,7 @@ The images in the two READMEs, where each one comes from, and how its numbers we
 
 | Image | What it shows | Source |
 |---|---|---|
-| `banner-en.png`, `banner-zh.png` | the title, and the eight gates grouped into assurance levels | [QUALITY-BAR.md §3](../framework/QUALITY-BAR.md#3-assurance-levels) |
+| `banner-en.png`, `banner-zh.png`, and `-dark` versions | the title, the one-line description, and the eight gates grouped into assurance levels; the README shows the dark version to readers in a dark theme | [QUALITY-BAR.md §3](../framework/QUALITY-BAR.md#3-assurance-levels) |
 | `social-preview.png` | the English banner at 1280 × 640, for the repository's social preview | as above |
 | `workflow-en.png`, `workflow-zh.png` | the seven workflows and the loop through real users | [FRAMEWORK.md](../framework/FRAMEWORK.md) |
 | `before-after-cafe-en.png`, `before-after-cafe-zh.png` | eval 1, the repair café (English, Persuade), at 1280 px: the iteration-1 baseline against the iteration-3 skill run | [build-benchmark-2026-10-03/eval-1-build-en-repair-cafe/](../../evals/results/build-benchmark-2026-10-03/eval-1-build-en-repair-cafe/) |

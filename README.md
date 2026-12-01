@@ -1,18 +1,33 @@
-<p align="center">
-  <img src="docs/assets/banner-en.png" width="880" alt="UI-Evaluator. Build, audit and fix web interfaces to a bar you can check. A card lists the eight gates: G0 evidence, G1 function, G2 accessibility, G3 craft floor and G4 no AI tells make level L1; G5 usability and G6 design panel add L2; G7 real users gives L4.">
-</p>
+<a name="readme-top"></a>
 
-<p align="center">
-  <b>English</b> · <a href="README.zh-CN.md">中文</a> · <a href="#quick-start">Quick start</a> · <a href="#how-it-works">How it works</a> · <a href="#ask-for-a-look">Styles</a> · <a href="#architecture">Architecture</a> · <a href="#measured-results">Measured results</a> · <a href="#questions">Questions</a> · <a href="docs/README.md">Documentation</a>
-</p>
+**English** · [简体中文](README.zh-CN.md)
 
-<p align="center">
-  <a href="https://github.com/Horace-Maxwell/UI-Evaluator/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Horace-Maxwell/UI-Evaluator?style=flat-square&label=release&color=191714"></a>
-  <a href="https://github.com/Horace-Maxwell/UI-Evaluator/actions/workflows/checks.yml"><img alt="Checks on the main branch" src="https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/UI-Evaluator/checks.yml?branch=main&style=flat-square&label=checks"></a>
-  <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-191714?style=flat-square"></a>
-  <img alt="Node.js 20 or newer" src="https://img.shields.io/badge/node-%E2%89%A5%2020-191714?style=flat-square">
-  <img alt="Checks WCAG 2.2 AA" src="https://img.shields.io/badge/checks-WCAG%202.2%20AA-C2341B?style=flat-square">
-</p>
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-en-dark.png">
+  <img src="docs/assets/banner-en.png" width="880" alt="UI-Evaluator. Build, review and fix web pages against rules you can check: WCAG 2.2 AA, no made-up content, no generic AI look. A card lists the eight gates: G0 evidence, G1 function, G2 accessibility, G3 craft floor and G4 no AI tells make level L1; G5 usability and G6 design panel add L2; G7 real users gives L4.">
+</picture>
+
+### Your coding agent builds, reviews and fixes web pages in a real browser, against rules you can check.
+
+[![Checks](https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/UI-Evaluator/checks.yml?branch=main&style=for-the-badge&label=checks)](https://github.com/Horace-Maxwell/UI-Evaluator/actions/workflows/checks.yml)
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-191714?style=for-the-badge)](LICENSE)
+[![Node.js 20 or newer](https://img.shields.io/badge/node-%E2%89%A5%2020-191714?style=for-the-badge&logo=nodedotjs&logoColor=white)](package.json)
+[![Agent skill for Claude Code, Codex and other clients](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%C2%B7%20Codex-C2341B?style=for-the-badge)](#install)
+
+[![Latest release](https://img.shields.io/github/v/release/Horace-Maxwell/UI-Evaluator?style=flat-square&label=release&color=191714)](https://github.com/Horace-Maxwell/UI-Evaluator/releases/latest)
+[![Checks WCAG 2.2 AA](https://img.shields.io/badge/checks-WCAG%202.2%20AA-C2341B?style=flat-square)](docs/framework/QUALITY-BAR.md)
+[![Offline demo, no account](https://img.shields.io/badge/demo-offline%20%C2%B7%20no%20account-191714?style=flat-square)](#try-it-in-one-line)
+[![Live demo site](https://img.shields.io/badge/live%20demo-GitHub%20Pages-191714?style=flat-square)](https://horace-maxwell.github.io/UI-Evaluator/)
+
+**[Quick start](#quick-start)** · **[Live demo](https://horace-maxwell.github.io/UI-Evaluator/)** · **[Try it in one line](#try-it-in-one-line)** · [How it works](#how-it-works) · [Measured results](#measured-results) · [Questions](#questions) · [Documentation](docs/README.md)
+
+</div>
+
+**In Claude Code:** `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator` · **Codex, Cursor, Gemini CLI and other [Agent Skills](https://agentskills.io) clients:** `npx skills add Horace-Maxwell/UI-Evaluator` · **Try it offline:** `npx github:Horace-Maxwell/UI-Evaluator demo`
+
+---
 
 Ask a coding agent for a web page and you get one in minutes. Too often it is the same page: a tracked-caps label over the headline, half the headline in the accent colour, a row of icon cards, and an address nobody checked.
 
@@ -27,7 +42,19 @@ In a Claude Code session:
 /plugin install ui-evaluator@ui-evaluator
 ```
 
+or, from a terminal, `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator`.
+
 Then ask as you normally would: "Review this checkout page for usability and accessibility before we ship", or "Build a sign-up page for our evening classes; here is what it needs to do". The first time it needs a browser, the skill asks before it downloads Playwright's Chromium (about 110 MB). The review request starts a standard audit, which took about an hour in the benchmark; ask for a quick look if you want less. For other agents, see [Install](#install).
+
+## Try it in one line
+
+```bash
+npx github:Horace-Maxwell/UI-Evaluator demo
+```
+
+Offline, with no account and no browser download (`--lang zh` for Chinese). It runs the skill's static checks on the repair café page below, which a coding agent built without the skill, and prints each finding with its rule ID and location. It then lists what the browser audit adds on the same page, read from a stored run and labelled as such. The [live demo](https://horace-maxwell.github.io/UI-Evaluator/) shows the same output, the page itself and the findings in a table, and is built from the code on every push to the main branch. npx downloads the repository once, about 6 MB.
+
+<div align="right"><a href="#readme-top">⬆ back to top</a></div>
 
 ## Before and after
 
@@ -121,7 +148,7 @@ Isolation is the point of the design: each role gets a packet with only what it 
 
 ## Install
 
-**Claude Code (plugin, recommended).** The two commands in [Quick start](#quick-start) add the skill, nine slash commands, nine isolated subagents and an optional lint hook.
+**Claude Code (plugin, recommended).** The two commands in [Quick start](#quick-start), or `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator` in a terminal, add the skill, nine slash commands, nine isolated subagents and an optional lint hook.
 
 **Any Agent Skills client** (Claude Code, Codex, Cursor, Gemini CLI and others): copy or link `skills/ui-evaluator/` into the client's skills folder, or use the skills installer:
 
@@ -330,6 +357,14 @@ npm run validate
 `npm test` runs the core tests, which need nothing but Node.js. `npm run test:lint` and `npm run test:browser` run the lint and browser suites, the second with the browser runtime installed. `npm run validate` checks packaging, links, agents and rules against the specification, and research traceability. CI runs the core and lint tests and the validation on every push. [tools/bench/](tools/bench/README.md) runs the build benchmark, and `node tools/readme-media/build.mjs` redraws the images in this README from its stored results.
 
 Found a wrong finding, a bug or a missing rule? Use the [issue forms](https://github.com/Horace-Maxwell/UI-Evaluator/issues/new/choose). Report security problems privately, as [SECURITY.md](SECURITY.md) describes. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for changes.
+
+## More from the author
+
+- **[FactPack](https://github.com/Horace-Maxwell/factpack)**: a personal daily news briefing agent
+- **[Horosa Skill](https://github.com/Horace-Maxwell/horosa-skill)**: the Horosa (星阙) divination and astrology skill for AI agents
+- **Horosa 星阙 desktop workstation**: [Windows](https://github.com/Horace-Maxwell/Horosa-Web-App-comprehensively-improved-Windows) · [Mac](https://github.com/Horace-Maxwell/Horosa-Web-App-comprehensively-improved-MacOS)
+
+<div align="right"><a href="#readme-top">⬆ back to top</a></div>
 
 ## Licence and acknowledgements
 

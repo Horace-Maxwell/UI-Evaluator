@@ -1,18 +1,33 @@
-<p align="center">
-  <img src="docs/assets/banner-zh.png" width="880" alt="UI-Evaluator：构建、审计、修复网页界面，做到可以核验的标准。右侧卡片列出八道门禁：G0 证据、G1 功能、G2 无障碍、G3 工艺底线、G4 无 AI 痕迹构成 L1；加上 G5 可用性和 G6 设计评审为 L2；G7 真实用户对应 L4。">
-</p>
+<a name="readme-top"></a>
 
-<p align="center">
-  <a href="README.md">English</a> · <b>中文</b> · <a href="#快速上手">快速上手</a> · <a href="#工作方式">工作方式</a> · <a href="#指定风格">指定风格</a> · <a href="#架构">架构</a> · <a href="#实测结果">实测结果</a> · <a href="#常见问题">常见问题</a> · <a href="docs/OVERVIEW.zh-CN.md">中文总览</a>
-</p>
+[English](README.md) · **简体中文**
 
-<p align="center">
-  <a href="https://github.com/Horace-Maxwell/UI-Evaluator/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/Horace-Maxwell/UI-Evaluator?style=flat-square&label=release&color=191714"></a>
-  <a href="https://github.com/Horace-Maxwell/UI-Evaluator/actions/workflows/checks.yml"><img alt="主分支的自动检查" src="https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/UI-Evaluator/checks.yml?branch=main&style=flat-square&label=checks"></a>
-  <a href="LICENSE"><img alt="许可：Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-191714?style=flat-square"></a>
-  <img alt="需要 Node.js 20 或更高版本" src="https://img.shields.io/badge/node-%E2%89%A5%2020-191714?style=flat-square">
-  <img alt="检查 WCAG 2.2 AA" src="https://img.shields.io/badge/checks-WCAG%202.2%20AA-C2341B?style=flat-square">
-</p>
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-zh-dark.png">
+  <img src="docs/assets/banner-zh.png" width="880" alt="UI-Evaluator：按可核查的规则，做网页、审网页、修网页：WCAG 2.2 AA 无障碍、内容不编造、没有千篇一律的 AI 味。右侧卡片列出八道门禁：G0 证据、G1 功能、G2 无障碍、G3 工艺底线、G4 无 AI 痕迹构成 L1；加上 G5 可用性和 G6 设计评审为 L2；G7 真实用户对应 L4。">
+</picture>
+
+### 让编程 agent 在真实浏览器里，按可核查的规则做网页、审网页、修网页。
+
+[![自动检查](https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/UI-Evaluator/checks.yml?branch=main&style=for-the-badge&label=checks)](https://github.com/Horace-Maxwell/UI-Evaluator/actions/workflows/checks.yml)
+[![许可：Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-191714?style=for-the-badge)](LICENSE)
+[![需要 Node.js 20 或更高版本](https://img.shields.io/badge/node-%E2%89%A5%2020-191714?style=for-the-badge&logo=nodedotjs&logoColor=white)](package.json)
+[![给 Claude Code、Codex 等客户端用的 Agent Skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%C2%B7%20Codex-C2341B?style=for-the-badge)](#安装)
+
+[![最新版本](https://img.shields.io/github/v/release/Horace-Maxwell/UI-Evaluator?style=flat-square&label=release&color=191714)](https://github.com/Horace-Maxwell/UI-Evaluator/releases/latest)
+[![检查 WCAG 2.2 AA](https://img.shields.io/badge/checks-WCAG%202.2%20AA-C2341B?style=flat-square)](docs/framework/QUALITY-BAR.md)
+[![离线演示，不需要账号](https://img.shields.io/badge/demo-offline%20%C2%B7%20no%20account-191714?style=flat-square)](#一行命令试用)
+[![在线演示站](https://img.shields.io/badge/live%20demo-GitHub%20Pages-191714?style=flat-square)](https://horace-maxwell.github.io/UI-Evaluator/zh/)
+
+**[快速上手](#快速上手)** · **[在线演示](https://horace-maxwell.github.io/UI-Evaluator/zh/)** · **[一行命令试用](#一行命令试用)** · [工作方式](#工作方式) · [实测结果](#实测结果) · [常见问题](#常见问题) · [中文总览](docs/OVERVIEW.zh-CN.md)
+
+</div>
+
+**在 Claude Code 里：** `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator` · **Codex、Cursor、Gemini CLI 等支持 [Agent Skills](https://agentskills.io) 的客户端：** `npx skills add Horace-Maxwell/UI-Evaluator` · **离线试用：** `npx github:Horace-Maxwell/UI-Evaluator demo --lang zh`
+
+---
 
 让编程智能体做一个网页，几分钟就能拿到。可惜做出来的常常是同一个页面：标题上方一行字距拉开的大写小标签，标题后半句换成强调色，一排图标卡片，再加一个没人核对过的地址。
 
@@ -27,7 +42,19 @@
 /plugin install ui-evaluator@ui-evaluator
 ```
 
+也可以在终端里运行 `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator`。
+
 然后像平常一样提需求，比如“上线前帮我从可用性和无障碍角度审一下这个结算页”，或者“帮我们的夜校做一个报名页，需求如下……”。第一次需要浏览器时，技能会先征求你的同意，再下载 Playwright 的 Chromium（约 110 MB）。上面的审查请求会启动一次标准审计，基准测试里约需一小时；想省一些，可以说只要快速看一眼。其他智能体的安装方法见[安装](#安装)。
+
+## 一行命令试用
+
+```bash
+npx github:Horace-Maxwell/UI-Evaluator demo --lang zh
+```
+
+离线运行，不需要账号，也不下载浏览器。它对下面那个修车咖啡馆页面（编程智能体在不用技能时做的）运行技能的静态检查，逐条打印发现，带规则编号和位置；然后列出浏览器审查在同一页面上还会查到什么，这部分读自一次存档的运行，输出里也写明了。[在线演示](https://horace-maxwell.github.io/UI-Evaluator/zh/)展示同样的输出、页面本身和发现列表，每次推送到主分支时从代码重新构建。npx 第一次会下载整个仓库，约 6 MB。
+
+<div align="right"><a href="#readme-top">⬆ 回到顶部</a></div>
 
 ## 用之前和用之后
 
@@ -121,7 +148,7 @@ flowchart LR
 
 ## 安装
 
-**Claude Code（插件，推荐）**：[快速上手](#快速上手)里的两条命令会装好技能本体、9 个斜杠命令、9 个隔离子智能体和一个可选的代码检查钩子。
+**Claude Code（插件，推荐）**：[快速上手](#快速上手)里的两条命令，或在终端里运行 `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator`，会装好技能本体、9 个斜杠命令、9 个隔离子智能体和一个可选的代码检查钩子。
 
 **任何支持 Agent Skills 的客户端**（Claude Code、Codex、Cursor、Gemini CLI 等）：把 `skills/ui-evaluator/` 复制或链接到客户端的 skills 目录，或者使用安装器：
 
@@ -328,6 +355,14 @@ npm run validate
 `npm test` 运行核心测试，只需要 Node.js；`npm run test:lint` 和 `npm run test:browser` 分别运行静态检查和浏览器测试，后者需要先装好浏览器运行环境；`npm run validate` 检查打包、链接、子智能体与规则是否与规范同步，以及研究可追溯性。每次推送都会自动运行核心测试、静态检查测试和校验。[tools/bench/](tools/bench/README.md) 用来运行构建基准测试，`node tools/readme-media/build.mjs` 会根据仓库里保存的结果重新生成本页的图片。
 
 发现判错的问题、程序错误或缺少的规则，请用 [issue 表单](https://github.com/Horace-Maxwell/UI-Evaluator/issues/new/choose)提交；安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。修改规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 作者的其他项目
+
+- **[FactPack](https://github.com/Horace-Maxwell/factpack)**：个人每日新闻简报助手
+- **[Horosa Skill](https://github.com/Horace-Maxwell/horosa-skill)**：星阙术数 Skill
+- **星阙 Horosa 工作站**：[Windows](https://github.com/Horace-Maxwell/Horosa-Web-App-comprehensively-improved-Windows) · [Mac](https://github.com/Horace-Maxwell/Horosa-Web-App-comprehensively-improved-MacOS)
+
+<div align="right"><a href="#readme-top">⬆ 回到顶部</a></div>
 
 ## 许可与致谢
 

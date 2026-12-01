@@ -185,7 +185,9 @@ const plugin = json('.claude-plugin/plugin.json');
 const market = json('.claude-plugin/marketplace.json');
 const pkg = json('skills/ui-evaluator/scripts/package.json');
 const skillVersion = (skillText.match(/version:\s*"?([\d.]+)"?/) || [])[1];
-const versions = { 'plugin.json': plugin?.version, 'SKILL.md metadata': skillVersion, 'scripts/package.json': pkg?.version };
+const codex = json('.codex-plugin/plugin.json');
+const versions = { 'plugin.json': plugin?.version, '.codex-plugin/plugin.json': codex?.version, 'SKILL.md metadata': skillVersion, 'scripts/package.json': pkg?.version };
+if (codex && codex.name !== plugin?.name) err('.codex-plugin/plugin.json names a different plugin than .claude-plugin/plugin.json');
 if (new Set(Object.values(versions)).size !== 1) err(`versions disagree: ${JSON.stringify(versions)}`);
 if (market && !(market.plugins || []).some((pl) => pl.name === plugin?.name)) err('marketplace.json does not list the plugin by its name');
 for (const f of walk(path.join(ROOT, 'commands'), (p) => p.endsWith('.md'))) {

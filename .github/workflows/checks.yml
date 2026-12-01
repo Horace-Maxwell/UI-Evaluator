@@ -1,4 +1,5 @@
-# The checks every push and pull request must pass: core and lint tests, and the packaging and traceability checks.
+# The checks every push and pull request must pass: core and lint tests, the packaging and traceability checks, and
+# the README's one-line demo run the way a visitor runs it.
 # The browser suite needs a browser and runs in browser.yml, by hand.
 name: checks
 
@@ -32,3 +33,17 @@ jobs:
       - run: npm test
       - run: npm run test:lint
       - run: npm run validate
+      # The one-line demo from the README, as a visitor runs it: `npx github:…` downloads GitHub's source archive, which
+      # honours export-ignore in .gitattributes (npm pack does not), so test that archive, its size and both languages.
+      - name: Offline demo, from the source archive
+        if: matrix.node == 22
+        run: |
+          git archive --format=tar.gz --prefix=UI-Evaluator/ HEAD > "$RUNNER_TEMP/repo.tgz"
+          size=$(stat -c %s "$RUNNER_TEMP/repo.tgz")
+          echo "source archive: $size bytes"
+          test "$size" -lt 15000000
+          cd "$RUNNER_TEMP"
+          npx --yes ./repo.tgz demo | tee demo.txt
+          grep -q 'SLP-13' demo.txt
+          grep -q 'rules fail at gate level' demo.txt
+          npx --yes ./repo.tgz demo --lang zh | grep -q '条规则在门禁级别不通过'
