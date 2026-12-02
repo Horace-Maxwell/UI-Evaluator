@@ -8,7 +8,7 @@ import { ensureDir } from '../util/fs.mjs';
 import { UsageError } from '../util/args.mjs';
 import { parseColor, toOklch } from '../util/color.mjs';
 import { buildLook } from '../looks/generate.mjs';
-import { KITS, KIT_IDS, kitTheme } from '../looks/kits.mjs';
+import { KITS, KIT_IDS, kitTheme, designTheme, themeProblems } from '../looks/kits.mjs';
 import { parseDesign } from '../tokens/design.mjs';
 import { checkTokens } from '../tokens/check.mjs';
 
@@ -16,6 +16,7 @@ export const argSpec = { boolean: ['json', 'quiet', 'care', 'force', 'list', 'ki
 
 export const help = `uie look <id> [--accent <colour>] [--ground-hue <degrees>] [--care] [--out <dir>] [--force]
 uie look <id> --kit <kit>[,<kit>…]
+uie look --from <DESIGN.md> --kit <kit>[,<kit>…] [--out <dir>]
 uie look --list | --kits
 
 Writes the look's tokens to <out>/look.css and its design file to <out>/DESIGN.md (default --out: the project root).
@@ -28,6 +29,9 @@ Link look.css after the ui-build skill's assets/base.css. Fill the DESIGN.md pla
   --force               overwrite an existing DESIGN.md (otherwise the design file is written as DESIGN.look.md)
   --kit <kit>           also write the look as a component library's theme, look.<kit>.css or .json (ADR-043):
                         ${KIT_IDS.join(', ')}; "all" writes every one
+  --from <file>         write the kit themes from any DESIGN.md in the Google format (a brand's file, a Claude Design
+                        export, the project's own) instead of a look; its colours are kept, and every mapped pair
+                        under 4.5:1 is reported as a problem
   --list                the looks and what each fits
   --kits                the component libraries a look can be written for, and how to apply each file`;
 
@@ -74,6 +78,30 @@ export async function run(args, ctx) {
     for (const k of KITS) ctx.print(`${k.id.padEnd(13)} ${k.name.padEnd(22)} ${k.stack.join(', ')}\n${' '.repeat(14)}${k.how}`);
     ctx.result({ kits: KITS.map((k) => ({ id: k.id, name: k.name, stack: k.stack, file: `look.${k.id}.${k.ext}`, how: k.how })) });
     return 0;
+  }
+  if (args.from && args.from !== true) {
+    const src = path.resolve(String(args.from));
+    if (!fs.existsSync(src)) throw new UsageError(`--from: no file ${src}`);
+    const parsed = parseDesign(fs.readFileSync(src, 'utf8'));
+    if (!parsed.fm || !parsed.fm.colors) throw new UsageError(`--from: ${src} has no colors in its front matter (a DESIGN.md in the Google format)`);
+    const kitIds = args.kit && args.kit !== true ? String(args.kit).split(',').map((x) => x.trim()).filter(Boolean) : [];
+    if (!kitIds.length) throw new UsageError('--from needs --kit <kit>[,<kit>…] or --kit all');
+    const wanted = kitIds.includes('all') ? KIT_IDS : kitIds;
+    for (const k of wanted) if (!KIT_IDS.includes(k)) throw new UsageError(`--kit: no kit "${k}"; the kits are ${KIT_IDS.join(', ')}`);
+    const { theme, notes } = designTheme(parsed.fm, { id: path.basename(src, '.md').toLowerCase() });
+    const outDir = ensureDir(path.resolve(args.out && args.out !== true ? String(args.out) : ctx.root || process.cwd()));
+    const problems = [];
+    const files = wanted.map((k) => {
+      const { file, text, kit } = kitTheme(k, theme);
+      fs.writeFileSync(path.join(outDir, file), text);
+      problems.push(...themeProblems(k, text));
+      return { kit: k, file: path.join(outDir, file), how: kit.how };
+    });
+    ctx.result({ from: src, kits: files, notes, problems });
+    ctx.print(`themes from ${src}: ${files.map((f) => path.basename(f.file)).join(', ')}`);
+    for (const n of notes) ctx.print(`  note: ${n}`);
+    for (const p of problems) ctx.print(`  problem: ${p}`);
+    return problems.length ? 2 : 0;
   }
   const id = args._?.[0];
   if (!id) throw new UsageError(`name a look: uie look <id>, one of ${spec.looks.map((l) => l.id).join(', ')} (uie look --list)`);

@@ -55,6 +55,7 @@ Format: **Context** (the forces) · **Decision** · **Consequences** (including 
 | [ADR-041](#adr-041--the-gates-judge-what-the-run-recorded-not-what-a-files-presence-suggests) | The gates judge what the run recorded, not what a file's presence suggests | accepted |
 | [ADR-042](#adr-042--builds-start-from-a-curated-look-and-the-tells-become-information) | Builds start from a curated look, and the tells become information | accepted |
 | [ADR-043](#adr-043--component-libraries-and-ui-elements-are-offered-under-the-look) | Component libraries and UI elements are offered under the look | accepted |
+| [ADR-044](#adr-044--one-front-door-ui-studio-routes-to-the-engines) | One front door, ui-studio, routes to the engines | accepted |
 
 ---
 
@@ -419,3 +420,19 @@ Status: **accepted** (2026-12-02, by the owner: "bring in as many UI elements as
 **Sources.** SLP-31, SLP-39, SLP-57 in `skills/ui-evaluator/assets/data/tells.json`; the libraries' theming documentation.
 
 **Implementation.** `scripts/lib/looks/kits.mjs` (`KITS`, `kitTheme`, `lookTheme`), `looks/generate.mjs` (`lookRoles`), `commands/look.mjs` (`--kit`, `--kits`), `commands/kits.mjs`, `looks/kit-preview.mjs`, `tools/sync-kits.mjs`, `skills/ui-build/kits/*.json`, `skills/ui-build/references/kits.md`, step 2 of `skills/ui-build/SKILL.md`, `tests/core/kits.test.mjs`.
+
+## ADR-044 — One front door, ui-studio, routes to the engines
+
+Status: **accepted** (2026-12-02, by the owner: one ultimate skill that holds the whole UI and UX process, the elements, the laws, the big companies' design systems and the other design tools; the owner asked for advice on merging and accepted a front door). It amends ADR-001 and ADR-042: the plugin holds three skills.
+
+**Context.** By December 2026 the project had two skills: ui-build, which builds (ADR-042), and ui-evaluator, which audits, studies, ingests feedback and fixes. Each triggers on its own description. A request that spans stages, a request in the language of a design system ("like Material", "use Ant Design"), and a question about a design law had no single entry, and the knowledge the owner asked for (a full laws catalogue, the major design systems, the outside design tools) belonged to neither engine.
+
+**Decision.** (1) A third skill, `skills/ui-studio/`, is the front door: its description covers every UI and UX request, its entry finds the stage (build, full process, a design system, a kit, audit, fix, study, ingest, system, deliver) and opens the engine for it, and its rules for choosing a system, a look and a kit put the project's own system first, a platform's system for a product on that platform, and a company's manner through a look but never its identity. (2) The knowledge shared across stages ships as data searched by `uie`: `knowledge/laws.json` (`uie laws`) with an evidence grade, an action and a check per entry, and `knowledge/systems.json` (`uie systems`) with each system's principles, published tokens, conventions, sources and the closest look and kit, summarised in the project's own words, with the systems whose terms restrict reuse marked ideas only. (3) `uie look --from <DESIGN.md> --kit <kit>` turns any DESIGN.md in the Google format into kit themes and reports the pairs under 4.5:1. (4) `references/integrations.md` says when and how to use Claude Design's artifact types, Figma, the design plugin's skills and the frontend-design skill, with DESIGN.md as the one record. (5) The two engines are not merged: one skill's description cannot trigger well on four kinds of work, a long read made builds worse (ADR-042), and the engines' tests, budgets and installs stay as they are.
+
+**Consequences.** One entry for owners; the engines keep their procedures and budgets. The front door's entry has its own budget of 1,500 words, enforced by `npm run validate`. Requests may now reach an engine through the front door or directly; both are supported. The design-system summaries are dated and sourced; they age, and an entry's unverified values are listed rather than guessed. Nothing here is benchmarked: the pilot of 2026-12-02 measured ui-build alone.
+
+**Alternatives rejected.** Merging the engines into one skill (worse triggering, a longer read, every path and install changed). Making ui-build the front door (its always-read budget is full, and audits would route through a build skill).
+
+**Sources.** ADR-001, ADR-042, ADR-043; the systems' official documentation as listed in `knowledge/systems.json`.
+
+**Implementation.** `skills/ui-studio/` (SKILL.md, `references/integrations.md`, `knowledge/`), `commands/studio.md`, `scripts/lib/commands/laws.mjs`, `commands/systems.mjs`, `looks/kits.mjs` (`designTheme`, `themeProblems`), `commands/look.mjs` (`--from`), `tools/validate-skill.mjs` §1c, `tests/core/studio.test.mjs`.

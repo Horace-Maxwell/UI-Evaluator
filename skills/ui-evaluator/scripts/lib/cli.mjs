@@ -31,6 +31,8 @@ export const COMMANDS = {
   study: { file: 'study', summary: 'outcomes|ci|time|seq|sus|umux|tlx|desirability|samplesize|discovery|ab|srm|rite|alpha' },
   look: { file: 'look', summary: 'write a ui-build look into the project, optionally with its own accent, ground hue or larger type' },
   kits: { file: 'kits', summary: 'search the UI elements ui-build can offer: libraries, effects, functional components, registries, styles' },
+  laws: { file: 'laws', summary: 'search the design laws and principles: grade, what to do, how to check, source' },
+  systems: { file: 'systems', summary: 'the major design systems: principles, tokens, conventions, closest look and kit' },
   roll: { file: 'roll', summary: 'seeded direction deal with ledger-aware structural parameters' },
   ledger: { file: 'ledger', summary: 'add|list|check the direction ledger' },
   feedback: { file: 'feedback', summary: 'import|stats|set|themes|selftest — normalise, scrub, classify and theme user feedback' },

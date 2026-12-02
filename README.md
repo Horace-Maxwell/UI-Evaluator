@@ -77,6 +77,7 @@ Every finding carries a rule ID, a location and its evidence. The boxes below ar
 
 <img src="docs/assets/workflow-en.png" width="880" alt="The workflow from brief to report: setup, direct, build, audit, fix, verify, report. Audit and verify are independent checks. A dashed loop runs from audit to study, a test with real people, then to ingest, where their notes and answers become findings, and back to fix.">
 
+- **One front door for the whole process.** The [ui-studio](skills/ui-studio/SKILL.md) skill takes any UI or UX request, from user research to hand-over, finds the stage and sends it to the engine for it: ui-build builds, ui-evaluator audits, studies, ingests feedback and fixes. It carries the shared knowledge as searchable data: `uie laws` (89 design laws, principles and heuristics, from Fitts and Hick to Gestalt, Norman, Nielsen and Rams, each with an evidence grade, what to do and how to check) and `uie systems` (21 design systems: Apple, Material 3, Fluent 2, Carbon, Spectrum 2, Primer, SLDS 2, Polaris, Atlassian, Geist, GOV.UK, USWDS, NHS, AgDS, Radix, Ant Design, TDesign, Arco, Semi, HarmonyOS, WeChat, with principles, published tokens, conventions, sources and the closest look and kit). It says when to bring in Claude Design, Figma and other design tools, and `uie look --from <DESIGN.md> --kit <kit>` turns any DESIGN.md into a component library's theme.
 - **Build from a look and the product's facts.** The build skill ([ui-build](skills/ui-build/SKILL.md)) writes down what the brief says and what it leaves out, chooses one of ten curated looks for the subject, writes the real content, looks at screenshots and fixes the biggest visible gap in at most three rounds, then fixes the accessibility and honesty floor. `DESIGN.md` (Google's design.md format) records the look and why it fits. It starts from one of seven working templates (landing, booking, sign-up, dashboard, price list, article, plans), applies the design laws (Fitts, Hick, Gestalt, working memory, peak–end and more) as page actions, and for a product with several screens runs the full process from discovery and sitemap to prototype, validation and hand-over. On a component library the look comes along: `uie look <look> --kit <kit>` writes it as the theme of shadcn/ui, Tailwind, daisyUI, Pico, Bootstrap, MUI, Mantine, Ant Design, Ant Design Mobile, TDesign, Arco, Semi, Element Plus, Vant, Nuxt UI or Naive UI (`uie kits preview` shows looks side by side on them), and `uie kits` searches 1,288 UI resources (libraries, effects, charts, tables, editors, calendars, templates, icons, design systems), 548 shadcn registries, 83 named effects and 11 style recipes, each marked with the tells it tends to trip.
 - **Audit like a usability lab.** Deterministic browser checks run first: axe, keyboard, contrast on the composited background, layout, motion, target sizes and AI tells. Then isolated evaluators take over: three or more heuristic evaluators, cognitive walkthroughs per persona and journey, a design panel and an accessibility auditor. A verifier re-checks every candidate finding against the rendered page, and at least three raters rate its severity blind.
 - **Bring in real people.** Usability-test notes, survey answers, tickets and reviews are imported, scrubbed of personal data, grouped into themes with counts and linked to findings. Statistics such as SUS, SEQ, adjusted-Wald intervals and Krippendorff's α are computed by script, never by hand.
@@ -175,6 +176,7 @@ Audits come at three depths: quick (reaches at most L1), standard (the default, 
 
 | Command | Workflow |
 |---|---|
+| `/ui-evaluator:studio` | the front door: any UI or UX job, routed to the right stage |
 | `/ui-evaluator:setup` | product context, tooling, `PRODUCT.md`, journeys, scope |
 | `/ui-evaluator:direct` | optional: several directions for an owner who wants to choose, before building |
 | `/ui-evaluator:build` | the ui-build skill: facts, a curated look, real content, screenshot polish, then the accessibility and honesty floor |
@@ -333,6 +335,8 @@ Not yet. It covers web front ends; native iOS, Android and desktop apps are out 
 ## Repository layout
 
 ```
+skills/ui-studio/         the front door: SKILL.md (stages and routing), references/integrations.md (Claude
+                          Design, Figma, design plugins), knowledge/ (the laws and the design systems)
 skills/ui-build/          the build skill: SKILL.md, ten looks (generated from looks.json), the starting
                           stylesheet, seven templates, page types, fonts, the design laws, the full process
                           and modules for forms, tools, Chinese pages, craft and kits; kits/ holds the

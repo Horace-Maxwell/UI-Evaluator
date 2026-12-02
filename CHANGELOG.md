@@ -4,6 +4,18 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 
 ## Unreleased
 
+### One front door: ui-studio (ADR-044)
+
+The plugin now has three skills. **ui-studio** is the entry for any UI or UX request, from research to hand-over; it finds the stage and opens the engine for it (ui-build builds; ui-evaluator audits, studies, ingests feedback and fixes). The engines are unchanged.
+
+- **The stages and their routing** (`skills/ui-studio/SKILL.md`, under 1,500 words): build, the full process, a design system, a kit, audit, fix, study, ingest, a product's design system and hand-over; requests that span stages run in order, and a build never grades itself.
+- **Choosing a system, a look and a kit:** the project's own system first; a product on a platform follows that platform's system (iOS, Android, Windows, a WeChat mini program, HarmonyOS); a website in a company's manner borrows its composition through a look and never its identity.
+- **`uie laws`**: 89 design laws, principles and heuristics in nine families, each with an evidence grade (6 A, 59 B, 9 C, 15 D), what to do on the page, how to check it, its usual misuse and a source.
+- **`uie systems`**: 21 design systems summarised from their official documentation on 2026-12-02 (Apple, Material 3, Fluent 2, Carbon, Spectrum 2, Primer, SLDS 2, Polaris and Atlassian as ideas only, Geist, GOV.UK, USWDS, NHS.UK, AgDS, Radix, Ant Design, TDesign, Arco, Semi, HarmonyOS, WeChat and WeUI): principles, published tokens, component and content conventions, accessibility rules, sources, the values that could not be verified, and the closest look and kit. `uie systems start <id>` prints how to build in a system's manner.
+- **`uie look --from <DESIGN.md> --kit <kit>`** turns any DESIGN.md in the Google format (a brand's, a Claude Design export, the project's own) into kit themes, fills missing roles and reports every mapped pair under 4.5:1.
+- **Outside tools** (`references/integrations.md`): when and how to use Claude Design's Design System and Design artifact types, Figma, the design plugin's skills and the frontend-design skill, with DESIGN.md as the one record.
+- `/ui-evaluator:studio`, `tests/core/studio.test.mjs`, and `npm run validate` checks the front door's budget, links and version.
+
 ### The ui-build pilot, judged by models (2026-12-02)
 
 - **Result** ([report](evals/results/build-benchmark-2026-12-02/report.md)): three Gemini judges chose the ui-build page to deliver in 31 of 36 judgements (86%, 95% cluster-bootstrap interval over six briefs 64%–100%; α 0.32). Four briefs 6 of 6, the guesthouse 5 of 6, the letter carver 2 of 6. More beautiful 29 to 5 (2 about the same); less like a template 33 to 3. Output assertions 97 of 120 against 74 of 120, hard tells 1 against 8, at about 2.8 times the tokens and 3 times the time. The pre-registered rule gives PROCEED; per the deviations recorded before the keys were opened, no person judged, so this is a model verdict and the full benchmark needs human judges.

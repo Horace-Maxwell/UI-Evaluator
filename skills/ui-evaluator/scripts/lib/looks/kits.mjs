@@ -4,7 +4,7 @@
 // (SLP-31, SLP-39). Every adapter lists the pairs it maps (text on its ground, button text on the button), and
 // tests/core/kits.test.mjs checks that each pair still reaches 4.5:1 in every look.
 import { lookRoles } from './generate.mjs';
-import { parseColor, toHex, toOklab, oklabToLinearSrgb } from '../util/color.mjs';
+import { parseColor, toHex, toOklab, oklabToLinearSrgb, contrastRatio } from '../util/color.mjs';
 
 const CJK_SANS = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC"';
 const quote = (f) => (/^(system-ui|-apple-system|serif|sans-serif|monospace)$/.test(f) ? f : `"${f}"`);
@@ -399,12 +399,88 @@ export const KITS = [
 
 export const KIT_IDS = KITS.map((k) => k.id);
 
-/** The theme file for one kit: { file, text, kit }. */
+/** The theme file for one kit: { file, text, kit }. `look` is a look spec, or a theme from lookTheme/designTheme. */
 export function kitTheme(kitId, look) {
   const kit = KITS.find((k) => k.id === kitId);
   if (!kit) throw new Error(`no kit "${kitId}"; the kits are ${KIT_IDS.join(', ')}`);
-  const t = lookTheme(look);
+  const t = look && look.R && look.H ? look : lookTheme(look);
   return { kit, file: `look.${kit.id}.${kit.ext}`, text: kit.render(t) };
+}
+
+// --- a theme from any DESIGN.md in the Google format (a brand's file, a Claude Design export, the project's own) -----
+const STATUS_FALLBACK = { error: '#b3261e', success: '#1b6e3a', warning: '#8a5300', info: '#1f5fa8' };
+/**
+ * Roles from a DESIGN.md's front matter (colors, typography, rounded). Unlike a look, the colours are the file's own
+ * and are not solved again: run each kit's pairs through `themeProblems` and report what fails. Returns
+ * { theme, notes } where notes name the roles that were missing and how they were filled.
+ */
+export function designTheme(fm, { id = 'design' } = {}) {
+  const c = Object.fromEntries(Object.entries(fm?.colors || {}).map(([k, v]) => [k, String(v)]));
+  const notes = [];
+  const ok = (v) => v && parseColor(v);
+  const pick = (role, ...alts) => {
+    for (const a of [role, ...alts]) if (ok(c[a])) return c[a];
+    return null;
+  };
+  const need = (role, alts, fallback, why) => {
+    const v = pick(role, ...alts);
+    if (v) return v;
+    notes.push(`${role}: not in the file, ${why}`);
+    return fallback;
+  };
+  const surface = need('surface', ['background', 'neutral', 'surface-container-lowest'], '#ffffff', 'white used');
+  const ink = need('on-surface', ['on-background', 'text', 'foreground'], '#1a1a1a', 'near-black used');
+  const lum = (v) => { const x = toOklab(parseColor(v)); return x[0]; };
+  const dark = lum(surface) < 0.5;
+  const primary = need('primary', ['brand', 'accent'], ink, 'the ink used');
+  const onPrimary = pick('on-primary') || (lum(primary) > 0.6 ? '#111111' : '#ffffff');
+  if (!c['on-primary']) notes.push('on-primary: not in the file, black or white chosen by lightness');
+  const R = {
+    surface, 'on-surface': ink,
+    'surface-container': pick('surface-container', 'surface-variant', 'surface-container-low') || surface,
+    'surface-container-high': pick('surface-container-high', 'surface-container', 'surface-variant') || surface,
+    'on-surface-variant': pick('on-surface-variant', 'text-secondary', 'muted') || ink,
+    'outline-variant': pick('outline-variant', 'border', 'outline') || ink,
+    outline: pick('outline', 'border-strong', 'outline-variant', 'border') || ink,
+    primary, 'on-primary': onPrimary,
+    'primary-hover': pick('primary-hover', 'primary-container-strong') || primary,
+    focus: pick('focus', 'focus-ring') || primary,
+    selection: pick('selection', 'primary-container', 'secondary-container') || pick('surface-container') || surface,
+    'accent-tint': pick('accent-tint', 'secondary-container', 'primary-container') || pick('surface-container') || surface,
+    'on-accent-tint': pick('on-accent-tint', 'on-secondary-container', 'on-primary-container') || ink,
+    'band-inverse': pick('band-inverse', 'inverse-surface') || ink,
+    'on-band-inverse': pick('on-band-inverse', 'inverse-on-surface') || surface,
+  };
+  for (const k of Object.keys(STATUS_FALLBACK)) {
+    R[k] = pick(k, k === 'error' ? 'danger' : k) || (notes.push(`${k}: not in the file, a standard ${k} colour used`), STATUS_FALLBACK[k]);
+    R[`on-${k}`] = pick(`on-${k}`) || (lum(R[k]) > 0.6 ? '#111111' : '#ffffff');
+  }
+  const H = Object.fromEntries(Object.entries(R).map(([k, v]) => [k, toHex(parseColor(v))]));
+  const ty = fm?.typography || {};
+  const fam = (x) => (x ? `${quote(String(x).replace(/^"|"$/g, ''))}, ${CJK_SANS}, system-ui, sans-serif` : `system-ui, ${CJK_SANS}, sans-serif`);
+  const text = fam(ty.body?.fontFamily || ty.label?.fontFamily);
+  const display = fam(ty.display?.fontFamily || ty.headline?.fontFamily || ty.body?.fontFamily);
+  const px = (v, d) => { const n = parseFloat(String(v ?? '')); return Number.isFinite(n) ? (String(v).endsWith('rem') ? n * 16 : n) : d; };
+  const rd = fm?.rounded || {};
+  const radius = { sm: px(rd.sm, 4), md: px(rd.md, 8), lg: px(rd.lg, 16) };
+  radius.control = radius.md;
+  return { theme: { id, name: String(fm?.name || id), dark, care: false, gf: '', R, H, text, display, radius, control: 48, base: 16 }, notes };
+}
+
+/** The mapped pairs of one kit's theme that fall below 4.5:1, for themes whose colours were not solved here. */
+export function themeProblems(kitId, text) {
+  const kit = KITS.find((k) => k.id === kitId);
+  const out = [];
+  for (const [fg, bg] of kit.pairs) {
+    const a = themeValue(kit, text, fg);
+    const b = themeValue(kit, text, bg);
+    const pa = a && parseColor(a);
+    const pb = b && parseColor(b);
+    if (!pa || !pb) continue;
+    const r = contrastRatio(pa, pb);
+    if (r < 4.5) out.push(`${kit.id}: ${fg} on ${bg} is ${r.toFixed(2)}:1 (needs 4.5:1)`);
+  }
+  return out;
 }
 
 /** Read the value an adapter gave a variable (CSS) or a dotted path (JSON), for the contrast tests. */

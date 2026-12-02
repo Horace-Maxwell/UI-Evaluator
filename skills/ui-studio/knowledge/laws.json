@@ -1,0 +1,1455 @@
+{
+ "schema": "ui-studio-laws",
+ "version": 1,
+ "as_of": "2026-12",
+ "note": "Summaries in the project's own words. Grades: A a law replicated many times in HCI or a normative standard; B a reliable effect that plausibly transfers to interfaces; C contested, inconsistent, or a finding often misread as a rule; D a maxim or rule of thumb without research behind it; basis Grades follow skills/ui-build/references/laws.md [HCI-074]: build on A and B; C and D are reminders, never reasons to override a person's evidence.",
+ "families": [
+  "motor",
+  "perception",
+  "memory",
+  "decision",
+  "interaction-principles",
+  "heuristics",
+  "visual-craft",
+  "content",
+  "ethics"
+ ],
+ "laws": [
+  {
+   "id": "law-fitts",
+   "name": "Fitts's law",
+   "aka": [
+    "Fitts' law",
+    "Fitts–MacKenzie (Shannon) formulation"
+   ],
+   "family": "motor",
+   "grade": "A",
+   "statement": "The time to point at a target rises with its distance and falls with its size, in a log-linear way.",
+   "do": "Make the primary action large and close to where the pointer, thumb or eye already is; keep frequent actions within thumb reach on phones and use screen edges and corners for pointer-driven menus.",
+   "check": "At 375 px wide, the main action is the largest, nearest hit area in its view; no primary action is a small inline text link or a tiny icon far from the content it acts on.",
+   "misuse": "Read as 'make everything big': enlarging every control flattens hierarchy and pushes content apart, which raises distance again. It also says nothing about finding a target, only about moving to one.",
+   "numbers": "MT = a + b·log2(D/W + 1) (Shannon form, MacKenzie 1992); a and b are fitted per device and user group.",
+   "source": "Fitts 1954, The information capacity of the human motor system in controlling the amplitude of movement (J. Exp. Psychol. 47); MacKenzie 1992, Fitts' law as a research and design tool in HCI (Human–Computer Interaction 7)",
+   "repo_ref": "laws.md 'Fitts's law' row; [HCI-074]"
+  },
+  {
+   "id": "law-steering",
+   "name": "Steering law",
+   "aka": [
+    "Accot–Zhai steering law",
+    "tunnel law"
+   ],
+   "family": "motor",
+   "grade": "A",
+   "statement": "Moving a pointer through a constrained path takes time proportional to the path's length divided by its width, so long, narrow paths are slow and error-prone.",
+   "do": "Make cascading menus and hover paths short and wide; add a hover-intent delay or a 'safe triangle' so a diagonal move toward a submenu does not close it; avoid drag targets reached through narrow corridors.",
+   "check": "Walk a nested menu with a pointer: a submenu stays open while the pointer travels diagonally into it, and no hover path is a long thin strip.",
+   "misuse": "Applied to touch scrolling or free movement, where there is no tunnel to steer through.",
+   "numbers": "Straight tunnel: T = a + b·(A/W), where A is path length and W tunnel width (Accot & Zhai 1997).",
+   "source": "Accot & Zhai 1997, Beyond Fitts' law: models for trajectory-based HCI tasks (CHI '97)",
+   "repo_ref": null
+  },
+  {
+   "id": "law-klm",
+   "name": "Keystroke-Level Model",
+   "aka": [
+    "KLM",
+    "GOMS-KLM"
+   ],
+   "family": "motor",
+   "grade": "A",
+   "statement": "An expert's error-free time for a routine task can be predicted by adding standard times for each keystroke, pointing move, hand switch and mental preparation.",
+   "do": "When two flows compete for a frequent expert task, count their operators and prefer the one with fewer pointing moves, hand switches and decisions.",
+   "check": "Write out the operator sequence for the top task in each candidate flow and compare totals; the chosen flow is not the slower one without a stated reason.",
+   "misuse": "Used to predict novice time, learning or error rates, which it does not model; or treated as exact rather than a comparison tool.",
+   "numbers": "K ≈ 0.28 s (average typist), P ≈ 1.1 s, B ≈ 0.1 s, H ≈ 0.4 s, M ≈ 1.35 s (Card, Moran & Newell 1980).",
+   "source": "Card, Moran & Newell 1980, The keystroke-level model for user performance time with interactive systems (CACM 23)",
+   "repo_ref": "[HCI-059]"
+  },
+  {
+   "id": "rule-target-size",
+   "name": "Minimum target size",
+   "aka": [
+    "touch target size",
+    "WCAG 2.5.8 Target Size (Minimum)"
+   ],
+   "family": "motor",
+   "grade": "B",
+   "statement": "Targets below a minimum physical size cause measurable miss rates, especially for touch and for people with tremor or low vision.",
+   "do": "Give every interactive target at least 24×24 CSS px with spacing, and touch-primary targets about 44–48 px; extend the hit area with padding rather than enlarging the glyph.",
+   "check": "Measure bounding boxes at 375 px: no icon button, checkbox or inline link used as a control falls below 24×24 CSS px, and adjacent targets are not packed edge to edge.",
+   "misuse": "Treating the visible icon size as the target size, or meeting the floor by making every element huge.",
+   "numbers": "WCAG 2.2 SC 2.5.8: ≥24×24 CSS px (AA), SC 2.5.5: ≥44×44 (AAA); Apple HIG 44×44 pt; Material 48×48 dp; Parhi, Karlson & Bederson 2006 found about 9.2–9.6 mm for one-thumb use.",
+   "source": "Parhi, Karlson & Bederson 2006, Target size study for one-handed thumb use on small touchscreen devices (MobileHCI '06); W3C 2023, WCAG 2.2",
+   "repo_ref": "[PLAT-040]; [IMP-047]"
+  },
+  {
+   "id": "gestalt-proximity",
+   "name": "Law of proximity",
+   "aka": [
+    "Gestalt proximity"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "Elements placed close together are seen as a group, more strongly than most other grouping cues.",
+   "do": "Make the space between groups clearly larger than the space within them at every level: a label sits close to its field, field groups sit apart, sections sit further apart still.",
+   "check": "Squint at or blur the screenshot: the clusters you see are the groups the design intends; no label is equidistant between two fields.",
+   "misuse": "Uniform spacing everywhere, which removes grouping; or adding borders and cards to fix grouping that spacing alone should carry.",
+   "numbers": null,
+   "source": "Wertheimer 1923, Untersuchungen zur Lehre von der Gestalt II (Psychologische Forschung 4); Wagemans et al. 2012, A century of Gestalt psychology in visual perception (Psychological Bulletin 138)",
+   "repo_ref": "laws.md 'Gestalt proximity' row; [HCI-073]"
+  },
+  {
+   "id": "gestalt-similarity",
+   "name": "Law of similarity",
+   "aka": [
+    "Gestalt similarity"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "Elements that share colour, shape, size or style are seen as belonging together and as doing the same kind of thing.",
+   "do": "Give things that behave alike one look (all links one style, all buttons one family) and make things that behave differently look different.",
+   "check": "Across screens, every link looks like a link and no static label shares the button style; two elements with the same look never do different kinds of things.",
+   "misuse": "Using the same accent for both clickable and decorative elements, which teaches people that colour means nothing.",
+   "numbers": null,
+   "source": "Wertheimer 1923, Untersuchungen zur Lehre von der Gestalt II (Psychologische Forschung 4); Wagemans et al. 2012, A century of Gestalt psychology in visual perception (Psychological Bulletin 138)",
+   "repo_ref": "laws.md 'Gestalt similarity' row"
+  },
+  {
+   "id": "gestalt-common-region",
+   "name": "Law of common region",
+   "aka": [
+    "common region",
+    "enclosure"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "Elements inside the same bounded area are seen as a group, and this can override proximity and similarity.",
+   "do": "Put related controls on one shared background or in one container; use containers sparingly and never nest a card inside a card for no reason.",
+   "check": "Each bordered or tinted region holds one idea; no region contains unrelated items and no group is split across two regions.",
+   "misuse": "Boxing everything, so regions stop meaning anything and the page becomes a grid of equal cards.",
+   "numbers": null,
+   "source": "Palmer 1992, Common region: a new principle of perceptual grouping (Cognitive Psychology 24)",
+   "repo_ref": "laws.md 'Gestalt common region' row"
+  },
+  {
+   "id": "gestalt-uniform-connectedness",
+   "name": "Law of uniform connectedness",
+   "aka": [
+    "connectedness"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "Elements joined by a visible connection, such as a line or a shared continuous colour, are seen as one unit more strongly than elements that are merely close or similar.",
+   "do": "Connect steps in a stepper, linked fields or related chart elements with lines or a continuous band when the relationship matters.",
+   "check": "Connectors join only things that really belong together; a progress stepper's steps are visibly linked.",
+   "misuse": "Drawing connectors between unrelated items for decoration, which creates false relationships.",
+   "numbers": null,
+   "source": "Palmer & Rock 1994, Rethinking perceptual organization: the role of uniform connectedness (Psychonomic Bulletin & Review 1)",
+   "repo_ref": null
+  },
+  {
+   "id": "gestalt-pragnanz",
+   "name": "Law of Prägnanz",
+   "aka": [
+    "law of simplicity",
+    "good figure",
+    "law of good form"
+   ],
+   "family": "perception",
+   "grade": "C",
+   "statement": "People tend to read an ambiguous figure as the simplest, most regular form that fits it.",
+   "do": "Prefer simple, regular shapes for icons and layouts so they are read the way you intend at a glance.",
+   "check": "Show an icon or layout for one second: viewers describe the shape you meant, not a simpler one hiding in it.",
+   "misuse": "Cited as proof that 'simple is always better'; the principle is loosely defined and predicts little on its own beyond the specific Gestalt laws.",
+   "numbers": null,
+   "source": "Wertheimer 1923, Untersuchungen zur Lehre von der Gestalt II (Psychologische Forschung 4); Wagemans et al. 2012, A century of Gestalt psychology in visual perception (Psychological Bulletin 138)",
+   "repo_ref": null
+  },
+  {
+   "id": "gestalt-closure",
+   "name": "Law of closure",
+   "aka": [
+    "closure (Gestalt)"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "People perceive incomplete shapes as complete when enough of the outline is present.",
+   "do": "Rely on closure for minimal icons and partially cropped carousels (a cut-off item signals more to scroll); keep enough contour that the shape is unambiguous.",
+   "check": "A partly visible item at the edge of a scroller is clearly cut off rather than looking like a layout bug; outline icons read as their objects.",
+   "misuse": "Removing so much of an icon's outline that it no longer closes into one reading.",
+   "numbers": null,
+   "source": "Wertheimer 1923, Untersuchungen zur Lehre von der Gestalt II (Psychologische Forschung 4); Wagemans et al. 2012, A century of Gestalt psychology in visual perception (Psychological Bulletin 138)",
+   "repo_ref": null
+  },
+  {
+   "id": "gestalt-continuity",
+   "name": "Law of continuity",
+   "aka": [
+    "good continuation",
+    "alignment and continuity"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "The eye follows smooth lines and curves and groups elements that lie along them.",
+   "do": "Align content to a few strong edges and let lists, grids and rows run in straight lines so the eye can follow them.",
+   "check": "Left edges line up from section to section; a horizontal row of items reads as one sequence without stray offsets.",
+   "misuse": "Breaking alignment to look dynamic, which makes the eye lose the thread.",
+   "numbers": null,
+   "source": "Wertheimer 1923, Untersuchungen zur Lehre von der Gestalt II (Psychologische Forschung 4); Wagemans et al. 2012, A century of Gestalt psychology in visual perception (Psychological Bulletin 138)",
+   "repo_ref": "laws.md 'Alignment and continuity' row"
+  },
+  {
+   "id": "gestalt-figure-ground",
+   "name": "Figure–ground",
+   "aka": [
+    "figure-ground segregation"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "The visual system separates a scene into a figure in front and a ground behind; ambiguous cues make that split unstable.",
+   "do": "Make the content people need sit clearly on its ground with enough contrast; keep decoration behind and quiet; give overlays a scrim so the modal is clearly the figure.",
+   "check": "Nothing decorative competes with the main text or action; open dialogs are clearly in front of a dimmed page.",
+   "misuse": "Busy background images or patterns behind text, which turn the ground into a second figure.",
+   "numbers": null,
+   "source": "Rubin 1915, Synsoplevede Figurer (Visually experienced figures); Wagemans et al. 2012 (Psychological Bulletin 138)",
+   "repo_ref": "laws.md 'Figure and ground' row"
+  },
+  {
+   "id": "gestalt-common-fate",
+   "name": "Law of common fate",
+   "aka": [
+    "common motion"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "Elements that move or change together in the same direction are seen as a group.",
+   "do": "Animate related items together (a row and its actions, a group that collapses as one); animate unrelated items differently or not at all.",
+   "check": "Record a transition: items that move together belong together; nothing unrelated moves in sync with them.",
+   "misuse": "Staggered or synchronised motion applied for flourish, which implies groupings that do not exist.",
+   "numbers": null,
+   "source": "Wertheimer 1923, Untersuchungen zur Lehre von der Gestalt II (Psychologische Forschung 4); Wagemans et al. 2012, A century of Gestalt psychology in visual perception (Psychological Bulletin 138)",
+   "repo_ref": null
+  },
+  {
+   "id": "gestalt-symmetry",
+   "name": "Law of symmetry",
+   "aka": [
+    "symmetry and order"
+   ],
+   "family": "perception",
+   "grade": "C",
+   "statement": "Symmetric elements tend to be seen as one figure and symmetric layouts are often judged orderly, though symmetry is a weaker grouping cue than proximity or region.",
+   "do": "Use symmetry for stable, formal compositions such as a centred hero or a balanced comparison; let asymmetry carry emphasis when one thing should lead.",
+   "check": "Symmetric parts of the layout are meant to be equal; nothing important is hidden by a forced mirror arrangement.",
+   "misuse": "Forcing symmetry onto content of unequal importance, which hides the hierarchy; or treating it as a rule of beauty.",
+   "numbers": null,
+   "source": "Wertheimer 1923, Untersuchungen zur Lehre von der Gestalt II (Psychologische Forschung 4); Wagemans et al. 2012, A century of Gestalt psychology in visual perception (Psychological Bulletin 138)",
+   "repo_ref": null
+  },
+  {
+   "id": "law-von-restorff",
+   "name": "Von Restorff effect",
+   "aka": [
+    "isolation effect"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "An item that differs clearly from those around it is noticed and remembered better.",
+   "do": "Make one thing per view stand out, usually the main action or a critical warning, using the accent or a distinct treatment.",
+   "check": "In each screenshot exactly one element draws the eye first and it is the intended one.",
+   "misuse": "Highlighting many things, which cancels the effect; or relying on colour alone, which fails for people with colour-vision deficiency.",
+   "numbers": null,
+   "source": "von Restorff 1933, Über die Wirkung von Bereichsbildungen im Spurenfeld (Psychologische Forschung 18)",
+   "repo_ref": "laws.md 'Von Restorff (isolation) effect' row; [HCI-074]"
+  },
+  {
+   "id": "law-selective-attention",
+   "name": "Selective attention",
+   "aka": [
+    "inattentional blindness",
+    "change blindness"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "People attend to what serves their current goal and can miss even salient things outside it.",
+   "do": "Put messages, errors and status where the person is looking for the task at hand, next to the control they just used, not in a distant corner.",
+   "check": "After an action, the feedback appears within the area of the triggering control or the content it changed.",
+   "misuse": "Assuming that something visible is seen; shouting with motion to win attention, which people learn to ignore or find hostile.",
+   "numbers": null,
+   "source": "Simons & Chabris 1999, Gorillas in our midst: sustained inattentional blindness for dynamic events (Perception 28)",
+   "repo_ref": null
+  },
+  {
+   "id": "law-banner-blindness",
+   "name": "Banner blindness",
+   "aka": [],
+   "family": "perception",
+   "grade": "B",
+   "statement": "People learn to skip regions that look like advertising, including real content placed in ad-like positions or styles.",
+   "do": "Do not place key content or actions in banner shapes, sidebars or flashy boxes that resemble ads; integrate important notices into the content flow.",
+   "check": "No important link or notice sits in a top or right-rail box styled like a promotion.",
+   "misuse": "Responding by making the banner louder, which strengthens the ad resemblance.",
+   "numbers": null,
+   "source": "Benway & Lane 1998, Banner blindness: Web searchers often miss 'obvious' links (Internetworking 1.3); Pernice 2018, Banner Blindness Revisited (Nielsen Norman Group)",
+   "repo_ref": null
+  },
+  {
+   "id": "law-weber-fechner",
+   "name": "Weber–Fechner law and just-noticeable difference",
+   "aka": [
+    "Weber's law",
+    "JND"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "The smallest change people can notice is a roughly constant fraction of the starting magnitude, so perceived intensity grows roughly with the logarithm of the stimulus.",
+   "do": "Make intended differences in size, weight, colour or spacing big enough to see, and scale steps proportionally (ratios) rather than by fixed increments; avoid near-identical values that look like mistakes.",
+   "check": "Adjacent levels in the type or spacing scale are clearly distinguishable; no two greys or sizes differ by an unintended sliver.",
+   "misuse": "Used to justify a specific type ratio as 'scientific'; the law sets a floor on noticeability, not a best ratio.",
+   "numbers": "ΔI/I ≈ k (Weber); S = k·ln(I/I0) (Fechner); k varies by stimulus dimension.",
+   "source": "Fechner 1860, Elemente der Psychophysik",
+   "repo_ref": null
+  },
+  {
+   "id": "pattern-f-reading",
+   "name": "F-pattern of reading",
+   "aka": [
+    "F-shaped scanning"
+   ],
+   "family": "perception",
+   "grade": "C",
+   "statement": "Eye-tracking shows that people often scan text-heavy pages in an F-like shape: across the top, across a little lower, then down the left edge; it is a symptom of unformatted text, not a layout to aim for.",
+   "do": "Front-load headings, paragraphs and list items with their key words, and use descriptive subheads and bullets so scanning down the left edge still finds what matters.",
+   "check": "Read only the first two words of each heading and line: the page still tells you what each part is about.",
+   "misuse": "Treating the F as a template to design to. The finding describes behaviour on poorly formatted text; good formatting changes the pattern.",
+   "numbers": "NN/g 2006 eye-tracking of 232 users.",
+   "source": "Nielsen 2006, F-Shaped Pattern for Reading Web Content (Nielsen Norman Group); Pernice 2017, F-Shaped Pattern of Reading on the Web: Misunderstood, But Still Relevant (Nielsen Norman Group)",
+   "repo_ref": null
+  },
+  {
+   "id": "pattern-z",
+   "name": "Z-pattern layout",
+   "aka": [
+    "Z-layout"
+   ],
+   "family": "perception",
+   "grade": "D",
+   "statement": "A design heuristic holding that on sparse pages the eye moves top-left, top-right, diagonally down, then across the bottom.",
+   "do": "At most, use it as a sketch for very sparse pages (a hero with logo, headline and one action); let the content hierarchy, not the zigzag, decide placement.",
+   "check": "If cited, check that the actual hierarchy is clear without assuming the eye follows a Z.",
+   "misuse": "Presented as an eye-tracking law; there is no primary study that establishes it.",
+   "numbers": null,
+   "source": "No primary empirical source known; a practitioner layout heuristic popularised in web-design writing.",
+   "repo_ref": null
+  },
+  {
+   "id": "pattern-gutenberg",
+   "name": "Gutenberg diagram",
+   "aka": [
+    "Gutenberg rule",
+    "reading gravity"
+   ],
+   "family": "perception",
+   "grade": "D",
+   "statement": "A print-design heuristic dividing an evenly weighted page into four areas, with the top-left and bottom-right said to get the most attention and the other corners 'fallow'.",
+   "do": "Treat it as a reminder that Western readers start top-left; do not rely on it to place actions on web or app screens with strong hierarchy.",
+   "check": "If cited, test with a five-second test rather than the diagram.",
+   "misuse": "Used to place calls to action bottom-right as if proven; it comes from print teaching, applies only to uniform text pages, and lacks web evidence.",
+   "numbers": null,
+   "source": "Attributed to newspaper designer Edmund C. Arnold (mid-20th-century print teaching); no controlled study known.",
+   "repo_ref": null
+  },
+  {
+   "id": "principle-visual-hierarchy",
+   "name": "Visual hierarchy",
+   "aka": [],
+   "family": "perception",
+   "grade": "B",
+   "statement": "Size, weight, colour, contrast, position and space tell people what matters most and in what order to look.",
+   "do": "Use three or four levels at most and make the most important item the most obvious one; spend contrast on what matters and take it away from what does not.",
+   "check": "Five-second test on the first screen: viewers can say what it is and what to do next.",
+   "misuse": "Many competing 'level one' elements; hierarchy expressed only through colour.",
+   "numbers": null,
+   "source": "Lidwell, Holden & Butler 2003, Universal Principles of Design; Treisman & Gelade 1980, A feature-integration theory of attention (Cognitive Psychology 12)",
+   "repo_ref": "laws.md 'Visual hierarchy' row"
+  },
+  {
+   "id": "law-preattentive",
+   "name": "Pre-attentive features",
+   "aka": [
+    "pop-out",
+    "feature integration"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "A single distinct feature such as colour, size, orientation or motion is detected almost instantly across a display, while combinations of features require slow serial search.",
+   "do": "Mark the one thing that must be found (an error row, the current item, an outlier in a chart) with a single strong feature, not a combination.",
+   "check": "In a dense table or chart, the flagged item is findable at a glance; it differs on one dimension, not a mix of two weak ones.",
+   "misuse": "Marking several categories with different strong features at once, which destroys pop-out.",
+   "numbers": null,
+   "source": "Treisman & Gelade 1980, A feature-integration theory of attention (Cognitive Psychology 12); Healey & Enns 2012, Attention and visual memory in visualization and computer graphics (IEEE TVCG 18)",
+   "repo_ref": null
+  },
+  {
+   "id": "law-aesthetic-usability",
+   "name": "Aesthetic–usability effect",
+   "aka": [
+    "what is beautiful is usable"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "People judge attractive interfaces as easier to use and are more tolerant of their minor problems.",
+   "do": "Finish the details, because finish earns trust and patience; never let a polished surface hide a broken flow.",
+   "check": "The page looks finished and the walkthrough still completes; in tests, praise for the visuals is not counted against observed task failures.",
+   "misuse": "Counting positive comments on looks as evidence of usability; spending polish on surfaces while the task fails.",
+   "numbers": null,
+   "source": "Kurosu & Kashimura 1995, Apparent usability vs. inherent usability (CHI '95 companion); Tractinsky, Katz & Ikar 2000, What is beautiful is usable (Interacting with Computers 13)",
+   "repo_ref": "laws.md 'Aesthetic–usability effect' row; [HCI-078]"
+  },
+  {
+   "id": "rule-colour-not-sole-cue",
+   "name": "Colour is never the only cue",
+   "aka": [
+    "use of colour (WCAG 1.4.1)"
+   ],
+   "family": "perception",
+   "grade": "B",
+   "statement": "Many people cannot tell some hues apart, so meaning carried only by colour is lost to them and in poor light or print.",
+   "do": "Pair every colour-coded state with text, an icon, a pattern or position; keep links distinguishable from text by more than hue.",
+   "check": "View the screenshot in greyscale or a colour-vision simulation: errors, statuses and chart series are still distinguishable.",
+   "misuse": "Adding a redundant icon that itself differs only by colour.",
+   "numbers": "About 8% of men and 0.5% of women of Northern European ancestry have a colour-vision deficiency.",
+   "source": "W3C 2023, Web Content Accessibility Guidelines 2.2, SC 1.4.1 Use of Color",
+   "repo_ref": "[HCI-068]"
+  },
+  {
+   "id": "law-working-memory",
+   "name": "Working-memory limit",
+   "aka": [
+    "short-term memory capacity",
+    "Cowan's 4"
+   ],
+   "family": "memory",
+   "grade": "B",
+   "statement": "People can hold only about four chunks of new information in mind at once, and that content fades quickly when attention moves.",
+   "do": "Never make people carry information from one screen to the next: show the order summary on the payment step, keep the question visible while they answer, repeat key details on the confirmation.",
+   "check": "Walk the flow: no step needs a value, code or choice that is only visible on an earlier step.",
+   "misuse": "Turned into an item-count rule for menus or navigation, which are recognised rather than memorised.",
+   "numbers": "About 4 ± 1 chunks (Cowan 2001).",
+   "source": "Baddeley & Hitch 1974, Working memory (Psychology of Learning and Motivation 8); Cowan 2001, The magical number 4 in short-term memory (Behavioral and Brain Sciences 24)",
+   "repo_ref": "laws.md 'Working memory' row; [HCI-072]; [HCI-071]"
+  },
+  {
+   "id": "law-miller",
+   "name": "Miller's 'seven plus or minus two'",
+   "aka": [
+    "Miller's law",
+    "magical number seven"
+   ],
+   "family": "memory",
+   "grade": "C",
+   "statement": "Miller observed that immediate memory span and absolute judgement both top out around seven items, but later work puts true working-memory capacity nearer four chunks and the number depends on the material.",
+   "do": "Use it only as a reminder that memory is limited and that chunking helps; design so that nothing needs memorising rather than counting items.",
+   "check": "Do not flag a menu or list for having more than seven items; flag a design only when it makes people remember something.",
+   "misuse": "The classic misapplication: limiting menus, tabs or navigation to 7 ± 2 items. Menus are scanned and recognised, not held in memory, so the number does not apply; Miller himself framed it loosely.",
+   "numbers": "7 ± 2 (Miller 1956), revised to about 4 ± 1 chunks (Cowan 2001).",
+   "source": "Miller 1956, The magical number seven, plus or minus two (Psychological Review 63)",
+   "repo_ref": "[HCI-072]"
+  },
+  {
+   "id": "law-chunking",
+   "name": "Chunking",
+   "aka": [],
+   "family": "memory",
+   "grade": "B",
+   "statement": "People remember and process information better when it is grouped into meaningful units.",
+   "do": "Split long codes and numbers into groups (card numbers in fours, phone numbers by local convention); break long forms and content into labelled sections.",
+   "check": "Long strings are displayed and accepted in groups; long pages have scannable sections with headings.",
+   "misuse": "Forcing users to type the grouping characters, or chunking arbitrarily so groups carry no meaning.",
+   "numbers": null,
+   "source": "Miller 1956 (Psychological Review 63); Chase & Simon 1973, Perception in chess (Cognitive Psychology 4)",
+   "repo_ref": null
+  },
+  {
+   "id": "law-cognitive-load",
+   "name": "Cognitive load",
+   "aka": [
+    "cognitive load theory",
+    "extraneous load"
+   ],
+   "family": "memory",
+   "grade": "B",
+   "statement": "Mental effort spent on deciphering the interface (extraneous load) is taken away from the task itself.",
+   "do": "Give each screen one main job, ask one decision at a time, remove decoration that carries no meaning, and tuck rare options away.",
+   "check": "Each screenshot has one clear purpose; nothing needs to be decoded (unexplained icons, jargon, inconsistent patterns).",
+   "misuse": "Equating low load with few elements; a dense expert screen can be low-load for the people it is built for.",
+   "numbers": null,
+   "source": "Sweller 1988, Cognitive load during problem solving: effects on learning (Cognitive Science 12)",
+   "repo_ref": "laws.md 'Cognitive load' row; [IMP-043]"
+  },
+  {
+   "id": "law-recognition-over-recall",
+   "name": "Recognition rather than recall",
+   "aka": [
+    "Nielsen H6",
+    "Shneiderman rule 8: reduce short-term memory load"
+   ],
+   "family": "memory",
+   "grade": "B",
+   "statement": "Recognising something shown is much easier than recalling it from memory, so options, labels and needed facts should be visible.",
+   "do": "Keep labels visible (no placeholder-only labels), navigation visible, choices shown rather than typed, recent items and suggestions offered.",
+   "check": "No field relies on a placeholder as its label; no action exists only on hover; typed input offers suggestions where the options are known.",
+   "misuse": "Showing everything at once to avoid recall, which overloads the screen; recognition needs the right things visible, not all things.",
+   "numbers": null,
+   "source": "Nielsen 1994, Enhancing the explanatory power of usability heuristics (CHI '94); Shneiderman et al. 2016, Designing the User Interface, 6th ed.",
+   "repo_ref": "heuristics.json H6; laws.md 'Recognition over recall' row; [HCI-071]"
+  },
+  {
+   "id": "law-serial-position",
+   "name": "Serial-position effect",
+   "aka": [
+    "primacy and recency"
+   ],
+   "family": "memory",
+   "grade": "B",
+   "statement": "Items at the beginning and end of a list are remembered better than those in the middle.",
+   "do": "Put the most important navigation items and list entries first and last; do not bury the key option in the middle of a long list.",
+   "check": "The key link or option is not in the middle of a long sequence.",
+   "misuse": "Applying it to lists people scan for a known target, where order by frequency or alphabet matters more than memory.",
+   "numbers": null,
+   "source": "Murdock 1962, The serial position effect of free recall (J. Exp. Psychol. 64)",
+   "repo_ref": "laws.md 'Serial position' row"
+  },
+  {
+   "id": "law-zeigarnik",
+   "name": "Zeigarnik effect",
+   "aka": [],
+   "family": "memory",
+   "grade": "C",
+   "statement": "Zeigarnik reported that interrupted tasks are remembered better than completed ones; replications are mixed and the memory effect is not reliable.",
+   "do": "Show unfinished state plainly (incomplete profile, saved draft, unfinished checklist) so people can resume, rather than counting on it to nag them.",
+   "check": "Interrupted tasks are resumable and visibly marked as unfinished.",
+   "misuse": "Using fake incompleteness ('your profile is 60% done') to pressure people; citing it as a proven motivator.",
+   "numbers": null,
+   "source": "Zeigarnik 1927, Das Behalten erledigter und unerledigter Handlungen (Psychologische Forschung 9)",
+   "repo_ref": null
+  },
+  {
+   "id": "law-peak-end",
+   "name": "Peak–end rule",
+   "aka": [],
+   "family": "memory",
+   "grade": "B",
+   "statement": "People judge a past experience mostly by its most intense moment and its end, not by its average or duration.",
+   "do": "Design the moments that are remembered: the confirmation, the error recovery, the hardest step; end every flow on what happens next.",
+   "check": "The confirmation repeats the details and the next step; the worst moment in the flow (an error, a wait) has a clear, humane recovery.",
+   "misuse": "Polishing the ending to mask a bad middle; using a delightful peak to cover a dark pattern.",
+   "numbers": null,
+   "source": "Kahneman, Fredrickson, Schreiber & Redelmeier 1993, When more pain is preferred to less: adding a better end (Psychological Science 4)",
+   "repo_ref": "laws.md 'Peak–end rule' row; [HCI-074]"
+  },
+  {
+   "id": "law-hick",
+   "name": "Hick–Hyman law",
+   "aka": [
+    "Hick's law"
+   ],
+   "family": "decision",
+   "grade": "B",
+   "statement": "Reaction time in a choice task rises with the logarithm of the number of equally likely alternatives.",
+   "do": "Offer the few options people need at that moment, rank or group the rest, and mark a sensible default when it costs nothing.",
+   "check": "No step asks people to choose among many unranked, unfamiliar options at once.",
+   "misuse": "Used to cap menu length: menus are visually searched, and search time grows roughly linearly with items scanned, so the log law does not transfer. It holds best for simple, practised choice-reaction tasks.",
+   "numbers": "RT = a + b·log2(n + 1) for n equally likely alternatives.",
+   "source": "Hick 1952, On the rate of gain of information (Quarterly J. Exp. Psychol. 4); Hyman 1953, Stimulus information as a determinant of reaction time (J. Exp. Psychol. 45)",
+   "repo_ref": "laws.md 'Hick–Hyman law' row (graded A / B); [HCI-074]"
+  },
+  {
+   "id": "law-choice-overload",
+   "name": "Choice overload",
+   "aka": [
+    "paradox of choice",
+    "too-much-choice effect"
+   ],
+   "family": "decision",
+   "grade": "C",
+   "statement": "Large assortments sometimes reduce choosing and satisfaction, but the effect is inconsistent and its average size across studies is near zero.",
+   "do": "For complex, hard-to-compare options, add comparison aids, filters, recommendations or a default; do not shrink a catalogue only to obey the 'law'.",
+   "check": "Plans and products can be compared side by side on the attributes that matter.",
+   "misuse": "Citing the jam study as a general rule and cutting useful options.",
+   "numbers": "Jam study: 30% bought from a 6-jar display vs 3% from 24 (Iyengar & Lepper 2000); meta-analysis of about 50 experiments found a mean effect near zero (Scheibehenne et al. 2010).",
+   "source": "Iyengar & Lepper 2000, When choice is demotivating (J. Personality & Social Psychol. 79); Scheibehenne, Greifeneder & Todd 2010, Can there ever be too many options? (J. Consumer Research 37)",
+   "repo_ref": "laws.md 'Choice overload' row"
+  },
+  {
+   "id": "law-cognitive-bias",
+   "name": "Cognitive biases",
+   "aka": [
+    "heuristics and biases",
+    "anchoring",
+    "availability"
+   ],
+   "family": "decision",
+   "grade": "B",
+   "statement": "People make judgements with mental shortcuts that lead to systematic errors such as anchoring, availability and confirmation bias.",
+   "do": "Present information so that shortcuts lead to good decisions: neutral defaults, honest reference points, base rates next to striking examples; check your own research for confirmation bias.",
+   "check": "Prices, estimates and comparisons on the page have honest anchors; research findings are not chosen to fit a prior view.",
+   "misuse": "Using biases to steer people against their interest (see dark patterns); treating every popular bias as robust, since some have failed replication.",
+   "numbers": null,
+   "source": "Tversky & Kahneman 1974, Judgment under uncertainty: heuristics and biases (Science 185)",
+   "repo_ref": null
+  },
+  {
+   "id": "law-goal-gradient",
+   "name": "Goal-gradient effect",
+   "aka": [],
+   "family": "decision",
+   "grade": "B",
+   "statement": "Effort and speed increase as people get closer to a goal, and the sense of progress itself motivates.",
+   "do": "Show progress in multi-step flows ('Step 2 of 3'), make the last step short, and count work already done.",
+   "check": "Long flows show where people are and how much is left.",
+   "misuse": "Faking progress (pre-filled bars, endless 'almost done') to pull people forward.",
+   "numbers": "Coffee-card study: a 12-stamp card with 2 stamps pre-filled was completed faster than a blank 10-stamp card (Kivetz et al. 2006).",
+   "source": "Hull 1932, The goal-gradient hypothesis and maze learning (Psychological Review 39); Kivetz, Urminsky & Zheng 2006, The goal-gradient hypothesis resurrected (J. Marketing Research 43)",
+   "repo_ref": "laws.md 'Goal gradient' row"
+  },
+  {
+   "id": "law-default-effect",
+   "name": "Defaults and the default effect",
+   "aka": [
+    "status quo bias",
+    "opt-out vs opt-in"
+   ],
+   "family": "decision",
+   "grade": "B",
+   "statement": "People tend to keep whatever option is preselected, so defaults strongly shape outcomes.",
+   "do": "Choose defaults that serve most people's interest and are safe if left alone; make changing them easy; never preselect consent, add-ons or sharing.",
+   "check": "Every preselected option on the page is one the person would plausibly choose; consent boxes and paid extras start unchecked.",
+   "misuse": "Pre-ticked marketing consent, insurance add-ons or data sharing: a dark pattern and, in many jurisdictions, unlawful.",
+   "numbers": "Organ-donor consent: 4–28% in opt-in countries vs 86–100% in opt-out countries (Johnson & Goldstein 2003).",
+   "source": "Johnson & Goldstein 2003, Do defaults save lives? (Science 302)",
+   "repo_ref": "[EVAL-064] (pre-checked consent)"
+  },
+  {
+   "id": "law-social-proof",
+   "name": "Social proof",
+   "aka": [
+    "informational social influence"
+   ],
+   "family": "decision",
+   "grade": "B",
+   "statement": "When unsure, people look to what others do and treat it as evidence of what is right.",
+   "do": "Show real, verifiable signals (genuine review counts, real usage) near the decision they inform, with their source and date.",
+   "check": "Every testimonial, rating or 'people are viewing' signal is traceable to real data; small numbers are shown as they are.",
+   "misuse": "Fabricated or inflated reviews, invented activity notifications and fake counters are deceptive and in many markets unlawful; selective quoting is also misleading.",
+   "numbers": null,
+   "source": "Cialdini 1984, Influence: The Psychology of Persuasion",
+   "repo_ref": null
+  },
+  {
+   "id": "law-loss-aversion-framing",
+   "name": "Loss aversion and framing",
+   "aka": [
+    "prospect theory",
+    "framing effect"
+   ],
+   "family": "decision",
+   "grade": "B",
+   "statement": "Losses weigh more than equal gains, and the same facts framed as a loss or a gain lead to different choices.",
+   "do": "Frame information truthfully and consistently; when stakes matter, show both frames or the plain numbers (e.g. '90% survive' and '10% die').",
+   "check": "No message uses loss framing to pressure (countdowns, 'you'll lose your discount', guilt-laden opt-outs).",
+   "misuse": "Fake urgency, confirmshaming and loss-framed cancellation flows are dark patterns. Also, the size of loss aversion is debated, so do not quote the 2× figure as universal.",
+   "numbers": "Loss-aversion coefficient λ ≈ 2.25 in Tversky & Kahneman 1992; later work disputes its generality.",
+   "source": "Kahneman & Tversky 1979, Prospect theory (Econometrica 47); Tversky & Kahneman 1981, The framing of decisions and the psychology of choice (Science 211)",
+   "repo_ref": "[EVAL-064]"
+  },
+  {
+   "id": "law-decoy",
+   "name": "Decoy effect",
+   "aka": [
+    "asymmetric dominance",
+    "attraction effect"
+   ],
+   "family": "decision",
+   "grade": "B",
+   "statement": "Adding an option that is clearly worse than one alternative but not another makes the dominating option more attractive.",
+   "do": "In pricing tables, compare options honestly on the same attributes; recommend a plan by stating why, not by adding a sham tier.",
+   "check": "Every tier on a pricing page is a plan someone could reasonably buy.",
+   "misuse": "Inserting a sham tier to push the expensive plan: manipulation that erodes trust once noticed.",
+   "numbers": null,
+   "source": "Huber, Payne & Puto 1982, Adding asymmetrically dominated alternatives (J. Consumer Research 9)",
+   "repo_ref": null
+  },
+  {
+   "id": "law-response-time-limits",
+   "name": "Response-time limits",
+   "aka": [
+    "0.1 / 1 / 10 second limits"
+   ],
+   "family": "interaction-principles",
+   "grade": "A",
+   "statement": "Below about 0.1 s a response feels instant, up to about 1 s the train of thought holds, and beyond about 10 s attention drifts away.",
+   "do": "Acknowledge every press within 0.1 s; show progress after about 1 s; past 10 s show how much is done, an estimate and a way out.",
+   "check": "Every button has pressed and loading states; nothing waits silently; long jobs show percent done and a cancel.",
+   "misuse": "Adding spinners to fast actions (flashing loaders); showing indeterminate spinners for very long waits.",
+   "numbers": "0.1 s / 1 s / 10 s (Miller 1968; Nielsen 1993).",
+   "source": "Miller 1968, Response time in man-computer conversational transactions (AFIPS Fall Joint Computer Conference); Nielsen 1993, Usability Engineering",
+   "repo_ref": "laws.md 'Response-time limits' row; [HCI-067]"
+  },
+  {
+   "id": "law-doherty-threshold",
+   "name": "Doherty threshold",
+   "aka": [],
+   "family": "interaction-principles",
+   "grade": "C",
+   "statement": "An IBM report argued that productivity rises sharply when system response drops below about 400 ms, keeping people and computer in a fast exchange.",
+   "do": "Aim for sub-400 ms turnaround on interactive steps; use optimistic updates and skeletons where the work is slower.",
+   "check": "Measure interaction latency on key steps; slow steps show immediate acknowledgement.",
+   "misuse": "Quoted as an established law; it comes from a vendor productivity report of its era, and the 0.1 / 1 / 10 s limits are the better-grounded guide.",
+   "numbers": "≈ 400 ms.",
+   "source": "Doherty & Thadani 1982, The economic value of rapid response time (IBM report GE20-0752-0)",
+   "repo_ref": null
+  },
+  {
+   "id": "principle-affordance",
+   "name": "Affordances",
+   "aka": [
+    "perceived affordance"
+   ],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "An affordance is a relationship between an object and a person that determines what actions are possible; what matters on screens is whether that possibility is perceived.",
+   "do": "Make actionable things possible to act on in the expected way (draggable things can be dragged, fields accept typing) and make non-actionable things look inert.",
+   "check": "Nothing that looks pressable is dead; nothing pressable looks like static text.",
+   "misuse": "Calling visual cues 'affordances'; Norman later separated the cue itself as a signifier.",
+   "numbers": null,
+   "source": "Gibson 1979, The Ecological Approach to Visual Perception; Norman 2013, The Design of Everyday Things, revised and expanded edition",
+   "repo_ref": "laws.md 'Signifiers and affordances' bullet"
+  },
+  {
+   "id": "principle-signifiers",
+   "name": "Signifiers",
+   "aka": [],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "A signifier is any perceivable cue that tells people what can be done and where.",
+   "do": "Make buttons look pressable, links look like links and fields look fillable; never let an important action rely on hover or on discovering a gesture.",
+   "check": "In static screenshots every control is identifiable without hovering; flat text buttons still have a shape, colour or underline cue.",
+   "misuse": "Minimalist styling that strips the cues (ghost buttons with no border, links styled as body text).",
+   "numbers": null,
+   "source": "Norman 2013, The Design of Everyday Things, revised and expanded edition",
+   "repo_ref": "laws.md 'Signifiers and affordances' bullet"
+  },
+  {
+   "id": "principle-mapping",
+   "name": "Mapping",
+   "aka": [
+    "natural mapping"
+   ],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "The relationship between controls and their effects should be obvious from layout and direction.",
+   "do": "Place controls next to what they change, arrange them in the same spatial order as their targets, and make them move in the expected direction.",
+   "check": "Every control sits beside or within the thing it affects; sliders and steppers move the value the way their direction suggests.",
+   "misuse": "Global toolbars far from the content they act on; reversed directions copied from another platform.",
+   "numbers": null,
+   "source": "Norman 2013, The Design of Everyday Things, revised and expanded edition",
+   "repo_ref": "laws.md 'Mapping' bullet"
+  },
+  {
+   "id": "principle-constraints",
+   "name": "Constraints",
+   "aka": [
+    "forcing functions",
+    "physical, logical, semantic and cultural constraints"
+   ],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "Limiting what can be done at each point guides people to valid actions and prevents errors.",
+   "do": "Offer only valid choices (date pickers that grey out invalid dates, input types that match the data), show formats before entry, disable or guard double submission.",
+   "check": "No form accepts input it will later reject without saying the format first; impossible options are not offered.",
+   "misuse": "Over-constraining (disabled buttons with no reason given, rejecting valid but unexpected formats).",
+   "numbers": null,
+   "source": "Norman 2013, The Design of Everyday Things, revised and expanded edition",
+   "repo_ref": "laws.md 'Constraints and error prevention' bullet"
+  },
+  {
+   "id": "law-mental-model",
+   "name": "Mental models and the conceptual model",
+   "aka": [
+    "conceptual model",
+    "system image"
+   ],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "People act on their own model of how a system works; the design must convey a clear conceptual model so that model matches reality.",
+   "do": "Use the objects, words and structure people already hold for the domain; make the system's state and structure visible so their model can be corrected.",
+   "check": "Ask a walkthrough persona to predict what an action will do before doing it; predictions match outcomes.",
+   "misuse": "Copying a metaphor so literally that it imports wrong expectations; assuming your own model is the users'.",
+   "numbers": null,
+   "source": "Norman 1983, Some observations on mental models (in Gentner & Stevens, Mental Models); Norman 2013, The Design of Everyday Things, revised and expanded edition",
+   "repo_ref": null
+  },
+  {
+   "id": "principle-gulfs",
+   "name": "Gulfs of execution and evaluation",
+   "aka": [],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "People must bridge a gulf to work out how to act and another to work out what happened; good design narrows both.",
+   "do": "Narrow execution with visible, well-labelled actions that match the goal; narrow evaluation with immediate, specific feedback on the result.",
+   "check": "At each step of a walkthrough the next action is findable and the result of the last one is visible.",
+   "misuse": null,
+   "numbers": null,
+   "source": "Hutchins, Hollan & Norman 1985, Direct manipulation interfaces (Human–Computer Interaction 1); Norman 2013, The Design of Everyday Things, revised and expanded edition",
+   "repo_ref": "[HCI-020] (cognitive-walkthrough questions map onto the two gulfs)"
+  },
+  {
+   "id": "principle-direct-manipulation",
+   "name": "Direct manipulation",
+   "aka": [],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "Interfaces feel easier when objects of interest are visible and acted on directly with quick, reversible, incremental actions whose effects show at once.",
+   "do": "Let people drag, resize and edit in place where it suits the task, with live previews and undo; offer a non-drag alternative for accessibility.",
+   "check": "Editable objects can be changed in place with an immediate visible result; every drag interaction has a keyboard or button alternative.",
+   "misuse": "Making drag the only way to do something, which fails for keyboard, switch and some touch users.",
+   "numbers": null,
+   "source": "Shneiderman 1983, Direct manipulation: a step beyond programming languages (IEEE Computer 16)",
+   "repo_ref": null
+  },
+  {
+   "id": "principle-avoid-modes",
+   "name": "Avoid hidden modes",
+   "aka": [
+    "mode errors",
+    "modeless design"
+   ],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "When the same action does different things depending on a state people may not notice, mode errors follow.",
+   "do": "Avoid modes where possible; where needed, make the current mode unmistakable and make modes spring-loaded (held, not toggled) or easy to leave.",
+   "check": "Any tool or editing mode is clearly indicated in the screenshot, and Escape or a visible control exits it.",
+   "misuse": "Adding a mode indicator that sits outside the person's focus of attention.",
+   "numbers": null,
+   "source": "Norman 1981, Categorization of action slips (Psychological Review 88); Raskin 2000, The Humane Interface",
+   "repo_ref": null
+  },
+  {
+   "id": "principle-progressive-disclosure",
+   "name": "Progressive disclosure",
+   "aka": [
+    "staged disclosure"
+   ],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "Showing the common options first and the advanced or rare ones on request improves learnability and reduces errors.",
+   "do": "Put the core settings up front and move rare ones behind a clearly labelled 'More options' or a second step; keep the split between levels obvious.",
+   "check": "Primary screens show only what most people need; advanced options are one labelled click away, not hidden behind an icon.",
+   "misuse": "Hiding things people often need, or nesting more than two levels deep so features become undiscoverable.",
+   "numbers": null,
+   "source": "Nielsen 2006, Progressive Disclosure (Nielsen Norman Group); Carroll & Carrithers 1984, Training wheels in a user interface (CACM 27)",
+   "repo_ref": "laws.md 'Cognitive load' row (progressive disclosure)"
+  },
+  {
+   "id": "law-paradox-active-user",
+   "name": "Paradox of the active user",
+   "aka": [],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "People start using a system straight away rather than reading instructions, even when reading would save them time.",
+   "do": "Make the first action obvious without instructions and put help where people stop, inline and in context, not in a manual.",
+   "check": "The page works for someone who reads only headings and buttons.",
+   "misuse": "Concluding that help is useless; contextual help still matters when people stall.",
+   "numbers": null,
+   "source": "Carroll & Rosson 1987, Paradox of the active user (in Carroll, ed., Interfacing Thought)",
+   "repo_ref": "laws.md 'Paradox of the active user' row"
+  },
+  {
+   "id": "law-flow",
+   "name": "Flow",
+   "aka": [
+    "optimal experience"
+   ],
+   "family": "interaction-principles",
+   "grade": "C",
+   "statement": "People enter a state of absorbed, effortless focus when the challenge matches their skill, goals are clear and feedback is immediate.",
+   "do": "In tools for sustained work, remove interruptions, keep feedback immediate and let difficulty grow with skill.",
+   "check": "No modal or notification interrupts the core task loop without need.",
+   "misuse": "Treating flow as a goal for every product, or as a licence for engagement loops that keep people beyond their own intent.",
+   "numbers": null,
+   "source": "Csikszentmihalyi 1990, Flow: The Psychology of Optimal Experience",
+   "repo_ref": null
+  },
+  {
+   "id": "law-jakob",
+   "name": "Jakob's law",
+   "aka": [
+    "external consistency"
+   ],
+   "family": "interaction-principles",
+   "grade": "D",
+   "statement": "People spend most of their time on other sites and products, so they expect yours to work the way those do.",
+   "do": "Follow platform and category conventions for how controls behave (cart top right, logo goes home, standard form controls); be distinctive in the brand layer.",
+   "check": "Common elements sit where the category puts them and behave the standard way.",
+   "misuse": "Used to forbid any innovation; or to copy a competitor's flaws. It is a maxim restating Nielsen H4's external consistency.",
+   "numbers": null,
+   "source": "Nielsen 2000, End of Web Design (Alertbox; source of 'Jakob's Law of the Internet User Experience')",
+   "repo_ref": "laws.md interaction bullets (Jakob's law graded D); heuristics.json H4"
+  },
+  {
+   "id": "law-tesler",
+   "name": "Tesler's law",
+   "aka": [
+    "law of conservation of complexity"
+   ],
+   "family": "interaction-principles",
+   "grade": "D",
+   "statement": "Every task has some complexity that cannot be removed; the only question is whether the system or the person carries it.",
+   "do": "Carry complexity for people: sensible defaults, computed values, auto-detected formats.",
+   "check": "Nothing on the page asks the person for something the system could work out.",
+   "misuse": "Used to excuse a complex UI as irreducible.",
+   "numbers": null,
+   "source": "Saffer 2006, Designing for Interaction (records Larry Tesler's principle from his Apple work)",
+   "repo_ref": "laws.md 'Maxims' (Tesler's law)"
+  },
+  {
+   "id": "law-postel",
+   "name": "Postel's law",
+   "aka": [
+    "robustness principle"
+   ],
+   "family": "interaction-principles",
+   "grade": "D",
+   "statement": "Be liberal in what you accept and conservative in what you send.",
+   "do": "Accept input in the forms people type it (spaces in phone numbers, varied date formats) and normalise it yourself; output in one clear format.",
+   "check": "Try a phone number with spaces and a date in a local format: the form accepts them.",
+   "misuse": "Accepting ambiguous input silently and guessing wrong; liberal acceptance needs a visible normalised result.",
+   "numbers": null,
+   "source": "Postel 1981, RFC 793 Transmission Control Protocol §2.10 Robustness Principle",
+   "repo_ref": "laws.md 'Maxims' (Postel's law)"
+  },
+  {
+   "id": "law-occam",
+   "name": "Occam's razor",
+   "aka": [
+    "law of parsimony"
+   ],
+   "family": "interaction-principles",
+   "grade": "D",
+   "statement": "Among designs that work equally well, prefer the one with the fewest assumptions and parts.",
+   "do": "When two designs both pass the task, keep the simpler; remove elements that do not serve a job.",
+   "check": "Every element on the screen has a job you can name.",
+   "misuse": "Removing things people need in the name of simplicity.",
+   "numbers": null,
+   "source": "William of Ockham (14th c.) principle of parsimony, as adapted in Yablonski 2020, Laws of UX",
+   "repo_ref": "laws.md 'Maxims' (Occam's razor)"
+  },
+  {
+   "id": "law-pareto",
+   "name": "Pareto principle",
+   "aka": [
+    "80/20 rule"
+   ],
+   "family": "interaction-principles",
+   "grade": "D",
+   "statement": "A large share of effects often comes from a small share of causes, such as most use coming from a few features.",
+   "do": "Design hardest for the few tasks most people come for; use analytics to identify them rather than assuming.",
+   "check": "The top tasks are the most prominent and fastest paths.",
+   "misuse": "Treating 80/20 as an exact ratio, or neglecting the long tail of tasks that matter to minorities, including accessibility needs.",
+   "numbers": "80/20 is illustrative, not a constant.",
+   "source": "Pareto 1896, Cours d'économie politique; named as a general principle by Juran",
+   "repo_ref": "laws.md 'Maxims' (Pareto)"
+  },
+  {
+   "id": "law-parkinson",
+   "name": "Parkinson's law",
+   "aka": [],
+   "family": "interaction-principles",
+   "grade": "D",
+   "statement": "Work expands to fill the time available for its completion.",
+   "do": "Keep tasks short by asking only for what is needed and by autofilling what is known; show realistic time estimates for long forms.",
+   "check": "Long flows state how long they take and contain no avoidable fields.",
+   "misuse": "Using artificial deadlines or countdowns to hurry people: a pressure tactic, not a usability principle.",
+   "numbers": null,
+   "source": "Parkinson 1955, Parkinson's Law (The Economist, 19 November 1955)",
+   "repo_ref": null
+  },
+  {
+   "id": "principle-dialog-closure",
+   "name": "Design dialogs to yield closure",
+   "aka": [
+    "Shneiderman rule 4"
+   ],
+   "family": "interaction-principles",
+   "grade": "B",
+   "statement": "Sequences of actions should have a clear beginning, middle and end, so people know when a task is done.",
+   "do": "End every flow with a clear 'done' that states what happened and what comes next.",
+   "check": "Every task in the walkthrough ends on a confirmation with details and a next step.",
+   "misuse": "Confirmation pages that only say 'Success' or upsell instead of confirming.",
+   "numbers": null,
+   "source": "Shneiderman et al. 2016, Designing the User Interface, 6th ed.",
+   "repo_ref": "laws.md 'Closure' bullet"
+  },
+  {
+   "id": "heuristic-visibility-of-status",
+   "name": "Visibility of system status and feedback",
+   "aka": [
+    "Nielsen H1",
+    "Norman: feedback",
+    "Shneiderman rule 3: offer informative feedback"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "People should always know what the system is doing and what their last action did, through feedback that arrives soon enough to connect to the action.",
+   "do": "Show a result for every action where the person is looking: pressed and loading states, saved indicators, selection states, progress for long work.",
+   "check": "Every control in the walkthrough has visible feedback; the current location, selection and save state are visible in each screenshot.",
+   "misuse": "Over-notifying with toasts for trivial actions.",
+   "numbers": "See law-response-time-limits for timing.",
+   "source": "Nielsen 1994, Enhancing the explanatory power of usability heuristics (CHI '94); Nielsen & Molich 1990, Heuristic evaluation of user interfaces (CHI '90); Norman 2013, The Design of Everyday Things, revised and expanded edition",
+   "repo_ref": "heuristics.json H1; laws.md 'Feedback' bullet; [HCI-067]"
+  },
+  {
+   "id": "heuristic-match-real-world",
+   "name": "Match between system and the real world",
+   "aka": [
+    "Nielsen H2",
+    "speak the users' language"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "The interface should use the words, concepts and order its users know, not the organisation's or the code's.",
+   "do": "Write labels and messages in the visitor's words; order information the way the task happens in their world.",
+   "check": "No internal codes, system field names or jargon appear in labels or messages.",
+   "misuse": "Forcing real-world metaphors (skeuomorphs) where they add nothing.",
+   "numbers": null,
+   "source": "Nielsen 1994, Enhancing the explanatory power of usability heuristics (CHI '94); Nielsen & Molich 1990, Heuristic evaluation of user interfaces (CHI '90)",
+   "repo_ref": "heuristics.json H2; laws.md 'Plain language' bullet"
+  },
+  {
+   "id": "heuristic-user-control-freedom",
+   "name": "User control and freedom",
+   "aka": [
+    "Nielsen H3",
+    "Shneiderman rule 6: permit easy reversal",
+    "Shneiderman rule 7: keep users in control"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "People make mistakes and change their minds, so every state needs an obvious way back, out or undo, and the system should not act on its own in surprising ways.",
+   "do": "Offer undo for changes, a way back from every step, cancel on every dialog, and confirmation only for what truly cannot be undone; avoid surprise auto-actions.",
+   "check": "Every screen has an exit or back path; destructive actions are undoable or confirmed; nothing happens that the person did not start.",
+   "misuse": "Replacing undo with 'Are you sure?' dialogs, which people learn to click through.",
+   "numbers": null,
+   "source": "Nielsen 1994, Enhancing the explanatory power of usability heuristics (CHI '94); Nielsen & Molich 1990, Heuristic evaluation of user interfaces (CHI '90); Shneiderman et al. 2016, Designing the User Interface, 6th ed.",
+   "repo_ref": "heuristics.json H3; [HCI-069]"
+  },
+  {
+   "id": "heuristic-consistency-standards",
+   "name": "Consistency and standards",
+   "aka": [
+    "Nielsen H4",
+    "Shneiderman rule 1: strive for consistency"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "A word, look or action should mean the same thing everywhere in the product and follow the conventions of the platform.",
+   "do": "Use one name per concept, one style per control type and one placement per recurring action; follow platform conventions.",
+   "check": "Across all screenshots, the same action has the same label, look and position.",
+   "misuse": "Consistency with a bad internal pattern instead of fixing it.",
+   "numbers": null,
+   "source": "Nielsen 1994, Enhancing the explanatory power of usability heuristics (CHI '94); Nielsen & Molich 1990, Heuristic evaluation of user interfaces (CHI '90); Shneiderman et al. 2016, Designing the User Interface, 6th ed.",
+   "repo_ref": "heuristics.json H4"
+  },
+  {
+   "id": "heuristic-error-prevention",
+   "name": "Error prevention",
+   "aka": [
+    "Nielsen H5",
+    "Shneiderman rule 5: prevent errors"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "It is better to design out the conditions for errors than to report them well.",
+   "do": "Constrain input to valid values, give forgiving formats, check consequential actions before they take effect, and prevent double submission.",
+   "check": "Try invalid input and double-clicks in the walkthrough: the design prevents or catches them before harm.",
+   "misuse": "Preventing errors by blocking legitimate input.",
+   "numbers": null,
+   "source": "Nielsen 1994, Enhancing the explanatory power of usability heuristics (CHI '94); Nielsen & Molich 1990, Heuristic evaluation of user interfaces (CHI '90); Shneiderman et al. 2016, Designing the User Interface, 6th ed.",
+   "repo_ref": "heuristics.json H5"
+  },
+  {
+   "id": "heuristic-flexibility-efficiency",
+   "name": "Flexibility and efficiency of use",
+   "aka": [
+    "Nielsen H7",
+    "Shneiderman rule 2 (5th ed.): enable shortcuts"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "The interface should serve novices and experts alike, with accelerators that experienced users can adopt.",
+   "do": "Provide keyboard shortcuts, bulk actions, saved preferences and recent items without making them required.",
+   "check": "Frequent tasks have a fast path for repeat users that does not clutter the novice path.",
+   "misuse": "Shortcuts that are the only way to do something.",
+   "numbers": null,
+   "source": "Nielsen 1994, Enhancing the explanatory power of usability heuristics (CHI '94); Nielsen & Molich 1990, Heuristic evaluation of user interfaces (CHI '90); Shneiderman et al. 2016, Designing the User Interface, 6th ed.",
+   "repo_ref": "heuristics.json H7"
+  },
+  {
+   "id": "heuristic-aesthetic-minimalist",
+   "name": "Aesthetic and minimalist design",
+   "aka": [
+    "Nielsen H8"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "Every extra unit of information competes with the relevant ones, so interfaces should not contain irrelevant or rarely needed content.",
+   "do": "Cut or demote content and decoration that does not help the current task.",
+   "check": "Each element on the screen helps the current task; secondary content is visibly secondary.",
+   "misuse": "Read as a demand for a sparse visual style; it is about relevance, not whitespace.",
+   "numbers": null,
+   "source": "Nielsen 1994, Enhancing the explanatory power of usability heuristics (CHI '94); Nielsen & Molich 1990, Heuristic evaluation of user interfaces (CHI '90)",
+   "repo_ref": "heuristics.json H8"
+  },
+  {
+   "id": "heuristic-error-recovery",
+   "name": "Help users recognise, diagnose and recover from errors",
+   "aka": [
+    "Nielsen H9"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "Error messages should say in plain language what went wrong and how to fix it, next to where it happened.",
+   "do": "Write errors that name the problem and the fix, place them by the field, keep the person's input, and move focus sensibly.",
+   "check": "Every error in the walkthrough states cause and remedy in plain words, sits next to the problem, and keeps entered data.",
+   "misuse": "Blaming the user; raw error codes; clearing the form on error.",
+   "numbers": null,
+   "source": "Nielsen 1994, Enhancing the explanatory power of usability heuristics (CHI '94); Nielsen & Molich 1990, Heuristic evaluation of user interfaces (CHI '90)",
+   "repo_ref": "heuristics.json H9; [HCI-070]"
+  },
+  {
+   "id": "heuristic-help-documentation",
+   "name": "Help and documentation",
+   "aka": [
+    "Nielsen H10"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "The best design needs little explanation, but help that is needed should be easy to search, task-focused and concise.",
+   "do": "Offer contextual help at the point of difficulty, written as steps for a task.",
+   "check": "Where the walkthrough stalls, help is available in place.",
+   "misuse": "Using documentation to excuse an unclear interface.",
+   "numbers": null,
+   "source": "Nielsen 1994, Enhancing the explanatory power of usability heuristics (CHI '94); Nielsen & Molich 1990, Heuristic evaluation of user interfaces (CHI '90)",
+   "repo_ref": "heuristics.json H10"
+  },
+  {
+   "id": "set-shneiderman-golden-rules",
+   "name": "Shneiderman's eight golden rules",
+   "aka": [
+    "eight golden rules of interface design"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "Eight rules for interface design: strive for consistency; seek universal usability (earlier editions: enable shortcuts for frequent users); offer informative feedback; design dialogs to yield closure; prevent errors; permit easy reversal of actions; keep users in control; reduce short-term memory load.",
+   "do": "Use as a cross-check: rules 1, 2, 3, 5, 6, 7 and 8 are catalogued under the Nielsen-heuristic and recognition entries, and rule 4 under principle-dialog-closure.",
+   "check": "In a review, cite the specific mapped entry; check universal usability against the WCAG POUR entry.",
+   "misuse": "Double-counting one problem under both Shneiderman and Nielsen.",
+   "numbers": null,
+   "source": "Shneiderman et al. 2016, Designing the User Interface, 6th ed.",
+   "repo_ref": null
+  },
+  {
+   "id": "set-tognazzini-principles",
+   "name": "Tognazzini's first principles of interaction design",
+   "aka": [
+    "AskTog first principles"
+   ],
+   "family": "heuristics",
+   "grade": "D",
+   "statement": "A practitioner list of interaction principles, including anticipation of needs, user autonomy, discoverability, efficiency of the user rather than the computer, explorable interfaces with safe undo, latency reduction, protecting users' work, readability, tracking state and visible navigation.",
+   "do": "Use it as a supplementary checklist for areas Nielsen covers thinly: protecting work (autosave), state tracking across sessions, latency reduction and anticipation.",
+   "check": "Check that work survives a reload or crash and that the product remembers where the person was.",
+   "misuse": "Treating the list as research-validated; it is expert guidance overlapping heavily with Nielsen and Norman.",
+   "numbers": null,
+   "source": "Tognazzini 2014, First Principles of Interaction Design (Revised & Expanded) (AskTog)",
+   "repo_ref": null
+  },
+  {
+   "id": "set-gerhardt-powals",
+   "name": "Gerhardt-Powals' cognitive engineering principles",
+   "aka": [],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "Ten principles for reducing cognitive work: automate unwanted workload, reduce uncertainty, fuse data, present new information with aids to interpretation, use names related to function, group data consistently, limit data-driven tasks, show only what is needed now, code data multiple ways where useful, and practise judicious redundancy.",
+   "do": "Apply to data-heavy screens: compute derived values instead of making people do arithmetic, summarise raw data, show trends with context, and keep groupings stable.",
+   "check": "On dashboards and tables, no task needs mental arithmetic or cross-referencing that the system could do.",
+   "misuse": "Applying 'judicious redundancy' as licence for repetition everywhere.",
+   "numbers": null,
+   "source": "Gerhardt-Powals 1996, Cognitive engineering principles for enhancing human-computer performance (Int. J. Human-Computer Interaction 8)",
+   "repo_ref": null
+  },
+  {
+   "id": "set-iso-9241-110",
+   "name": "ISO 9241-110 interaction principles",
+   "aka": [
+    "dialogue principles"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "Seven principles for interactive systems: suitability for the user's tasks, self-descriptiveness, conformity with user expectations, learnability, controllability, use-error robustness and user engagement.",
+   "do": "Check task suitability first (can the declared top tasks be done at all?), then use the others as a crosswalk to Nielsen's heuristics.",
+   "check": "Every declared top task completes in the walkthrough before style issues are raised.",
+   "misuse": null,
+   "numbers": null,
+   "source": "ISO 9241-110:2020, Ergonomics of human-system interaction — Part 110: Interaction principles",
+   "repo_ref": "heuristics.json iso_9241_110; [HCI-076]"
+  },
+  {
+   "id": "method-cognitive-walkthrough",
+   "name": "Cognitive walkthrough questions",
+   "aka": [
+    "CW-Q1…Q4"
+   ],
+   "family": "heuristics",
+   "grade": "A",
+   "statement": "Inspect learnability by walking a fixed task as a new user and asking at each step whether they will try the right effect, notice the action, connect it with the effect, and see progress.",
+   "do": "Fix the persona, task and correct action sequence first; answer the four questions at every step and name the missing knowledge on each failure.",
+   "check": "Each step of the flow has a recorded yes/no for all four questions.",
+   "misuse": "Treating an agent's successful walkthrough as predicted user success.",
+   "numbers": null,
+   "source": "Wharton, Rieman, Lewis & Polson 1994, The cognitive walkthrough method: a practitioner's guide (in Nielsen & Mack, Usability Inspection Methods)",
+   "repo_ref": "heuristics.json cw_questions; [HCI-020]; [HCI-023]"
+  },
+  {
+   "id": "set-hax-guidelines",
+   "name": "Guidelines for human–AI interaction",
+   "aka": [
+    "HAX G1–G18"
+   ],
+   "family": "heuristics",
+   "grade": "B",
+   "statement": "Eighteen guidelines for AI features across four phases: initially (say what it can do and how well), during interaction (context, social norms, no bias), when wrong (easy to invoke, dismiss, correct; explain) and over time (learn, update cautiously, give control).",
+   "do": "For every AI feature, state its capabilities and limits up front, make it easy to dismiss and correct, and explain its actions.",
+   "check": "Each AI output in the screenshots has a dismiss and edit path and a visible statement of limits.",
+   "misuse": "Applying them only to chatbots and missing embedded AI features such as auto-fill and ranking.",
+   "numbers": null,
+   "source": "Amershi et al. 2019, Guidelines for Human-AI Interaction (CHI '19)",
+   "repo_ref": "heuristics.json hax; [HCI-075]"
+  },
+  {
+   "id": "set-wcag-pour",
+   "name": "WCAG POUR principles",
+   "aka": [
+    "perceivable, operable, understandable, robust"
+   ],
+   "family": "heuristics",
+   "grade": "A",
+   "statement": "Accessible content must be perceivable, operable, understandable and robust enough to work with assistive technologies.",
+   "do": "Meet WCAG 2.2 AA: text alternatives, sufficient contrast, full keyboard access with visible focus, adequate target size, clear labels and errors, valid semantics.",
+   "check": "Measure contrast on the composited background, tab through the page, zoom to 200% and 320 px wide, and run an automated checker; none fail.",
+   "misuse": "Treating an automated score as conformance; automated tools catch only part of the criteria.",
+   "numbers": "Text contrast ≥4.5:1, large text (≥24 px or ≥18.66 px bold) ≥3:1, non-text UI ≥3:1; targets ≥24×24 CSS px; reflow at 320 CSS px.",
+   "source": "W3C 2023, Web Content Accessibility Guidelines (WCAG) 2.2",
+   "repo_ref": "[IMP-015]; [PLAT-061]; [PLAT-040]"
+  },
+  {
+   "id": "rule-60-30-10",
+   "name": "60-30-10 colour rule",
+   "aka": [],
+   "family": "visual-craft",
+   "grade": "D",
+   "statement": "A decorating rule of thumb: about 60% dominant colour, 30% secondary and 10% accent.",
+   "do": "Use it only as a reminder that one neutral should dominate and the accent should be scarce; let the content and states decide actual proportions.",
+   "check": "The accent appears on few elements and marks what matters.",
+   "misuse": "Measuring pixel percentages to 'comply'; the numbers have no research basis.",
+   "numbers": "60 / 30 / 10 (rule of thumb).",
+   "source": "No primary research source; an interior-decorating rule of thumb adopted in UI writing.",
+   "repo_ref": "[IMP-010] (restrained colour strategy)"
+  },
+  {
+   "id": "rule-8pt-grid",
+   "name": "8-point grid",
+   "aka": [
+    "8 dp grid",
+    "4/8 spacing system"
+   ],
+   "family": "visual-craft",
+   "grade": "D",
+   "statement": "A convention that sizes and spacing are multiples of 8 (with 4 for fine adjustments) so layouts stay consistent and scale cleanly across densities.",
+   "do": "Pick one spacing scale on a 4 or 8 base and take every margin, padding and gap from it.",
+   "check": "Spacing values in the CSS come from the scale; repeated gaps are equal.",
+   "misuse": "Believing the number 8 itself improves usability; the benefit is consistency of any scale.",
+   "numbers": "Base 8 (Material); 4 px base in the repo's scale (2, 4, 8, 12, 16, 24, 32 …).",
+   "source": "Google 2014–, Material Design guidelines: layout and spacing (8 dp grid)",
+   "repo_ref": "[PLAT-030]; [IMP-018]"
+  },
+  {
+   "id": "rule-modular-type-scale",
+   "name": "Modular type scale",
+   "aka": [
+    "typographic scale"
+   ],
+   "family": "visual-craft",
+   "grade": "D",
+   "statement": "Choose type sizes from a geometric series with one ratio, so steps between levels are consistent.",
+   "do": "Pick one ratio and assign each text role a step; use larger ratios for reading and marketing pages and tighter ones for dense product UI.",
+   "check": "The rendered font sizes fall on one scale; adjacent roles are clearly different.",
+   "misuse": "Treating musical or golden ratios as aesthetically proven; a scale is a consistency device and sizes may need rounding.",
+   "numbers": "Common ratios 1.125, 1.2, 1.25, 1.333, 1.5, 1.618; repo requires ≥1.25 between roles for reading and persuasive pages.",
+   "source": "Bringhurst 1992, The Elements of Typographic Style (chapter on harmony and proportion)",
+   "repo_ref": "[DSL-022]; [IMP-017]"
+  },
+  {
+   "id": "rule-line-length",
+   "name": "Line length (measure)",
+   "aka": [
+    "measure",
+    "characters per line"
+   ],
+   "family": "visual-craft",
+   "grade": "C",
+   "statement": "Body text is most comfortable at a moderate line length; very long lines make the return sweep hard and very short lines break reading rhythm.",
+   "do": "Keep body text around 45–75 characters per line (about 65ch) and widen line height for longer lines.",
+   "check": "Count characters on rendered body lines at desktop width: no paragraph runs past about 80 characters.",
+   "misuse": "Citing a single 'optimal' number; studies find longer lines can be read faster though medium lines are preferred.",
+   "numbers": "45–75 characters, 66 ideal (Bringhurst); Dyson 2004 found mixed speed results.",
+   "source": "Bringhurst 1992, The Elements of Typographic Style; Dyson 2004, How physical text layout affects reading from screen (Behaviour & Information Technology 23)",
+   "repo_ref": "[IMP-016]; [DSL-025]"
+  },
+  {
+   "id": "set-rams-ten-principles",
+   "name": "Dieter Rams' ten principles for good design",
+   "aka": [
+    "less but better"
+   ],
+   "family": "visual-craft",
+   "grade": "D",
+   "statement": "Good design is innovative, useful, aesthetic, understandable, unobtrusive, honest, long-lasting, thorough to the last detail, environmentally friendly, and as little design as possible.",
+   "do": "Use as a values check on a finished design: is anything there that does not serve use or understanding, and is anything pretending to be more than it is?",
+   "check": "Name the job of each decorative element; flag any that claims more than the product does.",
+   "misuse": "Used to justify a single minimalist style; the principles are about restraint and honesty, not a look.",
+   "numbers": null,
+   "source": "Lovell 2011, Dieter Rams: As Little Design as Possible (Phaidon), which reproduces Rams' ten principles",
+   "repo_ref": null
+  },
+  {
+   "id": "principle-plain-language",
+   "name": "Plain language",
+   "aka": [
+    "write for the reader"
+   ],
+   "family": "content",
+   "grade": "B",
+   "statement": "Text in short sentences, common words and the reader's terms is understood faster and by more people.",
+   "do": "Write labels, instructions and errors in the visitor's words, active voice, one idea per sentence; put the action in the verb on buttons.",
+   "check": "Button labels say what happens ('Save changes', not 'OK'); no unexplained jargon or acronyms.",
+   "misuse": "Dumbing down specialist content for expert audiences who rely on precise terms.",
+   "numbers": null,
+   "source": "Redish 2012, Letting Go of the Words, 2nd ed.",
+   "repo_ref": "laws.md 'Plain language' bullet; heuristics.json H2"
+  },
+  {
+   "id": "principle-front-loading",
+   "name": "Front-loading and scannable text",
+   "aka": [
+    "inverted pyramid",
+    "users scan"
+   ],
+   "family": "content",
+   "grade": "B",
+   "statement": "Most people scan web text rather than read it, so the key point and words should come first.",
+   "do": "Start pages, sections, paragraphs and links with the most important words; use meaningful headings, short paragraphs and lists.",
+   "check": "Read only headings and the first words of each paragraph and link: the gist and the next step are clear.",
+   "misuse": "Turning everything into bullets, which strips the relations between ideas.",
+   "numbers": "Nielsen 1997: 79% of test users scanned, 16% read word by word.",
+   "source": "Nielsen 1997, How Users Read on the Web (Alertbox)",
+   "repo_ref": null
+  },
+  {
+   "id": "law-information-scent",
+   "name": "Information scent",
+   "aka": [
+    "information foraging"
+   ],
+   "family": "content",
+   "grade": "B",
+   "statement": "People follow cues such as link labels and headings that promise their goal is nearby, and leave when the scent weakens.",
+   "do": "Label links and navigation with specific words people would use for their goal; avoid 'Click here', 'Learn more' and clever names.",
+   "check": "For each top task, the path's link labels clearly predict the destination; no generic link text.",
+   "misuse": "Stuffing labels with keywords until they are long and alike.",
+   "numbers": null,
+   "source": "Pirolli & Card 1999, Information foraging (Psychological Review 106)",
+   "repo_ref": null
+  },
+  {
+   "id": "rule-label-icons",
+   "name": "Label icons",
+   "aka": [
+    "icons need text"
+   ],
+   "family": "content",
+   "grade": "B",
+   "statement": "Apart from a few universal symbols, icons are ambiguous on their own and are understood faster and more reliably with a text label.",
+   "do": "Pair icons with visible labels for navigation and primary actions; reserve icon-only buttons for well-known symbols and give them accessible names and tooltips.",
+   "check": "Each icon-only control in the screenshot is a universally known symbol; all have accessible names in the DOM.",
+   "misuse": "Relying on tooltips to explain icons, which fail on touch.",
+   "numbers": null,
+   "source": "Wiedenbeck 1999, The use of icons and labels in an end user application program (Behaviour & Information Technology 18)",
+   "repo_ref": null
+  },
+  {
+   "id": "ethics-dark-patterns",
+   "name": "Dark patterns (deceptive design)",
+   "aka": [
+    "deceptive patterns",
+    "confirmshaming",
+    "roach motel",
+    "fake urgency",
+    "sneak into basket"
+   ],
+   "family": "ethics",
+   "grade": "B",
+   "statement": "Interface designs that trick or pressure people into choices against their interest are common, measurable and harmful.",
+   "do": "Make opting out as easy as opting in, keep consent unticked, show full prices up front, use neutral wording for declining, and never fake scarcity, urgency or activity.",
+   "check": "Sweep for confirmshaming, pre-checked consent, asymmetric opt-out, hidden costs, fake timers or stock counts, forced continuity and nagging.",
+   "misuse": "Labelling every persuasive element a dark pattern; the test is deception, coercion or exploiting a bias against the person's interest.",
+   "numbers": "Mathur et al. 2019 found dark patterns on about 11% of ~11,000 shopping sites.",
+   "source": "Gray, Kou, Battles, Hoggatt & Toombs 2018, The dark (patterns) side of UX design (CHI '18); Mathur et al. 2019, Dark patterns at scale (Proc. ACM HCI 3, CSCW)",
+   "repo_ref": "[EVAL-064]"
+  },
+  {
+   "id": "ethics-persuasion",
+   "name": "Ethics of persuasive design",
+   "aka": [
+    "golden rule of persuasion"
+   ],
+   "family": "ethics",
+   "grade": "D",
+   "statement": "Designers of persuasive technology should never seek an outcome they would not consent to being persuaded into, and should disclose the persuader's motives.",
+   "do": "Before adding a nudge, check that the person would agree with it if they saw how it worked; disclose sponsorship and ranking reasons.",
+   "check": "Every nudge on the page (defaults, reminders, social proof) would survive being explained to the person.",
+   "misuse": null,
+   "numbers": null,
+   "source": "Berdichevsky & Neuenschwander 1999, Toward an ethics of persuasive technology (CACM 42)",
+   "repo_ref": null
+  },
+  {
+   "id": "ethics-value-sensitive-design",
+   "name": "Value-sensitive design",
+   "aka": [
+    "VSD"
+   ],
+   "family": "ethics",
+   "grade": "D",
+   "statement": "Human values such as privacy, autonomy and fairness should be considered deliberately throughout design, including for indirect stakeholders.",
+   "do": "Name the stakeholders, including people affected but not using the product, and the values at stake; check that defaults and data use respect them.",
+   "check": "Data collection, sharing defaults and AI outputs on the page match a stated values analysis.",
+   "misuse": "Performing a values checklist after decisions are fixed.",
+   "numbers": null,
+   "source": "Friedman 1996, Value-sensitive design (Interactions 3)",
+   "repo_ref": null
+  }
+ ]
+}

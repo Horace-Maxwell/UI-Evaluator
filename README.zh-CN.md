@@ -77,6 +77,7 @@ npx github:Horace-Maxwell/UI-Evaluator demo --lang zh
 
 <img src="docs/assets/workflow-zh.png" width="880" alt="从需求到报告的工作流：准备、定方向、构建、审计、修复、验证、报告。审计和验证是独立核查。一条虚线从审计出发，经过研究（设计一轮真人测试）和导入（把记录和回答变成问题记录），回到修复。">
 
+- **整个流程只有一个入口。** [ui-studio](skills/ui-studio/SKILL.md) 接收任何界面和体验相关的请求，从用户调研到交付都行，先判断处在哪个阶段，再交给对应的引擎：ui-build 负责做，ui-evaluator 负责审计、研究、整理反馈和修复。共用的知识做成了可搜索的数据：`uie laws`（89 条设计定律、原则和启发式，从费茨、希克到格式塔、Norman、Nielsen 和 Rams，每条有证据等级、页面上怎么做、怎么查）和 `uie systems`（21 套设计体系：Apple、Material 3、Fluent 2、Carbon、Spectrum 2、Primer、SLDS 2、Polaris、Atlassian、Geist、GOV.UK、USWDS、NHS、AgDS、Radix、Ant Design、TDesign、Arco、Semi、鸿蒙、微信，含原则、公开的设计令牌、惯例、出处，以及最接近的风格和组件库）。它还说明什么时候接入 Claude Design、Figma 和其他设计工具；`uie look --from <DESIGN.md> --kit <组件库>` 能把任何 DESIGN.md 变成组件库主题。
 - **从一套风格和产品事实出发。** 构建技能（[ui-build](skills/ui-build/SKILL.md)）先写下需求给了什么、缺了什么，再按题材从十套精选风格里挑一套，写入真实内容，看截图修最明显的问题（最多三轮），最后补齐无障碍和诚实底线。`DESIGN.md`（采用 Google 的 design.md 格式）记录选了哪套风格、为什么合适。它从七个可直接运行的样板页起步（落地页、预约、报名表、管理面板、价目表、文章、套餐），把设计定律（费茨、希克、格式塔、工作记忆、峰终定律等）变成页面上的具体做法；多屏产品则走完整设计流程：从调研、站点地图到原型、验证和交付。用组件库搭页面时风格也跟着走：`uie look <风格> --kit <组件库>` 把风格写成 shadcn/ui、Tailwind、daisyUI、Pico、Bootstrap、MUI、Mantine、Ant Design、Ant Design Mobile、TDesign、Arco、Semi、Element Plus、Vant、Nuxt UI 或 Naive UI 的主题（`uie kits preview` 把几套风格并排放在这些组件库上给你挑）；`uie kits` 可搜索 1,288 个 UI 资源（组件库、特效、图表、表格、编辑器、日历、模板、图标、设计体系）、548 个 shadcn registry、83 个有名字的动效和 11 套风格配方，每条都标了容易触发哪些“AI 味”特征。
 - **像可用性实验室那样审计。** 先跑确定性的浏览器检查：axe、键盘、在合成背景上算对比度、布局、动效、触控目标和 AI 痕迹。然后交给彼此隔离的评估者：至少三名启发式评估员、按用户画像和关键旅程做的认知走查、设计评审小组和无障碍审查员。每条候选问题都由验证者在渲染出的页面上复核，严重度由至少三名评分者盲评。
 - **引入真实用户。** 可用性测试记录、问卷回答、工单和评论会被导入并清除个人信息，归纳成带计数的主题，再和问题记录关联。SUS、SEQ、调整 Wald 区间、Krippendorff α 等统计一律由脚本计算，绝不手算。
@@ -175,6 +176,7 @@ npx skills add Horace-Maxwell/UI-Evaluator
 
 | 命令 | 工作流 |
 |---|---|
+| `/ui-evaluator:studio` | 总入口：任何界面和体验相关的工作，自动分派到对应阶段 |
 | `/ui-evaluator:setup` | 产品语境、工具、`PRODUCT.md`、关键旅程、评审范围 |
 | `/ui-evaluator:direct` | 可选：想先比较几个方向时用，然后再构建 |
 | `/ui-evaluator:build` | 构建技能：整理事实、选一套风格、写真实内容、看截图打磨，最后补齐无障碍和诚实底线 |
@@ -333,6 +335,7 @@ npx skills add Horace-Maxwell/UI-Evaluator
 ## 仓库结构
 
 ```
+skills/ui-studio/         总入口：SKILL.md（阶段与分派）、references/integrations.md（Claude Design、Figma、设计插件）、knowledge/（定律与设计体系）
 skills/ui-build/          构建技能：SKILL.md、十套风格（由 looks.json 生成）、起步样式表、七个样板、页面类型、字体、设计定律、完整流程，以及表单、工具、中文页面、手艺、组件库五个模块；kits/ 是 `uie kits` 搜索的 UI 元素目录
 skills/ui-evaluator/      审计技能：SKILL.md、参考资料（工作流、方法、知识、评估角色、模板）、
                           scripts（uie 命令行）、assets（数据结构、规则、数据）
