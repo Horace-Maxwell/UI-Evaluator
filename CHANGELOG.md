@@ -4,6 +4,11 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 
 ## Unreleased
 
+### The ui-build pilot, judged by models (2026-12-02)
+
+- **Result** ([report](evals/results/build-benchmark-2026-12-02/report.md)): three Gemini judges chose the ui-build page to deliver in 31 of 36 judgements (86%, 95% cluster-bootstrap interval over six briefs 64%–100%; α 0.32). Four briefs 6 of 6, the guesthouse 5 of 6, the letter carver 2 of 6. More beautiful 29 to 5 (2 about the same); less like a template 33 to 3. Output assertions 97 of 120 against 74 of 120, hard tells 1 against 8, at about 2.8 times the tokens and 3 times the time. The pre-registered rule gives PROCEED; per the deviations recorded before the keys were opened, no person judged, so this is a model verdict and the full benchmark needs human judges.
+- **How:** the owner asked that all three seats be judged by Gemini through its desktop app, one temporary chat per pair, on the blind pages' own stills and prompts (`gemini-judging/` in the round: prompts, raw answers, the conversion script). `record-round.mjs` now marks model judges in the report and says when no person judged.
+
 ### Kits: component libraries and UI elements under the look (ADR-043)
 
 The owner can now build on a component library, or ask for a ready-made part or an effect, and keep the look.
