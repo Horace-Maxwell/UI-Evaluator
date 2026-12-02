@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { demo } from '../bin/demo.mjs';
+import { legalPages } from './legal.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [outArg, shaArg] = process.argv.slice(2);
@@ -86,7 +87,7 @@ const COPY = {
     useP: 'In a Claude Code session, the same install in two steps:',
     useAsk: 'Then ask as you normally would: "Review this checkout page for usability and accessibility before we ship". A review starts a standard audit, which took about an hour in the benchmark; ask for a quick look if you want less. The first time it needs a browser, it asks before it downloads Playwright\'s Chromium (about 110 MB).',
     readme: 'README',
-    footer: (sha) => `Apache-2.0. Built from ${sha ? `commit <a href="${REPO}/commit/${sha}"><code>${sha}</code></a>` : 'the current commit'} by <code>site/build.mjs</code>.`,
+    footer: (sha) => `<a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a>. Apache-2.0. Built from ${sha ? `commit <a href="${REPO}/commit/${sha}"><code>${sha}</code></a>` : 'the current commit'} by <code>site/build.mjs</code>.`,
   },
   zh: {
     lang: 'zh-CN',
@@ -129,7 +130,7 @@ const COPY = {
     useP: '在 Claude Code 会话里，分两步安装：',
     useAsk: '然后像平常一样提需求，比如“上线前帮我从可用性和无障碍角度审一下这个结算页”。审查请求会启动一次标准审计，基准测试里约需一小时；想省一些，可以说只要快速看一眼。第一次需要浏览器时，技能会先征求同意，再下载 Playwright 的 Chromium（约 110 MB）。',
     readme: '中文 README',
-    footer: (sha) => `Apache-2.0。由 <code>site/build.mjs</code> 从${sha ? `提交 <a href="${REPO}/commit/${sha}"><code>${sha}</code></a>` : '当前提交'}构建。`,
+    footer: (sha) => `<a href="../privacy.html">隐私</a> · <a href="../terms.html">条款</a> · <a href="../support.html">支持</a>。Apache-2.0。由 <code>site/build.mjs</code> 从${sha ? `提交 <a href="${REPO}/commit/${sha}"><code>${sha}</code></a>` : '当前提交'}构建。`,
   },
 };
 
@@ -235,4 +236,5 @@ fs.cpSync(path.join(ROOT, 'docs/assets/src/cafe-baseline-site'), path.join(OUT, 
 fs.writeFileSync(path.join(OUT, 'index.html'), page('en'));
 fs.writeFileSync(path.join(OUT, 'zh/index.html'), page('zh'));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+for (const [name, html] of Object.entries(legalPages())) fs.writeFileSync(path.join(OUT, name), html);
 console.log(`site written to ${OUT}`);

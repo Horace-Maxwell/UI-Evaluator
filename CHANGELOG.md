@@ -2,6 +2,14 @@
 
 All notable changes are recorded here. The project follows [Semantic Versioning](https://semver.org/): a change to a gate, a threshold or a file format that makes an earlier pass fail is a major change and needs a decision record.
 
+## Unreleased
+
+### A package for the OpenAI plugin directory
+
+- `tools/openai-plugin/` builds a **Skills only** package for the plugin directory that ChatGPT and Codex share (`npm run package:openai`): the portable manifest with the `com.openai` interface, square icons, the three skills from their tracked files, no hooks, commands or subagents, and host-specific instructions reworded for any host. It checks the portal's limits before writing the ZIP.
+- The live site has a privacy policy, terms of use and a support page (`site/legal.mjs`), in English and Chinese, naming the publisher. UI-Studio collects nothing; the pages say what stays on the computer and which downloads happen only with consent.
+- `tests/core/openai-plugin.test.mjs`.
+
 ## 4.0.0 — 2026-12-02
 
 UI-Studio, formerly UI-Evaluator. A major release: the build path is rewritten around curated looks (ADR-042), a hard tell other than an honesty tell no longer fails G4 on its own, a front door routes the whole UI and UX process (ADR-044), and the project and plugin are renamed (ADR-045).
