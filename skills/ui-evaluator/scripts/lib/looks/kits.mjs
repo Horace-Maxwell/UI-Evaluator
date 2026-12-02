@@ -117,6 +117,8 @@ export const KITS = [
         '--pico-primary-hover': R['primary-hover'], '--pico-primary-hover-background': R['primary-hover'], '--pico-primary-hover-border': R['primary-hover'], '--pico-primary-inverse': R['on-primary'],
         '--pico-primary-focus': `color-mix(in srgb, ${R.focus} 45%, transparent)`, '--pico-form-element-background-color': R.surface, '--pico-form-element-border-color': R.outline, '--pico-form-element-color': R['on-surface'],
         '--pico-form-element-placeholder-color': R['on-surface-variant'], '--pico-form-element-invalid-border-color': R.error, '--pico-form-element-valid-border-color': R.success,
+        '--pico-secondary': R['on-surface-variant'], '--pico-secondary-background': R['band-inverse'], '--pico-secondary-border': R.outline, '--pico-secondary-underline': R['on-surface-variant'],
+        '--pico-secondary-hover': R['on-surface'], '--pico-secondary-hover-background': R['on-surface'], '--pico-secondary-hover-border': R['on-surface'], '--pico-secondary-inverse': R['on-band-inverse'],
         '--pico-del-color': R.error, '--pico-ins-color': R.success, '--pico-text-selection-color': R.selection,
       };
       return `${header(t, this, this.how)}${block(`:root, :root[data-theme="${t.dark ? 'dark' : 'light'}"]`, vars)}\n:is(h1, h2, h3) { font-family: ${t.display}; }\n`;
@@ -136,14 +138,25 @@ export const KITS = [
         '--bs-primary': H.primary, '--bs-primary-rgb': rgb(H.primary), '--bs-link-color': H.primary, '--bs-link-color-rgb': rgb(H.primary), '--bs-link-hover-color': H['primary-hover'], '--bs-link-hover-color-rgb': rgb(H['primary-hover']),
         '--bs-focus-ring-color': `rgba(${rgb(H.focus)}, 0.5)`,
         '--bs-danger': H.error, '--bs-danger-rgb': rgb(H.error), '--bs-success': H.success, '--bs-success-rgb': rgb(H.success), '--bs-warning': H.warning, '--bs-warning-rgb': rgb(H.warning), '--bs-info': H.info, '--bs-info-rgb': rgb(H.info),
+        '--bs-secondary': H['on-surface-variant'], '--bs-secondary-rgb': rgb(H['on-surface-variant']),
       };
+      // Alerts and badges use the subtle tones: a tint of the status colour on the look's ground, with the look's ink.
+      for (const [bs, role] of [['primary', 'primary'], ['danger', 'error'], ['success', 'success'], ['warning', 'warning'], ['info', 'info']]) {
+        vars[`--bs-${bs}-bg-subtle`] = `color-mix(in srgb, ${H[role]} 14%, ${H.surface})`;
+        vars[`--bs-${bs}-border-subtle`] = `color-mix(in srgb, ${H[role]} 45%, ${H.surface})`;
+        vars[`--bs-${bs}-text-emphasis`] = H['on-surface'];
+      }
       const btn = {
         '--bs-btn-bg': H.primary, '--bs-btn-border-color': H.primary, '--bs-btn-color': H['on-primary'],
         '--bs-btn-hover-bg': H['primary-hover'], '--bs-btn-hover-border-color': H['primary-hover'], '--bs-btn-hover-color': H['on-primary'],
         '--bs-btn-active-bg': H['primary-hover'], '--bs-btn-active-border-color': H['primary-hover'], '--bs-btn-active-color': H['on-primary'],
         '--bs-btn-disabled-bg': H.primary, '--bs-btn-disabled-border-color': H.primary, '--bs-btn-disabled-color': H['on-primary'], '--bs-btn-focus-shadow-rgb': rgb(H.focus),
       };
-      return `${header(t, this, this.how)}${block(':root, [data-bs-theme]', vars)}\n${block('.btn-primary', btn)}\n:is(h1, h2, h3, .display-1, .display-2) { font-family: ${t.display}; }\n`
+      const outline = {
+        '--bs-btn-color': H['on-surface'], '--bs-btn-border-color': H.outline, '--bs-btn-hover-color': H['on-surface'], '--bs-btn-hover-bg': H['surface-container-high'],
+        '--bs-btn-hover-border-color': H.outline, '--bs-btn-active-color': H['on-surface'], '--bs-btn-active-bg': H['surface-container-high'], '--bs-btn-active-border-color': H.outline,
+      };
+      return `${header(t, this, this.how)}${block(':root, [data-bs-theme]', vars)}\n${block('.btn-primary', btn)}\n${block(':is(.btn-outline-secondary, .btn-secondary, .btn-light)', outline)}\n:is(h1, h2, h3, .display-1, .display-2) { font-family: ${t.display}; }\n`
     },
   },
   {
@@ -218,6 +231,7 @@ export const KITS = [
         'color-scheme': t.dark ? 'dark' : 'light',
         '--el-color-primary': R.primary, '--el-color-primary-light-3': mix(70), '--el-color-primary-light-5': mix(50), '--el-color-primary-light-7': mix(30), '--el-color-primary-light-8': mix(20), '--el-color-primary-light-9': mix(10), '--el-color-primary-dark-2': R['primary-hover'],
         '--el-color-success': R.success, '--el-color-warning': R.warning, '--el-color-danger': R.error, '--el-color-error': R.error, '--el-color-info': R['on-surface-variant'],
+        ...Object.fromEntries([['success', 'success'], ['warning', 'warning'], ['danger', 'error'], ['error', 'error'], ['info', 'on-surface-variant']].flatMap(([el, role]) => [3, 5, 7, 8, 9].map((n) => [`--el-color-${el}-light-${n}`, `color-mix(in oklab, ${R[role]} ${100 - n * 10}%, ${R.surface})`]))),
         '--el-bg-color': R.surface, '--el-bg-color-page': R['surface-container'], '--el-bg-color-overlay': R.surface,
         '--el-text-color-primary': R['on-surface'], '--el-text-color-regular': R['on-surface'], '--el-text-color-secondary': R['on-surface-variant'], '--el-text-color-placeholder': R['on-surface-variant'],
         '--el-border-color': R.outline, '--el-border-color-light': R['outline-variant'], '--el-border-color-lighter': R['outline-variant'], '--el-border-color-extra-light': R['surface-container-high'],
@@ -248,6 +262,7 @@ export const KITS = [
         '--van-font-size-md': t.care ? '16px' : '14px', '--van-font-size-lg': t.care ? '18px' : '16px',
         '--van-button-primary-color': R['on-primary'], '--van-button-primary-background': R.primary, '--van-button-primary-border-color': R.primary,
         '--van-button-default-height': t.care ? '52px' : '44px', '--van-button-radius': t.radius.control >= 9999 ? '999px' : `${t.radius.control}px`,
+        '--van-notice-bar-background': R['accent-tint'], '--van-notice-bar-text-color': R['on-accent-tint'],
         '--van-cell-group-background': R.surface, '--van-nav-bar-background': R.surface, '--van-tabbar-background': R.surface,
       };
       return `${header(t, this, this.how)}${block(':root, :root:root', vars)}\n`;

@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { UsageError, intOpt } from '../util/args.mjs';
 import { KITS } from '../looks/kits.mjs';
+import { buildPreview, PREVIEW_KITS } from '../looks/kit-preview.mjs';
+import { ensureDir } from '../util/fs.mjs';
 
 export const argSpec = { boolean: ['json', 'quiet', 'pick', 'safe'] };
 
@@ -17,6 +19,9 @@ uie kits categories               the categories and how many entries each has
 uie kits effects [<words>]        the effect vocabulary: names to ask for, what each looks like, how it is built
 uie kits styles                   the style recipes: what fits, the visual traits, what to avoid
 uie kits registries <words…>      the shadcn registry index (npx shadcn@latest add @<registry>/<item>)
+uie kits preview [--looks <a,b,c>] [--kits <x,y>] [--out <dir>]
+                                  a page with the same specimen in each look on each kit, for the owner to choose
+                                  (kits shown: ${PREVIEW_KITS.join(', ')}; default out: .ui-evaluator/kits-preview)
 
 Search matches every word (any language) against names, descriptions, tags, stacks and categories.
   --pick       only the catalogue's own first choices
@@ -124,6 +129,29 @@ export async function run(args, ctx) {
     for (const r of hits) ctx.print(`${r.name}  ${r.homepage}${r.items ? `  (${r.items} items)` : ''}${risk(r)}\n    ${r.desc}`);
     ctx.print(`next: npx shadcn@latest list ${hits[0]?.name || '@<registry>'}, then npx shadcn@latest add ${hits[0]?.name || '@<registry>'}/<item>`);
     ctx.result({ registries: hits });
+    return 0;
+  }
+  if (sub === 'preview') {
+    const spec = JSON.parse(fs.readFileSync(path.join(ctx.skillDir, '..', 'ui-build', 'looks', 'looks.json'), 'utf8'));
+    const pickList = (v, all, what) => {
+      if (!v || v === true) return all;
+      const ids = String(v).split(',').map((x) => x.trim()).filter(Boolean);
+      for (const id of ids) if (!all.includes(id)) throw new UsageError(`--${what}: no ${what.slice(0, -1)} "${id}"; choose from ${all.join(', ')}`);
+      return ids;
+    };
+    const lookIds = pickList(args.looks, spec.looks.map((l) => l.id), 'looks');
+    const kitIds = pickList(args.kits, PREVIEW_KITS, 'kits');
+    const baseCss = fs.readFileSync(path.join(ctx.skillDir, '..', 'ui-build', 'assets', 'base.css'), 'utf8');
+    const files = buildPreview(lookIds.map((id) => spec.looks.find((l) => l.id === id)), kitIds, { baseCss });
+    const out = path.resolve(args.out && args.out !== true ? String(args.out) : path.join(ctx.root || process.cwd(), '.ui-evaluator', 'kits-preview'));
+    for (const [rel, text] of Object.entries(files)) {
+      ensureDir(path.dirname(path.join(out, rel)));
+      fs.writeFileSync(path.join(out, rel), text);
+    }
+    const index = path.join(out, 'index.html');
+    ctx.print(`${lookIds.length} look(s) × ${kitIds.length} kit(s): ${index}`);
+    ctx.print('  open it (it loads the kits and fonts from public CDNs) or shoot it: uie shoot ' + index);
+    ctx.result({ index, looks: lookIds, kits: kitIds, files: Object.keys(files).length });
     return 0;
   }
   throw new UsageError(`unknown subcommand "${sub}"\n${help}`);

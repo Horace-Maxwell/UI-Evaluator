@@ -11,6 +11,7 @@ import { KITS, kitTheme, themeValue } from '../../skills/ui-evaluator/scripts/li
 import { customise } from '../../skills/ui-evaluator/scripts/lib/commands/look.mjs';
 import { score } from '../../skills/ui-evaluator/scripts/lib/commands/kits.mjs';
 import { parseColor, contrastRatio } from '../../skills/ui-evaluator/scripts/lib/util/color.mjs';
+import { PREVIEW_KITS } from '../../skills/ui-evaluator/scripts/lib/looks/kit-preview.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const UIE = path.join(ROOT, 'skills/ui-evaluator/scripts/uie.mjs');
@@ -111,4 +112,29 @@ test('uie kits searches in any language, filters by stack, pick and risk, and sh
   assert.match(uie(['kits', 'registries', 'magic']).stdout, /@magicui/);
   assert.match(uie(['kits']).stdout, /shadcn registries/);
   assert.notEqual(uie(['kits', 'nope']).status, 0);
+});
+
+test('uie kits preview writes one page with every look on every kit it can show, and refuses unknown names', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uie-kits-preview-'));
+  try {
+    const r = uie(['kits', 'preview', '--looks', 'warm-craft,product-dark', '--out', dir, '--json']);
+    assert.equal(r.status, 0, r.stderr);
+    const index = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+    for (const look of ['warm-craft', 'product-dark']) {
+      for (const kit of PREVIEW_KITS) {
+        assert.ok(index.includes(`cells/${look}--${kit}.html`), `${look} × ${kit} in the index`);
+        const cell = fs.readFileSync(path.join(dir, 'cells', `${look}--${kit}.html`), 'utf8');
+        assert.match(cell, kit === 'plain' ? /href="base\.css"/ : new RegExp(`href="${look}\\.${kit}\\.css"`));
+      }
+    }
+    assert.match(index, /need a build step: shadcn\/ui/);
+    assert.match(fs.readFileSync(path.join(dir, 'cells', 'product-dark--plain.html'), 'utf8'), /data-theme="dark"/);
+    const daisy = fs.readFileSync(path.join(dir, 'cells', 'warm-craft.daisyui.css'), 'utf8');
+    assert.doesNotMatch(daisy, /@plugin/);
+    assert.match(daisy, /:root \{\n  color-scheme: light;\n  --color-base-100:/);
+    assert.notEqual(uie(['kits', 'preview', '--looks', 'nope', '--out', dir]).status, 0);
+    assert.notEqual(uie(['kits', 'preview', '--kits', 'shadcn', '--out', dir]).status, 0);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

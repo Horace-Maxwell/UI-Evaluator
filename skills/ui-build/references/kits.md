@@ -10,7 +10,7 @@ Choose the look first (step 2), then the kit. A library's own defaults are the g
 uie look <look> --kit <kit> [--accent … --ground-hue … --care]
 ```
 
-It writes `look.<kit>.css` or `.json` next to `look.css`, with the look's colours (solved for contrast), faces, radii and, with `--care`, the larger sizes; the file says where it goes. `uie look --kits` lists them:
+It writes `look.<kit>.css` or `.json` next to `look.css` with the look's colours (solved for contrast), faces, radii and, with `--care`, larger sizes; the file says where it goes. `uie look --kits` lists them:
 
 | Kit | Stack | Fits |
 |---|---|---|
@@ -30,7 +30,7 @@ Never add a framework to a static page only to use a kit. If the brief does not 
 
 ## Letting the owner choose
 
-When the owner wants to choose, offer one short card: two or three looks, each with at most two kits their stack can run, one line each ("warm-craft on daisyUI: paper grounds, serif heads, rounded buttons"). Then build the first screen in their picks behind a switcher, as in step 2, and let them answer in one line.
+When the owner wants to choose, run `uie kits preview --looks <a,b,c> --kits <kits their stack can run>`: one page with the same specimen in each look on each kit. Send it with one line per cell worth considering, and let them answer in one line ("warm-craft × daisyui"). Then build the first screen in their pick.
 
 ## Finding parts
 
