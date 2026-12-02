@@ -2,7 +2,17 @@
 
 All notable changes are recorded here. The project follows [Semantic Versioning](https://semver.org/): a change to a gate, a threshold or a file format that makes an earlier pass fail is a major change and needs a decision record.
 
-## Unreleased
+## 4.0.0 — 2026-12-02
+
+UI-Studio, formerly UI-Evaluator. A major release: the build path is rewritten around curated looks (ADR-042), a hard tell other than an honesty tell no longer fails G4 on its own, a front door routes the whole UI and UX process (ADR-044), and the project and plugin are renamed (ADR-045).
+
+**Breaking:** the plugin is now `ui-studio` (reinstall: `/plugin marketplace add Horace-Maxwell/UI-Studio`, then `/plugin install ui-studio@ui-studio`), and its commands are `/ui-studio:<workflow>`. G4 passes pages it failed before (ADR-042). The `ui-evaluator` skill, the `uie` command, `.ui-evaluator/` and DESIGN.md's `ui-evaluator:` block are unchanged.
+
+**Measured:** in a pre-registered pilot judged by three Gemini models (no person), the ui-build page was chosen to deliver in 31 of 36 judgements (86%, 95% 64%–100%); a full benchmark with human judges is still to come.
+
+### The project is renamed UI-Studio (ADR-045)
+
+- The repository, the plugin, the marketplace, the live demo and the READMEs are UI-Studio; the commands are `/ui-studio:<workflow>`, ten of them with `/ui-studio:studio`. The audit engine keeps its name and formats.
 
 ### One front door: ui-studio (ADR-044)
 

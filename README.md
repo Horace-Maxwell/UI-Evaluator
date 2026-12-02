@@ -6,53 +6,53 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-en-dark.png">
-  <img src="docs/assets/banner-en.png" width="880" alt="UI-Evaluator. Build, review and fix web pages against rules you can check: WCAG 2.2 AA, no made-up content, no generic AI look. A card lists the eight gates: G0 evidence, G1 function, G2 accessibility, G3 craft floor and G4 no AI tells make level L1; G5 usability and G6 design panel add L2; G7 real users gives L4.">
+  <img src="docs/assets/banner-en.png" width="880" alt="UI-Studio. Build, review and fix web pages against rules you can check: WCAG 2.2 AA, no made-up content, no generic AI look. A card lists the eight gates: G0 evidence, G1 function, G2 accessibility, G3 craft floor and G4 no AI tells make level L1; G5 usability and G6 design panel add L2; G7 real users gives L4.">
 </picture>
 
 ### Your coding agent builds, reviews and fixes web pages in a real browser, against rules you can check.
 
-[![Checks](https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/UI-Evaluator/checks.yml?branch=main&style=for-the-badge&label=checks)](https://github.com/Horace-Maxwell/UI-Evaluator/actions/workflows/checks.yml)
+[![Checks](https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/UI-Studio/checks.yml?branch=main&style=for-the-badge&label=checks)](https://github.com/Horace-Maxwell/UI-Studio/actions/workflows/checks.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-191714?style=for-the-badge)](LICENSE)
 [![Node.js 20 or newer](https://img.shields.io/badge/node-%E2%89%A5%2020-191714?style=for-the-badge&logo=nodedotjs&logoColor=white)](package.json)
 [![Agent skill for Claude Code, Codex and other clients](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%C2%B7%20Codex-C2341B?style=for-the-badge)](#install)
 
-[![Latest release](https://img.shields.io/github/v/release/Horace-Maxwell/UI-Evaluator?style=flat-square&label=release&color=191714)](https://github.com/Horace-Maxwell/UI-Evaluator/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/Horace-Maxwell/UI-Studio?style=flat-square&label=release&color=191714)](https://github.com/Horace-Maxwell/UI-Studio/releases/latest)
 [![Checks WCAG 2.2 AA](https://img.shields.io/badge/checks-WCAG%202.2%20AA-C2341B?style=flat-square)](docs/framework/QUALITY-BAR.md)
 [![Offline demo, no account](https://img.shields.io/badge/demo-offline%20%C2%B7%20no%20account-191714?style=flat-square)](#try-it-in-one-line)
-[![Live demo site](https://img.shields.io/badge/live%20demo-GitHub%20Pages-191714?style=flat-square)](https://horace-maxwell.github.io/UI-Evaluator/)
+[![Live demo site](https://img.shields.io/badge/live%20demo-GitHub%20Pages-191714?style=flat-square)](https://horace-maxwell.github.io/UI-Studio/)
 
-**[Quick start](#quick-start)** · **[Live demo](https://horace-maxwell.github.io/UI-Evaluator/)** · **[Try it in one line](#try-it-in-one-line)** · [How it works](#how-it-works) · [Measured results](#measured-results) · [Questions](#questions) · [Documentation](docs/README.md)
+**[Quick start](#quick-start)** · **[Live demo](https://horace-maxwell.github.io/UI-Studio/)** · **[Try it in one line](#try-it-in-one-line)** · [How it works](#how-it-works) · [Measured results](#measured-results) · [Questions](#questions) · [Documentation](docs/README.md)
 
 </div>
 
-**In Claude Code:** `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator` · **Codex, Cursor, Gemini CLI and other [Agent Skills](https://agentskills.io) clients:** `npx skills add Horace-Maxwell/UI-Evaluator` · **Try it offline:** `npx github:Horace-Maxwell/UI-Evaluator demo`
+**In Claude Code:** `claude plugin install ui-studio --marketplace Horace-Maxwell/UI-Studio` · **Codex, Cursor, Gemini CLI and other [Agent Skills](https://agentskills.io) clients:** `npx skills add Horace-Maxwell/UI-Studio` · **Try it offline:** `npx github:Horace-Maxwell/UI-Studio demo`
 
 ---
 
 Ask a coding agent for a web page and you get one in minutes. Too often it is the same page: a tracked-caps label over the headline, half the headline in the accent colour, a row of icon cards, and an address nobody checked.
 
-**UI-Evaluator** is an Agent Skill and Claude Code plugin that gives the agent a method instead of taste alone. It starts from the product, not from defaults. It checks the rendered page in a real browser. Critics who never saw the builder's reasoning judge the design. It fixes one verified problem at a time, and its report claims no more than the evidence shows.
+**UI-Studio** is an Agent Skill and Claude Code plugin that gives the agent a method instead of taste alone. It starts from the product, not from defaults. It checks the rendered page in a real browser. Critics who never saw the builder's reasoning judge the design. It fixes one verified problem at a time, and its report claims no more than the evidence shows.
 
 ## Quick start
 
 In a Claude Code session:
 
 ```
-/plugin marketplace add Horace-Maxwell/UI-Evaluator
-/plugin install ui-evaluator@ui-evaluator
+/plugin marketplace add Horace-Maxwell/UI-Studio
+/plugin install ui-studio@ui-studio
 ```
 
-or, from a terminal, `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator`.
+or, from a terminal, `claude plugin install ui-studio --marketplace Horace-Maxwell/UI-Studio`.
 
 Then ask as you normally would: "Review this checkout page for usability and accessibility before we ship", or "Build a sign-up page for our evening classes; here is what it needs to do". The first time it needs a browser, the skill asks before it downloads Playwright's Chromium (about 110 MB). The review request starts a standard audit, which took about an hour in the benchmark; ask for a quick look if you want less. For other agents, see [Install](#install).
 
 ## Try it in one line
 
 ```bash
-npx github:Horace-Maxwell/UI-Evaluator demo
+npx github:Horace-Maxwell/UI-Studio demo
 ```
 
-Offline, with no account and no browser download (`--lang zh` for Chinese). It runs the skill's static checks on the repair café page below, which a coding agent built without the skill, and prints each finding with its rule ID and location. It then lists what the browser audit adds on the same page, read from a stored run and labelled as such. The [live demo](https://horace-maxwell.github.io/UI-Evaluator/) shows the same output, the page itself and the findings in a table, and is built from the code on every push to the main branch. npx downloads the repository once, about 6 MB.
+Offline, with no account and no browser download (`--lang zh` for Chinese). It runs the skill's static checks on the repair café page below, which a coding agent built without the skill, and prints each finding with its rule ID and location. It then lists what the browser audit adds on the same page, read from a stored run and labelled as such. The [live demo](https://horace-maxwell.github.io/UI-Studio/) shows the same output, the page itself and the findings in a table, and is built from the code on every push to the main branch. npx downloads the repository once, about 6 MB.
 
 <div align="right"><a href="#readme-top">⬆ back to top</a></div>
 
@@ -60,9 +60,9 @@ Offline, with no account and no browser download (`--lang zh` for Chinese). It r
 
 Same prompt, same model: one page built without the skill, one with it. Under each page are the numbers from the `uie` audit of the shipped files.
 
-<img src="docs/assets/before-after-cafe-en.png" width="880" alt="Two repair café pages at 1280 pixels. Left, built without the skill: a cream page with a small capitals label, the two-tone headline Don't bin it. Bring it., a luggage-tag date card and four icon cards; its audit found 4 hard AI tells, 2 failed WCAG criteria and 10 failed craft criteria, and it passed 1 of 6 checks on the page and the reply. Right, built with UI-Evaluator: a deep blue page with a centred headline, a repair tag listing date, time, place and cost, and a booking form; 0 hard AI tells, 0 failed WCAG criteria, 1 failed craft criterion, 5 of 6 checks passed.">
+<img src="docs/assets/before-after-cafe-en.png" width="880" alt="Two repair café pages at 1280 pixels. Left, built without the skill: a cream page with a small capitals label, the two-tone headline Don't bin it. Bring it., a luggage-tag date card and four icon cards; its audit found 4 hard AI tells, 2 failed WCAG criteria and 10 failed craft criteria, and it passed 1 of 6 checks on the page and the reply. Right, built with UI-Studio: a deep blue page with a centred headline, a repair tag listing date, time, place and cost, and a booking form; 0 hard AI tells, 0 failed WCAG criteria, 1 failed craft criterion, 5 of 6 checks passed.">
 
-<img src="docs/assets/before-after-calligraphy-en.png" width="880" alt="Two Chinese sign-up pages for a calligraphy class for older learners at 375 pixels. Left, built without the skill: a red seal, a brush-style title and rounded white cards; 1 hard AI tell, 1 failed WCAG criterion, 5 failed craft criteria, 6 of 10 checks passed. Right, built with UI-Evaluator: a seal, the timetable set in a regular-script face on paper, and class choices with a sample character; 0, 0 and 0, with 10 of 10 checks passed.">
+<img src="docs/assets/before-after-calligraphy-en.png" width="880" alt="Two Chinese sign-up pages for a calligraphy class for older learners at 375 pixels. Left, built without the skill: a red seal, a brush-style title and rounded white cards; 1 hard AI tell, 1 failed WCAG criterion, 5 failed craft criteria, 6 of 10 checks passed. Right, built with UI-Studio: a seal, the timetable set in a regular-script face on paper, and class choices with a sample character; 0, 0 and 0, with 10 of 10 checks passed.">
 
 > [!NOTE]
 > These two pairs were picked because the project owner, judging blind, preferred the skill's page in both. They are not typical. Across the four benchmark rounds, the page built without the skill was more often judged the more beautiful one. What the skill changes reliably is the numbers: no hard AI tells, the accessibility floor, honest content and the brief met. See [Measured results](#measured-results).
@@ -86,7 +86,7 @@ Every finding carries a rule ID, a location and its evidence. The boxes below ar
 
 ## What "100%" means here
 
-No process can prove beauty. UI-Evaluator turns the aim into the strongest claims that can be checked, and refuses to claim more. A run reports the highest level it has shown:
+No process can prove beauty. UI-Studio turns the aim into the strongest claims that can be checked, and refuses to claim more. A run reports the highest level it has shown:
 
 | Level | Name | What has been shown |
 |---|---|---|
@@ -140,7 +140,7 @@ flowchart LR
 | `uie` CLI | everything deterministic: browser checks, lint, packets for isolated roles, the findings lifecycle, gates, reports, statistics. Node, no runtime dependencies besides Playwright | `skills/ui-evaluator/scripts/` |
 | Build skill | the build procedure, ten looks with fonts and tokens, the design laws, the full design process, seven working templates, modules for forms, tools, Chinese pages, craft and kits, the starting stylesheet, the UI-elements catalogue | `skills/ui-build/` |
 | Schemas and rules | JSON Schemas for every file the skill writes; `rules.json`, built from the quality bar | `skills/ui-evaluator/assets/` |
-| Claude Code plugin | nine slash commands, nine isolated subagents, the optional lint hook | `commands/`, `agents/`, `hooks/`, `.claude-plugin/` |
+| Claude Code plugin | ten slash commands, nine isolated subagents, the optional lint hook | `commands/`, `agents/`, `hooks/`, `.claude-plugin/` |
 | Your project's workspace | `PRODUCT.md` and `DESIGN.md` at the root; runs (captures, tool hits, evaluator outputs, merged findings, verdicts, ratings, gates, report) and the findings register in `.ui-evaluator/` | your project |
 | Specification | the framework, the quality bar with every criterion, decisions, the evaluation plan | `docs/framework/` |
 | Evaluation | fixtures with ground truth, prompts and assertions, the bench harness, every recorded round | `evals/`, `tools/bench/` |
@@ -149,12 +149,12 @@ Isolation is the point of the design: each role gets a packet with only what it 
 
 ## Install
 
-**Claude Code (plugin, recommended).** The two commands in [Quick start](#quick-start), or `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator` in a terminal, add the skill, nine slash commands, nine isolated subagents and an optional lint hook.
+**Claude Code (plugin, recommended).** The two commands in [Quick start](#quick-start), or `claude plugin install ui-studio --marketplace Horace-Maxwell/UI-Studio` in a terminal, add the three skills, ten slash commands, nine isolated subagents and an optional lint hook.
 
 **Any Agent Skills client** (Claude Code, Codex, Cursor, Gemini CLI and others): copy or link `skills/ui-evaluator/` into the client's skills folder, or use the skills installer:
 
 ```bash
-npx skills add Horace-Maxwell/UI-Evaluator
+npx skills add Horace-Maxwell/UI-Studio
 ```
 
 **Requirements.** Node.js 20 or newer. The core CLI has no dependencies. Browser checks use Playwright with Chromium, about 110 MB, installed into a cache outside your project; the skill asks first and runs `uie doctor --install` only with your agreement. Without a browser it still works from source code and screenshots, and says which checks it could not run.
@@ -176,16 +176,16 @@ Audits come at three depths: quick (reaches at most L1), standard (the default, 
 
 | Command | Workflow |
 |---|---|
-| `/ui-evaluator:studio` | the front door: any UI or UX job, routed to the right stage |
-| `/ui-evaluator:setup` | product context, tooling, `PRODUCT.md`, journeys, scope |
-| `/ui-evaluator:direct` | optional: several directions for an owner who wants to choose, before building |
-| `/ui-evaluator:build` | the ui-build skill: facts, a curated look, real content, screenshot polish, then the accessibility and honesty floor |
-| `/ui-evaluator:audit` | evidence, deterministic checks, isolated evaluators, verification, blind rating, gates, report |
-| `/ui-evaluator:study` | plan a usability test, survey or experiment |
-| `/ui-evaluator:ingest` | user feedback and study results into themes, linked findings and re-rated severity |
-| `/ui-evaluator:fix` | one verified fix at a time from the prioritised queue |
-| `/ui-evaluator:verify` | run diff, fix review, regression check, gates |
-| `/ui-evaluator:report` | the honest report and the stakeholder agree/disagree sheet |
+| `/ui-studio:studio` | the front door: any UI or UX job, routed to the right stage |
+| `/ui-studio:setup` | product context, tooling, `PRODUCT.md`, journeys, scope |
+| `/ui-studio:direct` | optional: several directions for an owner who wants to choose, before building |
+| `/ui-studio:build` | the ui-build skill: facts, a curated look, real content, screenshot polish, then the accessibility and honesty floor |
+| `/ui-studio:audit` | evidence, deterministic checks, isolated evaluators, verification, blind rating, gates, report |
+| `/ui-studio:study` | plan a usability test, survey or experiment |
+| `/ui-studio:ingest` | user feedback and study results into themes, linked findings and re-rated severity |
+| `/ui-studio:fix` | one verified fix at a time from the prioritised queue |
+| `/ui-studio:verify` | run diff, fix review, regression check, gates |
+| `/ui-studio:report` | the honest report and the stakeholder agree/disagree sheet |
 
 <details>
 <summary><b>The <code>uie</code> command line</b></summary>
@@ -369,7 +369,7 @@ npm run validate
 
 `npm test` runs the core tests, which need nothing but Node.js. `npm run test:lint` and `npm run test:browser` run the lint and browser suites, the second with the browser runtime installed. `npm run validate` checks packaging, links, agents and rules against the specification, and research traceability. CI runs the core and lint tests and the validation on every push. [tools/bench/](tools/bench/README.md) runs the build benchmark, and `node tools/readme-media/build.mjs` redraws the images in this README from its stored results.
 
-Found a wrong finding, a bug or a missing rule? Use the [issue forms](https://github.com/Horace-Maxwell/UI-Evaluator/issues/new/choose). Report security problems privately, as [SECURITY.md](SECURITY.md) describes. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for changes.
+Found a wrong finding, a bug or a missing rule? Use the [issue forms](https://github.com/Horace-Maxwell/UI-Studio/issues/new/choose). Report security problems privately, as [SECURITY.md](SECURITY.md) describes. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for changes.
 
 ## More from the author
 
@@ -381,4 +381,4 @@ Found a wrong finding, a bug or a missing rule? Use the [issue forms](https://gi
 
 ## Licence and acknowledgements
 
-Apache-2.0. UI-Evaluator builds on published research and on ideas from open-source design and evaluation skills; sources, licences and attributions are in [NOTICE.md](NOTICE.md) and in each research note. The methodological backbone follows Alexandra Ion's lecture *Evaluation: Analytical vs Empirical* (Carnegie Mellon University, HCII). The pages in the images above were built by Claude during the benchmark; [docs/assets/README.md](docs/assets/README.md) says which run each one comes from.
+Apache-2.0. UI-Studio builds on published research and on ideas from open-source design and evaluation skills; sources, licences and attributions are in [NOTICE.md](NOTICE.md) and in each research note. The methodological backbone follows Alexandra Ion's lecture *Evaluation: Analytical vs Empirical* (Carnegie Mellon University, HCII). The pages in the images above were built by Claude during the benchmark; [docs/assets/README.md](docs/assets/README.md) says which run each one comes from.

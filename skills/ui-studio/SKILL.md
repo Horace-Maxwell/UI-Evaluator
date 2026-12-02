@@ -4,9 +4,9 @@ description: The front door for all user-interface and user-experience work, fro
 license: Apache-2.0
 compatibility: Routes to the ui-build and ui-evaluator skills, which ship beside it. Their uie command needs Node.js 20 or newer; screenshots need Chromium, installed on request.
 metadata:
-  version: "3.0.1"
+  version: "4.0.0"
   author: "Horace-Maxwell"
-  repository: "https://github.com/Horace-Maxwell/UI-Evaluator"
+  repository: "https://github.com/Horace-Maxwell/UI-Studio"
 ---
 
 # UI-Studio

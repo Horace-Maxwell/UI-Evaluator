@@ -1,4 +1,4 @@
-// The offline demo (bin/demo.mjs, `npx github:Horace-Maxwell/UI-Evaluator demo`): it lints the bundled page with the real
+// The offline demo (bin/demo.mjs, `npx github:Horace-Maxwell/UI-Studio demo`): it lints the bundled page with the real
 // CLI, adds the stored browser findings labelled as stored, and leaves the page's folder as it found it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +17,7 @@ test('the demo lints the bundled page now and lists what the browser audit adds'
   assert.ok(!en.storedRules.some((id) => ruleIds.has(id)), 'a rule the lint found is not listed again as stored');
   assert.match(en.text, /Static checks, run now on its source/);
   assert.match(en.text, /stored run of 2026-10-04/);
-  assert.match(en.text, /claude plugin install ui-evaluator --marketplace Horace-Maxwell\/UI-Evaluator/);
+  assert.match(en.text, /claude plugin install ui-studio --marketplace Horace-Maxwell\/UI-Studio/);
   assert.match(en.text, new RegExp(`${en.gateRules} rules fail at gate level`));
   assert.doesNotMatch(en.text, /\x1b\[/, 'no colour codes unless asked');
   const zh = demo({ lang: 'zh' });

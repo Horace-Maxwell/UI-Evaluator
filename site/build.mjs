@@ -17,7 +17,7 @@ if (!outArg) {
 }
 const OUT = path.resolve(outArg);
 const SHA = (shaArg || '').slice(0, 7);
-const REPO = 'https://github.com/Horace-Maxwell/UI-Evaluator';
+const REPO = 'https://github.com/Horace-Maxwell/UI-Studio';
 const IMAGES = ['audit-annotated', 'before-after-cafe', 'before-after-calligraphy', 'workflow'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -47,13 +47,13 @@ function figure(lang, name, caption) {
 const COPY = {
   en: {
     lang: 'en',
-    title: 'UI-Evaluator: build and review web pages against rules you can check',
+    title: 'UI-Studio: build and review web pages against rules you can check',
     description: 'An Agent Skill and Claude Code plugin. Your coding agent builds, reviews and fixes web pages in a real browser, against rules you can check: WCAG 2.2 AA, no made-up content, no generic AI look.',
     skip: 'Skip to the content',
     nav: [['#try', 'Try it'], ['#page', 'The page'], ['#findings', 'Findings'], ['#results', 'Results'], ['#use', 'Use it'], [REPO, 'GitHub'], ['zh/', '中文']],
     navLabel: 'Sections',
     lede: 'Your coding agent builds, reviews and fixes web pages in a real browser, against rules you can check: WCAG 2.2 AA, no made-up content, no generic AI look.',
-    intro: 'UI-Evaluator is an Agent Skill and Claude Code plugin. Every finding it reports has a rule ID, a location on the page and its evidence, and it fixes one verified problem at a time.',
+    intro: 'UI-Studio is an Agent Skill and Claude Code plugin. Every finding it reports has a rule ID, a location on the page and its evidence, and it fixes one verified problem at a time.',
     cmdClaude: 'In a terminal, for Claude Code',
     cmdOther: 'For Codex, Cursor, Gemini CLI and other Agent Skills clients',
     tryH: 'Try it in one line',
@@ -90,13 +90,13 @@ const COPY = {
   },
   zh: {
     lang: 'zh-CN',
-    title: 'UI-Evaluator：按可核查的规则做网页、审网页',
+    title: 'UI-Studio：按可核查的规则做网页、审网页',
     description: '一个 Agent Skill 和 Claude Code 插件。让编程 agent 在真实浏览器里，按可核查的规则做网页、审网页、修网页：WCAG 2.2 AA 无障碍、内容不编造、没有千篇一律的 AI 味。',
     skip: '跳到正文',
     nav: [['#try', '试用'], ['#page', '被审的页面'], ['#findings', '发现'], ['#results', '结果'], ['#use', '安装'], [REPO, 'GitHub'], ['../', 'English']],
     navLabel: '章节',
     lede: '让编程 agent 在真实浏览器里，按可核查的规则做网页、审网页、修网页：WCAG 2.2 AA 无障碍、内容不编造、没有千篇一律的 AI 味。',
-    intro: 'UI-Evaluator 是一个 Agent Skill，也是一个 Claude Code 插件。它报告的每条问题都带有规则编号、在页面上的位置和证据；它一次只修一个经过验证的问题。',
+    intro: 'UI-Studio 是一个 Agent Skill，也是一个 Claude Code 插件。它报告的每条问题都带有规则编号、在页面上的位置和证据；它一次只修一个经过验证的问题。',
     cmdClaude: '在终端里，给 Claude Code 安装',
     cmdOther: '给 <span lang="en">Codex、Cursor、Gemini CLI</span> 等支持 <span lang="en">Agent Skills</span> 的客户端',
     tryH: '一行命令试用',
@@ -149,7 +149,7 @@ function page(key) {
 <meta name="description" content="${esc(c.description)}">
 <meta property="og:title" content="${esc(c.title)}">
 <meta property="og:description" content="${esc(c.description)}">
-<meta property="og:image" content="https://horace-maxwell.github.io/UI-Evaluator/assets/social-preview.png">
+<meta property="og:image" content="https://horace-maxwell.github.io/UI-Studio/assets/social-preview.png">
 <link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}style.css">
 </head>
@@ -157,26 +157,26 @@ function page(key) {
 <a class="skip" href="#main">${c.skip}</a>
 <header class="bar">
 <nav aria-label="${c.navLabel}">
-<a class="home" href="${zh ? './' : './'}">UI-Evaluator</a>
+<a class="home" href="${zh ? './' : './'}">UI-Studio</a>
 <ul>
 ${c.nav.map(([href, label]) => `<li><a href="${href}"${href.startsWith('http') ? '' : ''}${label === '中文' ? ' lang="zh-CN" hreflang="zh-CN"' : label === 'English' ? ' lang="en" hreflang="en"' : ''}>${label}</a></li>`).join('\n')}
 </ul>
 </nav>
 </header>
 <main id="main">
-<h1>UI-Evaluator</h1>
+<h1>UI-Studio</h1>
 <p class="lede">${c.lede}</p>
 <p>${c.intro}</p>
 <div class="commands">
 <p>${c.cmdClaude}</p>
-<pre lang="en"><code>claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator</code></pre>
+<pre lang="en"><code>claude plugin install ui-studio --marketplace Horace-Maxwell/UI-Studio</code></pre>
 <p>${c.cmdOther}</p>
-<pre lang="en"><code>npx skills add Horace-Maxwell/UI-Evaluator</code></pre>
+<pre lang="en"><code>npx skills add Horace-Maxwell/UI-Studio</code></pre>
 </div>
 
 <h2 id="try">${c.tryH}</h2>
 <p>${c.tryP}</p>
-<div class="commands"><pre lang="en"><code>npx github:Horace-Maxwell/UI-Evaluator demo${zh ? ' --lang zh' : ''}</code></pre></div>
+<div class="commands"><pre lang="en"><code>npx github:Horace-Maxwell/UI-Studio demo${zh ? ' --lang zh' : ''}</code></pre></div>
 <figure>
 <pre class="terminal" tabindex="0" aria-label="${c.tryLabel}"><code>${esc(d.text)}</code></pre>
 <figcaption>${c.tryCap(SHA)}</figcaption>
@@ -213,8 +213,8 @@ ${c.how.map(([b, rest]) => `<li><strong>${b}</strong> ${rest}</li>`).join('\n')}
 
 <h2 id="use">${c.useH}</h2>
 <p>${c.useP}</p>
-<div class="commands"><pre lang="en"><code>/plugin marketplace add Horace-Maxwell/UI-Evaluator
-/plugin install ui-evaluator@ui-evaluator</code></pre></div>
+<div class="commands"><pre lang="en"><code>/plugin marketplace add Horace-Maxwell/UI-Studio
+/plugin install ui-studio@ui-studio</code></pre></div>
 <p>${c.useAsk}</p>
 <p><a href="${readmeHref}">${c.readme}</a> · <a href="${REPO}">GitHub</a></p>
 </main>

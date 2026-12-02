@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 3.0.1 (2026-11-04) |
+| Version | 4.0.0 (2026-12-02) |
 | Status | Normative. Each record states a decision, why it was made and what it costs. Rule-level conflict rulings live in [CONFLICT-REGISTER](CONFLICT-REGISTER.md) (CR-*). A ruling changes only through a new or superseding ADR. |
 | Parent | [FRAMEWORK](FRAMEWORK.md) |
 
@@ -56,6 +56,7 @@ Format: **Context** (the forces) · **Decision** · **Consequences** (including 
 | [ADR-042](#adr-042--builds-start-from-a-curated-look-and-the-tells-become-information) | Builds start from a curated look, and the tells become information | accepted |
 | [ADR-043](#adr-043--component-libraries-and-ui-elements-are-offered-under-the-look) | Component libraries and UI elements are offered under the look | accepted |
 | [ADR-044](#adr-044--one-front-door-ui-studio-routes-to-the-engines) | One front door, ui-studio, routes to the engines | accepted |
+| [ADR-045](#adr-045--the-project-is-renamed-ui-studio) | The project is renamed UI-Studio | accepted |
 
 ---
 
@@ -436,3 +437,13 @@ Status: **accepted** (2026-12-02, by the owner: one ultimate skill that holds th
 **Sources.** ADR-001, ADR-042, ADR-043; the systems' official documentation as listed in `knowledge/systems.json`.
 
 **Implementation.** `skills/ui-studio/` (SKILL.md, `references/integrations.md`, `knowledge/`), `commands/studio.md`, `scripts/lib/commands/laws.mjs`, `commands/systems.mjs`, `looks/kits.mjs` (`designTheme`, `themeProblems`), `commands/look.mjs` (`--from`), `tools/validate-skill.mjs` §1c, `tests/core/studio.test.mjs`.
+
+## ADR-045 — The project is renamed UI-Studio
+
+Status: **accepted** (2026-12-02, by the owner, with release 4.0.0).
+
+**Context.** With the front door of ADR-044 the project covers the whole UI and UX process, not only evaluation, and its name no longer said what it is.
+
+**Decision.** The project, the repository (`Horace-Maxwell/UI-Studio`), the Claude Code and Codex plugin (`ui-studio`, so the commands are `/ui-studio:<workflow>`) and the marketplace are renamed UI-Studio. The audit engine keeps its name: the `ui-evaluator` skill, the `uie` command, the `.ui-evaluator/` folder, the `ui-evaluator:` block of DESIGN.md and the framework documents that specify it, so existing projects, runs and design files stay valid. The `ui-evaluator` npm bin stays beside a new `ui-studio` bin.
+
+**Consequences.** Old repository URLs redirect; the live demo moves to `horace-maxwell.github.io/UI-Studio` and its old address does not redirect. Installed plugins must be reinstalled under the new name. Historical results, research notes and decision records keep the old name as written at the time.

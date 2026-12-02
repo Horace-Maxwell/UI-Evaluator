@@ -1,4 +1,4 @@
-// The offline demo behind `npx github:Horace-Maxwell/UI-Evaluator demo` and `npm run demo`. No account, no key, no
+// The offline demo behind `npx github:Horace-Maxwell/UI-Studio demo` and `npm run demo`. No account, no key, no
 // browser download, no network. It runs the skill's static checks (`uie lint`) on a page a coding agent built without
 // the skill, the repair café of eval 1 (docs/assets/src/cafe-baseline-site), and prints what they find. It then lists
 // what the browser audit adds on the same page, read from the stored capture (docs/assets/src/audit-cafe-hits.json)
@@ -14,7 +14,7 @@ const PAGE = path.join(ROOT, 'docs/assets/src/cafe-baseline-site');
 const STORED = path.join(ROOT, 'docs/assets/src/audit-cafe-hits.json');
 const STORED_ON = '2026-10-04';
 const RULES = JSON.parse(fs.readFileSync(path.join(ROOT, 'skills/ui-evaluator/assets/data/rules.json'), 'utf8')).rules;
-const SITE = 'https://horace-maxwell.github.io/UI-Evaluator/';
+const SITE = 'https://horace-maxwell.github.io/UI-Studio/';
 
 // Plain words for the rules this page trips; any other rule falls back to its title in rules.json.
 const PLAIN = {
@@ -64,7 +64,7 @@ export function demo({ lang = 'en', color = false } = {}) {
     byRule.get(id).hits.push(h);
   }
 
-  say(paint('1', t('UI-Evaluator demo', 'UI-Evaluator 演示')) + t('  ·  offline, no account, no browser download', '  ·  离线运行，不需要账号，也不下载浏览器'));
+  say(paint('1', t('UI-Studio demo', 'UI-Studio 演示')) + t('  ·  offline, no account, no browser download', '  ·  离线运行，不需要账号，也不下载浏览器'));
   say();
   say(t('The page: a one-page site for a repair café, built by a coding agent without the skill', '页面：一个修理咖啡馆的单页网站，由编程 agent 在不用这个技能时做出来'));
   say(t(`(eval 1 of the build benchmark; ${lint.files} files in docs/assets/src/cafe-baseline-site).`, `（构建基准的第 1 号需求；共 ${lint.files} 个文件，在 docs/assets/src/cafe-baseline-site）。`));
@@ -108,8 +108,8 @@ export function demo({ lang = 'en', color = false } = {}) {
   say(t('style rule, the owner accepts it with a reason. Every finding has a rule ID, a location and its evidence.', '也可以由负责人写明理由后接受。每条发现都带规则编号、位置和证据。'));
   say();
   say(paint('1', t('Use it on your own pages', '在自己的页面上使用')));
-  say(`   claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator`);
-  say(`   npx skills add Horace-Maxwell/UI-Evaluator   ${paint('2', t('# Codex, Cursor, Gemini CLI and other Agent Skills clients', '# Codex、Cursor、Gemini CLI 等支持 Agent Skills 的客户端'))}`);
+  say(`   claude plugin install ui-studio --marketplace Horace-Maxwell/UI-Studio`);
+  say(`   npx skills add Horace-Maxwell/UI-Studio   ${paint('2', t('# Codex, Cursor, Gemini CLI and other Agent Skills clients', '# Codex、Cursor、Gemini CLI 等支持 Agent Skills 的客户端'))}`);
   say(`   ${t('Live demo', '在线演示')}: ${SITE}`);
   return { text: out.join('\n'), lint, rows, storedOn: STORED_ON, storedRules: [...storedBy.keys()], gateRules };
 }

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 2.4.0 (2026-10-20) |
+| Version | 4.0.0 (2026-12-02) |
 | Status | Normative for releases. A release that does not meet §6 is not tagged. |
 | Parent | [FRAMEWORK](FRAMEWORK.md) |
 

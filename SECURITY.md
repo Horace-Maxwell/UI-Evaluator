@@ -1,6 +1,6 @@
 # Security
 
-UI-Evaluator runs on your machine. Its CLI serves the pages under test, opens them in a local browser, starts your app when `.ui-evaluator/config.json` says how, and writes everything to `.ui-evaluator/` in your project. It sends nothing anywhere on its own: there is no telemetry, it opens local URLs only unless you pass `--allow-remote`, and it uses the network during `uie doctor --install` only after you agree. The agent that runs the skill sends what it reads to its model provider, as any agent does.
+UI-Studio runs on your machine. Its CLI serves the pages under test, opens them in a local browser, starts your app when `.ui-evaluator/config.json` says how, and writes everything to `.ui-evaluator/` in your project. It sends nothing anywhere on its own: there is no telemetry, it opens local URLs only unless you pass `--allow-remote`, and it uses the network during `uie doctor --install` only after you agree. The agent that runs the skill sends what it reads to its model provider, as any agent does.
 
 ## Reporting a problem
 

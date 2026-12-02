@@ -101,7 +101,7 @@ ${darkVars}
 .rows { position:relative; }
 .lvl { position:absolute; left:calc(100% + 22px); width:7px; border:1.5px solid var(--red); border-left:0; }
 .lvl span { position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:12px; color:var(--red); font-weight:700; font-family:"SF Mono",Menlo,monospace; }
-`, `<div class="inner"><div class="word">UI-Evaluator</div>
+`, `<div class="inner"><div class="word">UI-Studio</div>
 <div class="tag">${tagline}</div>
 <div class="spec mono">${spec}</div>
 <div class="card"><h2>${zh ? '门禁' : 'Gates'}</h2><div class="rows">${rows}</div></div></div>`);
@@ -119,7 +119,7 @@ function pair(lang, kind) {
   const verdict = cafe
     ? zh ? '这一组的盲评：项目负责人在“更美”“更不像模板”“会发布哪个”三项上都选了右侧。' : 'Blind judgement of this pair: the project owner preferred the right page on beauty, distinctiveness and which to publish.'
     : zh ? '这一组的盲评：项目负责人三项都选了右侧。同一需求的另外两次运行里，基线三项全胜。' : 'Blind judgement of this pair: the right page was preferred on all three questions. In the other two runs of this prompt, the baseline won all three.';
-  const labels = zh ? ['不用技能', '用 UI-Evaluator'] : ['Without the skill', 'With UI-Evaluator'];
+  const labels = zh ? ['不用技能', '用 UI-Studio'] : ['Without the skill', 'With UI-Studio'];
   const rowLabels = zh ? ['硬性 AI 痕迹', 'WCAG 判据未通过', '工艺判据未通过', '页面与回复检查'] : ['Hard AI tells', 'WCAG criteria failed', 'Craft criteria failed', 'Checks on the page and reply'];
   const col = (label, config) => {
     const dir = runDir(p, config);

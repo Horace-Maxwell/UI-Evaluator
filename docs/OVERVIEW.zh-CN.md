@@ -1,4 +1,4 @@
-# UI-Evaluator 总览
+# UI-Studio 总览
 
 > 一个面向 AI 编程助手的 Agent Skill。它让助手能做出、评估并修好网页前端界面，标准是可用、无障碍（WCAG 2.2 AA）、做工到位、没有"AI 味"，而且每一条结论都要有证据、可以复查。
 
@@ -176,8 +176,8 @@ tools/                      维护脚本；tools/bench 运行构建基准测试�
 
 ## 11. 怎么用
 
-- **Claude Code（推荐，可以真正隔离评估员）**：添加插件市场 `Horace-Maxwell/UI-Evaluator` 后安装 `ui-evaluator` 插件，两条命令见 [README 的快速上手](../README.zh-CN.md#快速上手)。之后可以直接说"帮我审查这个页面"，或使用 `/ui-evaluator:audit` 等命令。
-- **其他助手（Codex、Cursor、Gemini CLI 等）**：`npx skills add Horace-Maxwell/UI-Evaluator`。没有子代理的环境会顺序执行各个角色，并标注 `DEGRADED`。
+- **Claude Code（推荐，可以真正隔离评估员）**：添加插件市场 `Horace-Maxwell/UI-Studio` 后安装 `ui-evaluator` 插件，两条命令见 [README 的快速上手](../README.zh-CN.md#快速上手)。之后可以直接说"帮我审查这个页面"，或使用 `/ui-studio:audit` 等命令。
+- **其他助手（Codex、Cursor、Gemini CLI 等）**：`npx skills add Horace-Maxwell/UI-Studio`。没有子代理的环境会顺序执行各个角色，并标注 `DEGRADED`。
 - 常见说法示例：
   - "给我们的宠物医院预约页做一个新设计。" → setup → direct → build → audit → fix → verify → report
   - "这个后台页面哪里有问题？" → audit（标准深度）→ report

@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. UI-Evaluator holds itself to the same rule it applies to the interfaces it reviews: every claim needs evidence, and every rule traces to a source.
+Thank you for helping. UI-Studio holds itself to the same rule it applies to the interfaces it reviews: every claim needs evidence, and every rule traces to a source.
 
 ## Before you change anything
 

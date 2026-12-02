@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The package's command: `ui-evaluator demo [--lang zh]` runs the offline demo (bin/demo.mjs); anything else goes to
-// the skill's CLI, so `npx github:Horace-Maxwell/UI-Evaluator lint` is `uie lint`.
+// the skill's CLI, so `npx github:Horace-Maxwell/UI-Studio lint` is `uie lint`.
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';

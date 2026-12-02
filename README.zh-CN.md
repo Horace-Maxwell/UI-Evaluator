@@ -6,53 +6,53 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-zh-dark.png">
-  <img src="docs/assets/banner-zh.png" width="880" alt="UI-Evaluator：按可核查的规则，做网页、审网页、修网页：WCAG 2.2 AA 无障碍、内容不编造、没有千篇一律的 AI 味。右侧卡片列出八道门禁：G0 证据、G1 功能、G2 无障碍、G3 工艺底线、G4 无 AI 痕迹构成 L1；加上 G5 可用性和 G6 设计评审为 L2；G7 真实用户对应 L4。">
+  <img src="docs/assets/banner-zh.png" width="880" alt="UI-Studio：按可核查的规则，做网页、审网页、修网页：WCAG 2.2 AA 无障碍、内容不编造、没有千篇一律的 AI 味。右侧卡片列出八道门禁：G0 证据、G1 功能、G2 无障碍、G3 工艺底线、G4 无 AI 痕迹构成 L1；加上 G5 可用性和 G6 设计评审为 L2；G7 真实用户对应 L4。">
 </picture>
 
 ### 让编程 agent 在真实浏览器里，按可核查的规则做网页、审网页、修网页。
 
-[![自动检查](https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/UI-Evaluator/checks.yml?branch=main&style=for-the-badge&label=checks)](https://github.com/Horace-Maxwell/UI-Evaluator/actions/workflows/checks.yml)
+[![自动检查](https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/UI-Studio/checks.yml?branch=main&style=for-the-badge&label=checks)](https://github.com/Horace-Maxwell/UI-Studio/actions/workflows/checks.yml)
 [![许可：Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-191714?style=for-the-badge)](LICENSE)
 [![需要 Node.js 20 或更高版本](https://img.shields.io/badge/node-%E2%89%A5%2020-191714?style=for-the-badge&logo=nodedotjs&logoColor=white)](package.json)
 [![给 Claude Code、Codex 等客户端用的 Agent Skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%C2%B7%20Codex-C2341B?style=for-the-badge)](#安装)
 
-[![最新版本](https://img.shields.io/github/v/release/Horace-Maxwell/UI-Evaluator?style=flat-square&label=release&color=191714)](https://github.com/Horace-Maxwell/UI-Evaluator/releases/latest)
+[![最新版本](https://img.shields.io/github/v/release/Horace-Maxwell/UI-Studio?style=flat-square&label=release&color=191714)](https://github.com/Horace-Maxwell/UI-Studio/releases/latest)
 [![检查 WCAG 2.2 AA](https://img.shields.io/badge/checks-WCAG%202.2%20AA-C2341B?style=flat-square)](docs/framework/QUALITY-BAR.md)
 [![离线演示，不需要账号](https://img.shields.io/badge/demo-offline%20%C2%B7%20no%20account-191714?style=flat-square)](#一行命令试用)
-[![在线演示站](https://img.shields.io/badge/live%20demo-GitHub%20Pages-191714?style=flat-square)](https://horace-maxwell.github.io/UI-Evaluator/zh/)
+[![在线演示站](https://img.shields.io/badge/live%20demo-GitHub%20Pages-191714?style=flat-square)](https://horace-maxwell.github.io/UI-Studio/zh/)
 
-**[快速上手](#快速上手)** · **[在线演示](https://horace-maxwell.github.io/UI-Evaluator/zh/)** · **[一行命令试用](#一行命令试用)** · [工作方式](#工作方式) · [实测结果](#实测结果) · [常见问题](#常见问题) · [中文总览](docs/OVERVIEW.zh-CN.md)
+**[快速上手](#快速上手)** · **[在线演示](https://horace-maxwell.github.io/UI-Studio/zh/)** · **[一行命令试用](#一行命令试用)** · [工作方式](#工作方式) · [实测结果](#实测结果) · [常见问题](#常见问题) · [中文总览](docs/OVERVIEW.zh-CN.md)
 
 </div>
 
-**在 Claude Code 里：** `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator` · **Codex、Cursor、Gemini CLI 等支持 [Agent Skills](https://agentskills.io) 的客户端：** `npx skills add Horace-Maxwell/UI-Evaluator` · **离线试用：** `npx github:Horace-Maxwell/UI-Evaluator demo --lang zh`
+**在 Claude Code 里：** `claude plugin install ui-studio --marketplace Horace-Maxwell/UI-Studio` · **Codex、Cursor、Gemini CLI 等支持 [Agent Skills](https://agentskills.io) 的客户端：** `npx skills add Horace-Maxwell/UI-Studio` · **离线试用：** `npx github:Horace-Maxwell/UI-Studio demo --lang zh`
 
 ---
 
 让编程智能体做一个网页，几分钟就能拿到。可惜做出来的常常是同一个页面：标题上方一行字距拉开的大写小标签，标题后半句换成强调色，一排图标卡片，再加一个没人核对过的地址。
 
-**UI-Evaluator** 是一个 Agent Skill，也是一个 Claude Code 插件。它给智能体的是一套方法，而不只是“审美”：从产品本身出发，而不是从默认值出发；在真实浏览器里检查渲染出来的页面；由从没看过构建者思路的评审来判断设计；一次只修一个经过验证的问题；报告里的每句话都不超过证据能支持的范围。
+**UI-Studio** 是一个 Agent Skill，也是一个 Claude Code 插件。它给智能体的是一套方法，而不只是“审美”：从产品本身出发，而不是从默认值出发；在真实浏览器里检查渲染出来的页面；由从没看过构建者思路的评审来判断设计；一次只修一个经过验证的问题；报告里的每句话都不超过证据能支持的范围。
 
 ## 快速上手
 
 在 Claude Code 会话中输入：
 
 ```
-/plugin marketplace add Horace-Maxwell/UI-Evaluator
-/plugin install ui-evaluator@ui-evaluator
+/plugin marketplace add Horace-Maxwell/UI-Studio
+/plugin install ui-studio@ui-studio
 ```
 
-也可以在终端里运行 `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator`。
+也可以在终端里运行 `claude plugin install ui-studio --marketplace Horace-Maxwell/UI-Studio`。
 
 然后像平常一样提需求，比如“上线前帮我从可用性和无障碍角度审一下这个结算页”，或者“帮我们的夜校做一个报名页，需求如下……”。第一次需要浏览器时，技能会先征求你的同意，再下载 Playwright 的 Chromium（约 110 MB）。上面的审查请求会启动一次标准审计，基准测试里约需一小时；想省一些，可以说只要快速看一眼。其他智能体的安装方法见[安装](#安装)。
 
 ## 一行命令试用
 
 ```bash
-npx github:Horace-Maxwell/UI-Evaluator demo --lang zh
+npx github:Horace-Maxwell/UI-Studio demo --lang zh
 ```
 
-离线运行，不需要账号，也不下载浏览器。它对下面那个修车咖啡馆页面（编程智能体在不用技能时做的）运行技能的静态检查，逐条打印发现，带规则编号和位置；然后列出浏览器审查在同一页面上还会查到什么，这部分读自一次存档的运行，输出里也写明了。[在线演示](https://horace-maxwell.github.io/UI-Evaluator/zh/)展示同样的输出、页面本身和发现列表，每次推送到主分支时从代码重新构建。npx 第一次会下载整个仓库，约 6 MB。
+离线运行，不需要账号，也不下载浏览器。它对下面那个修车咖啡馆页面（编程智能体在不用技能时做的）运行技能的静态检查，逐条打印发现，带规则编号和位置；然后列出浏览器审查在同一页面上还会查到什么，这部分读自一次存档的运行，输出里也写明了。[在线演示](https://horace-maxwell.github.io/UI-Studio/zh/)展示同样的输出、页面本身和发现列表，每次推送到主分支时从代码重新构建。npx 第一次会下载整个仓库，约 6 MB。
 
 <div align="right"><a href="#readme-top">⬆ 回到顶部</a></div>
 
@@ -60,9 +60,9 @@ npx github:Horace-Maxwell/UI-Evaluator demo --lang zh
 
 同一个需求，同一个模型：一个页面不用技能，一个用技能。每个页面下方是 `uie` 对交付文件的审计数字。
 
-<img src="docs/assets/before-after-cafe-zh.png" width="880" alt="两个修车咖啡馆页面，宽 1280 像素。左边不用技能：米色页面，标题上方有一行大写小标签，双色标题“Don't bin it. Bring it.”，一张行李牌样式的日期卡和四张图标卡片；审计发现 4 个硬性 AI 痕迹、2 条 WCAG 判据和 10 条工艺判据未通过，页面与回复的 6 项检查只过了 1 项。右边用 UI-Evaluator：深蓝页面，居中标题，一张写着日期、时间、地点和费用的维修牌，以及预约表单；0 个硬性痕迹，WCAG 判据全部通过，1 条工艺判据未通过，6 项检查过了 5 项。">
+<img src="docs/assets/before-after-cafe-zh.png" width="880" alt="两个修车咖啡馆页面，宽 1280 像素。左边不用技能：米色页面，标题上方有一行大写小标签，双色标题“Don't bin it. Bring it.”，一张行李牌样式的日期卡和四张图标卡片；审计发现 4 个硬性 AI 痕迹、2 条 WCAG 判据和 10 条工艺判据未通过，页面与回复的 6 项检查只过了 1 项。右边用 UI-Studio：深蓝页面，居中标题，一张写着日期、时间、地点和费用的维修牌，以及预约表单；0 个硬性痕迹，WCAG 判据全部通过，1 条工艺判据未通过，6 项检查过了 5 项。">
 
-<img src="docs/assets/before-after-calligraphy-zh.png" width="880" alt="两个老年大学书法班报名页，宽 375 像素。左边不用技能：红色印章、毛笔风格标题和白色圆角卡片；1 个硬性 AI 痕迹，1 条 WCAG 判据和 5 条工艺判据未通过，10 项检查过了 6 项。右边用 UI-Evaluator：印章，用楷体写在纸上的上课安排，以及带范字的班级选项；硬性痕迹、WCAG 和工艺判据都是 0，10 项检查全部通过。">
+<img src="docs/assets/before-after-calligraphy-zh.png" width="880" alt="两个老年大学书法班报名页，宽 375 像素。左边不用技能：红色印章、毛笔风格标题和白色圆角卡片；1 个硬性 AI 痕迹，1 条 WCAG 判据和 5 条工艺判据未通过，10 项检查过了 6 项。右边用 UI-Studio：印章，用楷体写在纸上的上课安排，以及带范字的班级选项；硬性痕迹、WCAG 和工艺判据都是 0，10 项检查全部通过。">
 
 > [!NOTE]
 > 这两组是挑出来的：项目负责人盲评时，这两组都选了技能版。它们并不典型。四轮基准测试综合来看，不用技能的页面更常被判为更美。技能稳定改变的是那几行数字：没有硬性 AI 痕迹，守住无障碍底线，内容不编造，满足需求。详见[实测结果](#实测结果)。
@@ -86,7 +86,7 @@ npx github:Horace-Maxwell/UI-Evaluator demo --lang zh
 
 ## 这里的“100%”是什么意思
 
-没有任何流程能“证明”美。UI-Evaluator 把这个目标转化为能被检验的最强承诺，并且拒绝说得更多。每次运行都报告自己实际达到的最高等级：
+没有任何流程能“证明”美。UI-Studio 把这个目标转化为能被检验的最强承诺，并且拒绝说得更多。每次运行都报告自己实际达到的最高等级：
 
 | 等级 | 名称 | 已经证明了什么 |
 |---|---|---|
@@ -140,7 +140,7 @@ flowchart LR
 | `uie` 命令行 | 所有确定性的工作：浏览器检查、静态检查、给隔离角色打包输入、发现项的整个生命周期、门槛、报告、统计。Node 编写，除 Playwright 外没有运行时依赖 | `skills/ui-evaluator/scripts/` |
 | 构建技能 | 构建步骤、十套带字体和令牌的风格、设计定律、完整设计流程、七个可运行样板、表单／工具／中文页面／手艺／组件库五个模块、起步样式表、UI 元素目录 | `skills/ui-build/` |
 | 数据结构与规则 | 技能写出的每种文件都有 JSON Schema；`rules.json` 由质量标准生成 | `skills/ui-evaluator/assets/` |
-| Claude Code 插件 | 9 个斜杠命令、9 个隔离子代理、可选的检查钩子 | `commands/`、`agents/`、`hooks/`、`.claude-plugin/` |
+| Claude Code 插件 | 10 个斜杠命令、9 个隔离子代理、可选的检查钩子 | `commands/`、`agents/`、`hooks/`、`.claude-plugin/` |
 | 你项目里的工作区 | 根目录的 `PRODUCT.md` 和 `DESIGN.md`；`.ui-evaluator/` 里的每次运行（截图、工具命中、评估者产出、合并后的发现项、验证结论、评分、门槛、报告）和发现项登记册 | 你的项目 |
 | 规范 | 框架、列出每条标准的质量标准、决策记录、评估计划 | `docs/framework/` |
 | 评测 | 带标准答案的样例站点、提示和断言、评测工具、每一轮的记录 | `evals/`、`tools/bench/` |
@@ -149,12 +149,12 @@ flowchart LR
 
 ## 安装
 
-**Claude Code（插件，推荐）**：[快速上手](#快速上手)里的两条命令，或在终端里运行 `claude plugin install ui-evaluator --marketplace Horace-Maxwell/UI-Evaluator`，会装好技能本体、9 个斜杠命令、9 个隔离子智能体和一个可选的代码检查钩子。
+**Claude Code（插件，推荐）**：[快速上手](#快速上手)里的两条命令，或在终端里运行 `claude plugin install ui-studio --marketplace Horace-Maxwell/UI-Studio`，会装好三个技能、10 个斜杠命令、9 个隔离子智能体和一个可选的代码检查钩子。
 
 **任何支持 Agent Skills 的客户端**（Claude Code、Codex、Cursor、Gemini CLI 等）：把 `skills/ui-evaluator/` 复制或链接到客户端的 skills 目录，或者使用安装器：
 
 ```bash
-npx skills add Horace-Maxwell/UI-Evaluator
+npx skills add Horace-Maxwell/UI-Studio
 ```
 
 **环境要求**：Node.js 20 或更高版本。核心命令行工具零依赖。浏览器检查使用 Playwright 和 Chromium，约 110 MB，装在项目之外的缓存目录里；技能会先征求你的同意，才会运行 `uie doctor --install`。没有浏览器时，它仍能基于源代码和截图工作，并明确列出哪些检查没能运行。
@@ -176,16 +176,16 @@ npx skills add Horace-Maxwell/UI-Evaluator
 
 | 命令 | 工作流 |
 |---|---|
-| `/ui-evaluator:studio` | 总入口：任何界面和体验相关的工作，自动分派到对应阶段 |
-| `/ui-evaluator:setup` | 产品语境、工具、`PRODUCT.md`、关键旅程、评审范围 |
-| `/ui-evaluator:direct` | 可选：想先比较几个方向时用，然后再构建 |
-| `/ui-evaluator:build` | 构建技能：整理事实、选一套风格、写真实内容、看截图打磨，最后补齐无障碍和诚实底线 |
-| `/ui-evaluator:audit` | 取证、确定性检查、隔离评估、验证、盲评、门禁、报告 |
-| `/ui-evaluator:study` | 规划可用性测试、问卷或实验 |
-| `/ui-evaluator:ingest` | 把用户反馈和研究结果变成主题、关联问题并重新评级 |
-| `/ui-evaluator:fix` | 从优先级队列中一次修一个，并经过验证 |
-| `/ui-evaluator:verify` | 运行差异、修复复核、回归检查、门禁 |
-| `/ui-evaluator:report` | 诚实的报告和干系人“同意/不同意”表 |
+| `/ui-studio:studio` | 总入口：任何界面和体验相关的工作，自动分派到对应阶段 |
+| `/ui-studio:setup` | 产品语境、工具、`PRODUCT.md`、关键旅程、评审范围 |
+| `/ui-studio:direct` | 可选：想先比较几个方向时用，然后再构建 |
+| `/ui-studio:build` | 构建技能：整理事实、选一套风格、写真实内容、看截图打磨，最后补齐无障碍和诚实底线 |
+| `/ui-studio:audit` | 取证、确定性检查、隔离评估、验证、盲评、门禁、报告 |
+| `/ui-studio:study` | 规划可用性测试、问卷或实验 |
+| `/ui-studio:ingest` | 把用户反馈和研究结果变成主题、关联问题并重新评级 |
+| `/ui-studio:fix` | 从优先级队列中一次修一个，并经过验证 |
+| `/ui-studio:verify` | 运行差异、修复复核、回归检查、门禁 |
+| `/ui-studio:report` | 诚实的报告和干系人“同意/不同意”表 |
 
 <details>
 <summary><b><code>uie</code> 命令行</b></summary>
@@ -364,7 +364,7 @@ npm run validate
 
 `npm test` 运行核心测试，只需要 Node.js；`npm run test:lint` 和 `npm run test:browser` 分别运行静态检查和浏览器测试，后者需要先装好浏览器运行环境；`npm run validate` 检查打包、链接、子智能体与规则是否与规范同步，以及研究可追溯性。每次推送都会自动运行核心测试、静态检查测试和校验。[tools/bench/](tools/bench/README.md) 用来运行构建基准测试，`node tools/readme-media/build.mjs` 会根据仓库里保存的结果重新生成本页的图片。
 
-发现判错的问题、程序错误或缺少的规则，请用 [issue 表单](https://github.com/Horace-Maxwell/UI-Evaluator/issues/new/choose)提交；安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。修改规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+发现判错的问题、程序错误或缺少的规则，请用 [issue 表单](https://github.com/Horace-Maxwell/UI-Studio/issues/new/choose)提交；安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。修改规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 作者的其他项目
 
@@ -376,4 +376,4 @@ npm run validate
 
 ## 许可与致谢
 
-Apache-2.0 许可。UI-Evaluator 建立在已发表的研究以及开源设计、评估类技能的思路之上；出处、许可和署名见 [NOTICE.md](NOTICE.md) 和各篇研究笔记。方法论主干参考了 Alexandra Ion 的课程讲义《Evaluation: Analytical vs Empirical》（卡内基梅隆大学人机交互研究所）。上面图片里的页面是 Claude 在基准测试中做的，每张图来自哪次运行见 [docs/assets/README.md](docs/assets/README.md)。
+Apache-2.0 许可。UI-Studio 建立在已发表的研究以及开源设计、评估类技能的思路之上；出处、许可和署名见 [NOTICE.md](NOTICE.md) 和各篇研究笔记。方法论主干参考了 Alexandra Ion 的课程讲义《Evaluation: Analytical vs Empirical》（卡内基梅隆大学人机交互研究所）。上面图片里的页面是 Claude 在基准测试中做的，每张图来自哪次运行见 [docs/assets/README.md](docs/assets/README.md)。

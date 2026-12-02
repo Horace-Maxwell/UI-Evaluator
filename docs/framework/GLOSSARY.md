@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 2.3.0 (2026-10-11) |
+| Version | 4.0.0 (2026-12-02) |
 | Status | Normative for terminology: the name, meaning and Chinese rendering of every framework term. The linked sections stay normative for the rules themselves. |
 | Parent | [FRAMEWORK](FRAMEWORK.md) |
 
@@ -263,7 +263,7 @@
 | **Skill**, `SKILL.md` | 技能；技能入口文件 | The packaged skill `ui-evaluator`, whose `SKILL.md` is a router of under 500 lines that sends each request to a workflow and links reference files one level deep. | [ARCHITECTURE §3](ARCHITECTURE.md#3-the-skill-package); [ADR-001](DECISIONS.md#adr-001--one-umbrella-skill-with-a-workflow-router) |
 | **Progressive disclosure** | 渐进式披露 | Loading detail only when it is needed: the description always, `SKILL.md` on activation, one workflow file per workflow, method and knowledge files when a step names them, and script source never. | [ARCHITECTURE §4](ARCHITECTURE.md#4-progressive-disclosure-budget) |
 | **Harness** | 宿主环境（建议译名） | The agent environment that runs the skill (Claude Code, Codex, Cursor, Gemini CLI or an API upload), whose support for subagents, hooks and a browser decides which guarantees a run can give. | [ARCHITECTURE §11](ARCHITECTURE.md#11-harness-integration); [AUTHORING §10](AUTHORING.md#10-portability-across-harnesses) |
-| **Plugin** | 插件 | The optional Claude Code wrapper (`.claude-plugin/`) that adds named subagents, the lint hook and `/ui-evaluator:*` slash commands around the portable skill, which never depends on it. | [ARCHITECTURE §2](ARCHITECTURE.md#2-repository-layout), [§11](ARCHITECTURE.md#11-harness-integration); [ADR-002](DECISIONS.md#adr-002--portable-core-optional-claude-code-wrapper) |
+| **Plugin** | 插件 | The optional Claude Code wrapper (`.claude-plugin/`) that adds named subagents, the lint hook and `/ui-studio:*` slash commands around the portable skill, which never depends on it. | [ARCHITECTURE §2](ARCHITECTURE.md#2-repository-layout), [§11](ARCHITECTURE.md#11-harness-integration); [ADR-002](DECISIONS.md#adr-002--portable-core-optional-claude-code-wrapper) |
 | **Subagent** | 子代理 | An agent spawned with a fresh context to perform one isolated role, which writes a schema-valid file and returns about ten lines rather than its full findings. | [ARCHITECTURE §6](ARCHITECTURE.md#6-agents); [ADR-027](DECISIONS.md#adr-027--subagent-results-go-to-files-not-to-the-leads-context) |
 | **Hook** | 钩子 | The PostToolUse lint hook (`uie hook`) that checks each edited UI file for hard tells and floor violations, reports through added context without ever blocking, and stays inert in projects without `.ui-evaluator/config.json`. | [ARCHITECTURE §10.1](ARCHITECTURE.md#101-posttooluse-lint-hook-claude-code-plugin); [ADR-021](DECISIONS.md#adr-021--the-lint-hook-is-inert-outside-opted-in-projects) |
 | **`uie` CLI** | `uie` 命令行工具 | The single command-line entry point, `node <skill-dir>/scripts/uie.mjs`, whose exit codes are 0 for clean, 2 for ran and found problems, and 1 for could not run, so that "zero findings" can never hide a crash. | [ARCHITECTURE §7](ARCHITECTURE.md#7-the-uie-cli) |

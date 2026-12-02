@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 3.0.1 (2026-11-04) |
+| Version | 4.0.0 (2026-12-02) |
 | Status | Normative for structure, file formats and the CLI contract. Implementation details may change as long as these contracts hold. |
 | Parent | [FRAMEWORK](FRAMEWORK.md) |
 
@@ -46,7 +46,7 @@ UI-Evaluator/
 ├── skills/
 │   └── ui-evaluator/            # THE canonical skill (portable)
 ├── agents/                      # Claude Code subagents, generated from skills/ui-evaluator/references/evaluators/
-├── commands/                    # thin slash-command wrappers: /ui-evaluator:audit etc.
+├── commands/                    # thin slash-command wrappers: /ui-studio:audit etc.
 ├── hooks/
 │   └── hooks.json               # PostToolUse lint hook (silent outside opted-in projects)
 ├── docs/
@@ -480,8 +480,8 @@ Behaviour of `uie hook`:
 
 | Harness | Install | Subagents | Hooks | Notes |
 |---|---|---|---|---|
-| Claude Code (plugin) | `/plugin marketplace add Horace-Maxwell/UI-Evaluator` then `/plugin install ui-evaluator@ui-evaluator` | named agents | PostToolUse lint | commands `/ui-evaluator:audit`, `:build`, `:fix`, `:ingest`, `:study`, `:report`, `:setup`, `:direct`, `:verify` |
-| Claude Code (skill only) | `npx skills add Horace-Maxwell/UI-Evaluator` | general-purpose subagents + role files | none (optional manual hook) | full independence |
+| Claude Code (plugin) | `/plugin marketplace add Horace-Maxwell/UI-Studio` then `/plugin install ui-studio@ui-studio` | named agents | PostToolUse lint | commands `/ui-studio:audit`, `:build`, `:fix`, `:ingest`, `:study`, `:report`, `:setup`, `:direct`, `:verify` |
+| Claude Code (skill only) | `npx skills add Horace-Maxwell/UI-Studio` | general-purpose subagents + role files | none (optional manual hook) | full independence |
 | OpenAI Codex | `npx skills add …` (→ `.agents/skills/`) | per harness capability; otherwise sequential DEGRADED | none | `agents/openai.yaml` supplies display metadata |
 | Cursor | `npx skills add …` (→ `.agents/skills/` or `.cursor/skills/`) | sequential DEGRADED unless isolated CLI available | none | invoke with `/ui-evaluator` |
 | Gemini CLI | `npx skills add …` (→ `.gemini/skills/` or `.agents/skills/`) | sequential DEGRADED unless isolated CLI available | none | activated via `activate_skill` |
