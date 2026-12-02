@@ -87,6 +87,8 @@ function validateOutput(schema, value, where = 'out') {
 }
 
 test('the results are the knowledge and measurements themselves', async () => {
+  const motor = (await call('search_design_laws', { query: '', family: 'motor', limit: 30 })).structuredContent;
+  assert.ok(motor.total > 0 && motor.results.every((r) => r.family === 'motor'), 'an empty query with a family lists the family');
   const laws = (await call('search_design_laws', { query: 'target size' })).structuredContent;
   assert.ok(laws.results.some((r) => r.id === 'rule-target-size'));
   const sys = (await call('get_design_system', { system: 'material 3' })).structuredContent;
@@ -119,6 +121,7 @@ test('bad arguments come back as tool errors that name the field and never echo 
   const secret = 'sk-not-a-real-key-1234567890';
   const cases = [
     ['search_design_laws', {}],
+    ['search_design_laws', { query: '' }],
     ['search_design_laws', { query: 'x', grade: 'Z' }],
     ['create_look_theme', { look: 'warm-craft', accent: secret }],
     ['create_look_theme', { look: secret }],

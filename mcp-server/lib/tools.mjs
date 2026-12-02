@@ -87,9 +87,9 @@ export const TOOLS = [
   {
     name: 'search_design_laws',
     title: 'Search design laws',
-    description: `Search UI-Studio's catalogue of ${LAWS.laws.length} design laws, principles and heuristics (Fitts's law, Hick's law, Gestalt grouping, memory limits, Nielsen's heuristics, Norman's principles and more). Each result has an evidence grade (A replicated HCI law or normative standard, B reliable effect, C contested, D rule of thumb), a one-line statement and what to do on a page. Use it when someone asks which principle applies to a design question, or wants the reasoning behind a layout choice. Matches every word of the query against names, aliases and text; use get_design_law for one entry in full.`,
+    description: `Search UI-Studio's catalogue of ${LAWS.laws.length} design laws, principles and heuristics (Fitts's law, Hick's law, Gestalt grouping, memory limits, Nielsen's heuristics, Norman's principles and more). Each result has an evidence grade (A replicated HCI law or normative standard, B reliable effect, C contested, D rule of thumb), a one-line statement and what to do on a page. Use it when someone asks which principle applies to a design question, or wants the reasoning behind a layout choice. Matches every word of the query against names, aliases and text; with an empty query and a family or grade, lists that whole group. Use get_design_law for one entry in full.`,
     inputSchema: obj({
-      query: str('Words to look for, in English, such as "target size" or "choice overload"', { minLength: 1, maxLength: 200 }),
+      query: str('Words to look for, in English, such as "target size" or "choice overload"; may be empty when a family or grade is given', { maxLength: 200 }),
       family: str('Only this family', { enum: LAWS.families }),
       grade: str('Only this evidence grade', { enum: ['A', 'B', 'C', 'D'] }),
       limit: { type: 'integer', description: 'Most results to return (default 10)', minimum: 1, maximum: 30 },
@@ -97,7 +97,9 @@ export const TOOLS = [
     outputSchema: obj({ total: { type: 'integer', description: 'How many entries matched' }, results: arr(lawBriefSchema, 'The best matches first') }, ['total', 'results']),
     run({ query, family, grade, limit = 10 }) {
       const w = words(query);
-      const hits = LAWS.laws.filter((e) => (!family || e.family === family) && (!grade || e.grade === grade)).map((e) => ({ e, s: lawScore(e, w) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s);
+      if (!w.length && !family && !grade) throw new ToolError('Give a query, a family or a grade.');
+      const order = { A: 0, B: 1, C: 2, D: 3 };
+      const hits = LAWS.laws.filter((e) => (!family || e.family === family) && (!grade || e.grade === grade)).map((e) => ({ e, s: w.length ? lawScore(e, w) : 4 - (order[e.grade] ?? 4) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s);
       return { total: hits.length, results: hits.slice(0, limit).map((h) => lawBrief(h.e)) };
     },
   },
