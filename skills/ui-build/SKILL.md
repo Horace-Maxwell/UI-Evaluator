@@ -38,6 +38,8 @@ Read the catalogue in [looks/README.md](looks/README.md) and choose the look tha
 
 When the owner can choose and the brief leaves the look open, you may build the first screen in two or three looks behind a switcher and let them pick with one line ("look 2, with the header from look 1"). Do this only when they are there to answer.
 
+When the owner names a component library (shadcn, daisyUI, Ant Design, Vant…), wants to choose one, or asks for an effect or a ready-made part such as a calendar or chart, read [references/kits.md](references/kits.md); the look still sets colour and type.
+
 Write the look into the project with `uie look <id>`: it writes `look.css` and `DESIGN.md`. Give it the owner's brand colour with `--accent`, or a colour from the subject (a tea house's jade, a club's kit colour), so that two products in the same look do not look alike; `--ground-hue` sets the temperature of the grounds and `--care` the larger type for older readers. The colours are solved again, so they still pass. Then fill the DESIGN.md placeholders: the name, a one-sentence description, an overview paragraph about this product, and one sentence on why the look fits.
 
 Before any code, add a short plan to DESIGN.md: the one thing a visitor will remember (spend the page's boldness there and keep the rest quiet), the first screen as an ASCII sketch at 1280 and 375 px, and where the accent goes. Then ask of each part: would I produce this for any similar page? Change the part that would, and note what changed. The defaults generated pages fall into are listed in [looks/README.md](looks/README.md#defaults-to-steer-away-from).
@@ -48,7 +50,7 @@ Done when: DESIGN.md names the look, says why it fits this subject, and holds th
 
 1. Read [references/laws.md](references/laws.md) once: the design laws (Fitts, Hick, Gestalt, working memory, peak–end and the rest) as things to do on the page and to see on the stills.
 2. Start from the closest page in [templates/](templates/README.md) (landing, booking, sign-up, dashboard, price list, article, plans): each is accessible, works on a phone and has its states and behaviour built in. Copy it with `prototype.js`, keep its structure and attributes, and replace every line of its sample. Without a close template, start from the base classes.
-3. Link `assets/base.css` (copy it into the project), then `look.css`, then the page's own stylesheet. Add the look's font link from [references/fonts.md](references/fonts.md). Plain HTML and CSS unless the project already has a framework or the brief needs behaviour; a form posts to a named setting or shows what happens next, and a server is added only when the brief or the project needs one.
+3. Link `assets/base.css` (copy it into the project), then `look.css`, then the page's own stylesheet. Add the look's font link from [references/fonts.md](references/fonts.md). Plain HTML and CSS unless the project has a framework, the owner chose a kit, or the brief needs behaviour; a form posts to a named setting or shows what happens next, and a server is added only when the brief or the project needs one.
 4. Structure the page for its job using [references/page-types.md](references/page-types.md): a page that persuades, a form people must complete, a tool people operate, a page people read. Then read only the modules this page needs, at most three: [forms.md](references/forms.md) for a form, [tools.md](references/tools.md) for a tool or dashboard, [chinese.md](references/chinese.md) for a Chinese page, older visitors or WeChat, [craft.md](references/craft.md) for images, speed and motion.
 5. Write the real content from the facts: real names, times, prices, places, steps. Never invent a missing fact. Write around it where the page can do without it, and leave out optional extras the brief does not give (Wi-Fi, a photo gallery, opening hours on a menu). Show a placeholder (`<span class="placeholder">电话：待店主提供</span>`) only where visitors need that fact to act, such as how to contact or find the place, and keep placeholders out of the first screen and off the main action. List every missing fact in your reply.
 6. Put the subject's real thing in the first screen: a photograph the owner supplied, the timetable itself, the price list, or a drawn object from the subject's world (a bread tag tied with string, a seed packet, a pottery glaze tile, a tram route line), drawn in inline SVG in the look's colours. Every section shows something real; an icon in a tile is not content.
@@ -58,7 +60,7 @@ Done when: every section has real content, and the page opens without errors.
 
 ### 4. Look at it
 
-Run `uie shoot <page>`. Open the four stills and look at them the way the client will: the 1280 first screen, then the whole 1280 page, then the 375 first screen, then the whole 375 page. Score the page against [the finish checklist](#the-finish-checklist) and write down the three biggest gaps, most visible first. Fix anything `uie shoot` reported (overflow, errors, fonts not loaded) before judging the look.
+Run `uie shoot <page>`. Open the four stills and look at them as the client will, first screens first. Score the page against [the finish checklist](#the-finish-checklist) and write down the three biggest gaps, most visible first. Fix anything `uie shoot` reported (overflow, errors, fonts not loaded) before judging the look.
 
 ### 5. Polish: one gap per round, at most three rounds
 
@@ -73,7 +75,7 @@ Now make the page safe without undoing the look; see [The floor](#the-floor). Fi
 
 ### 7. A second pair of eyes
 
-If you can start a subagent, give it only the brief, the four stills of the final page and [references/critic.md](references/critic.md) (no code, no DESIGN.md, nothing from your reasoning). Make the changes that are real and cheap, and say which you did not make and why. If you cannot start a subagent, say in your reply that no independent look check ran; do not grade your own page as if it had.
+If you can start a subagent, give it only the brief, the four stills of the final page and [references/critic.md](references/critic.md) (no code, no DESIGN.md, nothing from your reasoning); do not read it yourself. Make the changes that are real and cheap, and say which you did not make and why. If you cannot start a subagent, say in your reply that no independent look check ran; do not grade your own page as if it had.
 
 ### 8. Hand over
 
@@ -127,7 +129,3 @@ uie lint
 ```
 
 `--page` points the checks at a page made of files (add `--mode operate` for a tool); for a project with a dev server, run `uie init` and set `app.start` and `app.base_url` in `.ui-evaluator/config.json` instead. Fix every hit in contrast, keyboard, layout, axe and console; read the others. The `tells` hits are information about generic patterns: change one only if you agree it makes the page worse.
-
-## Files
-
-Each file is linked from the step that needs it. [references/critic.md](references/critic.md) is the brief for the subagent in step 7; do not read it yourself.

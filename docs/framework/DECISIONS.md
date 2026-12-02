@@ -54,6 +54,7 @@ Format: **Context** (the forces) · **Decision** · **Consequences** (including 
 | [ADR-040](#adr-040--a-design-critics-remark-is-a-design-note-unless-it-names-a-harm) | A design critic's remark is a design note unless it names a harm | accepted |
 | [ADR-041](#adr-041--the-gates-judge-what-the-run-recorded-not-what-a-files-presence-suggests) | The gates judge what the run recorded, not what a file's presence suggests | accepted |
 | [ADR-042](#adr-042--builds-start-from-a-curated-look-and-the-tells-become-information) | Builds start from a curated look, and the tells become information | accepted |
+| [ADR-043](#adr-043--component-libraries-and-ui-elements-are-offered-under-the-look) | Component libraries and UI elements are offered under the look | accepted |
 
 ---
 
@@ -403,3 +404,18 @@ Status: **accepted** (2026-12-01, by the owner, on the rewrite plan of that day)
 
 **Implementation.** `skills/ui-build/` (SKILL.md, `assets/base.css`, `assets/PRODUCT.md`, `looks/`, `references/`); `tools/build-looks.mjs`; `uie shoot` (`scripts/lib/commands/shoot.mjs`); `tools/build-rules.mjs` (honesty tells, DEC-04 advisory, DEC-05); `gates/evaluate.mjs` (`direction` accepts a look, `ledger`, `tell-density`); QUALITY-BAR G4; the routing in ui-evaluator's SKILL.md, `commands/build.md`, `commands/direct.md`.
 
+## ADR-043 — Component libraries and UI elements are offered under the look
+
+Status: **accepted** (2026-12-02, by the owner: "bring in as many UI elements as possible, let the user choose"). It adds to ADR-042 and changes no gate or threshold.
+
+**Context.** ui-build wrote plain HTML and CSS from its own base stylesheet and templates, and named no component library. Owners who work in React, Vue or Tailwind, or who want a ready-made calendar, chart or effect, had no route that kept the look: a library's default theme is the generic page the audit reports (SLP-31, SLP-39), and stock effect components are a tell of their own (SLP-57). The owner keeps a catalogue of about 2,500 AI-development resources (`ai-master-prompt`, MIT, the owner's own work), whose UI part lists component libraries, effect kits, functional components, templates, assets, design systems, the shadcn registry index, an effect vocabulary and style recipes.
+
+**Decision.** (1) The look decides colour, type and corners; a kit only supplies parts. `uie look <id> --kit <kit>` writes the look as the theme of twelve libraries (shadcn/ui, Tailwind v4, daisyUI 5, Pico, Bootstrap 5.3, MUI, Ant Design, TDesign, Element Plus, Vant, Nuxt UI, Naive UI), from the same solved colour roles, so every text pair a theme maps keeps 4.5:1 in every look, with an owner's accent and with the care sizes. (2) The UI part of the catalogue ships as data in `skills/ui-build/kits/` (1,288 resources in 25 categories, 548 registries, 83 named effects, 11 style recipes), copied by `tools/sync-kits.mjs`, searched with `uie kits`. Nothing is installed or vendored: an entry is a name, a link, an install command and a description. Each entry lists the tells it tends to trip. (3) `references/kits.md`, a module read only when the owner names a library, wants to choose or asks for an effect or ready part, says how to choose: look first, then at most two kits per look that the stack can run, a choice card when the owner wants one, no framework added to a static page only for a kit, the catalogue's first pick for a working part, and an effect with a tell risk only after telling the owner and recording it under `accepted_tells`.
+
+**Consequences.** A page can be built on a library and still carry the look and pass the floor. The read path grows by one module of about 750 words, inside the 9,500-word budget; the always-read set does not grow. The descriptions in the catalogue are in Chinese, as in the source (ADR-003 keeps the instructions in English). The pages built this way are not yet benchmarked: the pilot of 2026-12-01 measures plain builds only. Variable names were checked against each library's documentation; Pico, Bootstrap, Element Plus, Vant and TDesign were also rendered from their published stylesheets with a theme applied, and the themes that need a build step (shadcn, Tailwind, daisyUI, MUI, Ant Design, Nuxt UI, Naive UI) were not rendered.
+
+**Alternatives rejected.** Vendoring components (licences, size, and the generic defaults they bring). Pointing the skill at the owner's local folder (absent wherever the plugin is installed). Shipping only a short list (the owner asked for the whole range, and search keeps the read path short).
+
+**Sources.** SLP-31, SLP-39, SLP-57 in `skills/ui-evaluator/assets/data/tells.json`; the libraries' theming documentation.
+
+**Implementation.** `scripts/lib/looks/kits.mjs` (`KITS`, `kitTheme`, `lookTheme`), `looks/generate.mjs` (`lookRoles`), `commands/look.mjs` (`--kit`, `--kits`), `commands/kits.mjs`, `tools/sync-kits.mjs`, `skills/ui-build/kits/*.json`, `skills/ui-build/references/kits.md`, step 2 of `skills/ui-build/SKILL.md`, `tests/core/kits.test.mjs`.

@@ -374,6 +374,12 @@ Look **${look.id}**, chosen for this product's subject and audience: [say in one
   return `${fm}\n${bodyMd}`;
 }
 
+/** A look's solved colour roles as oklch() strings, for the component-library themes of looks/kits.mjs. */
+export function lookRoles(look) {
+  const pal = look.dark ? darkPalette(look) : lightPalette(look);
+  return Object.fromEntries(Object.entries(pal.roles).map(([k, v]) => [k, fmt(v)]));
+}
+
 /** Build one look: { css, design } (the DESIGN.md text). */
 export function buildLook(look) {
   const pal = look.dark ? darkPalette(look) : lightPalette(look);

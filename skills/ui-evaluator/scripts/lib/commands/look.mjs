@@ -8,13 +8,15 @@ import { ensureDir } from '../util/fs.mjs';
 import { UsageError } from '../util/args.mjs';
 import { parseColor, toOklch } from '../util/color.mjs';
 import { buildLook } from '../looks/generate.mjs';
+import { KITS, KIT_IDS, kitTheme } from '../looks/kits.mjs';
 import { parseDesign } from '../tokens/design.mjs';
 import { checkTokens } from '../tokens/check.mjs';
 
-export const argSpec = { boolean: ['json', 'quiet', 'care', 'force', 'list'] };
+export const argSpec = { boolean: ['json', 'quiet', 'care', 'force', 'list', 'kits'] };
 
 export const help = `uie look <id> [--accent <colour>] [--ground-hue <degrees>] [--care] [--out <dir>] [--force]
-uie look --list
+uie look <id> --kit <kit>[,<kit>…]
+uie look --list | --kits
 
 Writes the look's tokens to <out>/look.css and its design file to <out>/DESIGN.md (default --out: the project root).
 Link look.css after the ui-build skill's assets/base.css. Fill the DESIGN.md placeholders, then \`uie tokens check\`.
@@ -24,7 +26,10 @@ Link look.css after the ui-build skill's assets/base.css. Fill the DESIGN.md pla
   --ground-hue <deg>    the hue of the grounds and greys (0–360), for example 80 for paper, 230 for a cool blue-grey
   --care                larger type and controls for older readers (body 18–20 px, 56 px controls)
   --force               overwrite an existing DESIGN.md (otherwise the design file is written as DESIGN.look.md)
-  --list                the looks and what each fits`;
+  --kit <kit>           also write the look as a component library's theme, look.<kit>.css or .json (ADR-043):
+                        ${KIT_IDS.join(', ')}; "all" writes every one
+  --list                the looks and what each fits
+  --kits                the component libraries a look can be written for, and how to apply each file`;
 
 function loadSpec(ctx) {
   const file = path.join(ctx.skillDir, '..', 'ui-build', 'looks', 'looks.json');
@@ -65,6 +70,11 @@ export async function run(args, ctx) {
     ctx.result({ looks: spec.looks.map((l) => ({ id: l.id, name: l.name, name_zh: l.name_zh, summary: l.summary })) });
     return 0;
   }
+  if (args.kits) {
+    for (const k of KITS) ctx.print(`${k.id.padEnd(13)} ${k.name.padEnd(22)} ${k.stack.join(', ')}\n${' '.repeat(14)}${k.how}`);
+    ctx.result({ kits: KITS.map((k) => ({ id: k.id, name: k.name, stack: k.stack, file: `look.${k.id}.${k.ext}`, how: k.how })) });
+    return 0;
+  }
   const id = args._?.[0];
   if (!id) throw new UsageError(`name a look: uie look <id>, one of ${spec.looks.map((l) => l.id).join(', ')} (uie look --list)`);
   const base = spec.looks.find((l) => l.id === id);
@@ -78,6 +88,15 @@ export async function run(args, ctx) {
   const designTarget = path.join(outDir, 'DESIGN.md');
   const designFile = fs.existsSync(designTarget) && !args.force ? path.join(outDir, 'DESIGN.look.md') : designTarget;
   fs.writeFileSync(designFile, design);
+  const kitIds = args.kit && args.kit !== true ? String(args.kit).split(',').map((x) => x.trim()).filter(Boolean) : [];
+  const wanted = kitIds.includes('all') ? KIT_IDS : kitIds;
+  for (const k of wanted) if (!KIT_IDS.includes(k)) throw new UsageError(`--kit: no kit "${k}"; the kits are ${KIT_IDS.join(', ')} (uie look --kits)`);
+  const kitFiles = wanted.map((k) => {
+    const { file, text, kit } = kitTheme(k, look);
+    const full = path.join(outDir, file);
+    fs.writeFileSync(full, kit.ext === 'css' ? header + text : text);
+    return { kit: k, file: full, how: kit.how };
+  });
   // The generated file must pass the same checks an audit runs once its placeholders are filled.
   const filled = design.replace(/<[^<>\n]+>/g, 'x').replace(/\[[^\]\n]+\]/g, 'Filled.');
   const d = parseDesign(filled, { work: 'new' });
@@ -87,10 +106,11 @@ export async function run(args, ctx) {
     const r = path.relative(process.cwd(), p);
     return r && !r.startsWith('..') ? r : p;
   };
-  ctx.result({ look: id, css: rel(cssFile), design: rel(designFile), customised: notes, problems });
+  ctx.result({ look: id, css: rel(cssFile), design: rel(designFile), kits: kitFiles.map((k) => ({ ...k, file: rel(k.file) })), customised: notes, problems });
   ctx.print(`look ${id}${notes.length ? ` (${notes.join('; ')})` : ''}: ${rel(cssFile)}, ${rel(designFile)}`);
   if (designFile !== designTarget) ctx.print('  DESIGN.md exists, so the design file was written as DESIGN.look.md (--force overwrites)');
-  ctx.print('  next: link look.css after base.css, fill the DESIGN.md placeholders, then `uie tokens check`');
+  for (const k of kitFiles) ctx.print(`  ${k.kit}: ${rel(k.file)} — ${k.how}`);
+  ctx.print(kitFiles.length ? '  next: apply the kit theme as above (look.css keeps the tokens for your own parts), fill the DESIGN.md placeholders, then `uie tokens check`' : '  next: link look.css after base.css, fill the DESIGN.md placeholders, then `uie tokens check`');
   for (const p of problems) ctx.print(`  problem: ${p}`);
   return problems.length ? 2 : 0;
 }

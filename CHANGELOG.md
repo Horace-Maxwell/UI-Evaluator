@@ -4,6 +4,15 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 
 ## Unreleased
 
+### Kits: component libraries and UI elements under the look (ADR-043)
+
+The owner can now build on a component library, or ask for a ready-made part or an effect, and keep the look.
+
+- **`uie look <look> --kit <kit>`** writes the look as the theme of twelve libraries: shadcn/ui, Tailwind CSS v4, daisyUI 5, Pico, Bootstrap 5.3, MUI, Ant Design, TDesign, Element Plus, Vant, Nuxt UI and Naive UI (`--kit all` for every one, `uie look --kits` for where each file goes). The colours come from the look's solved roles, so every text pair a theme maps keeps 4.5:1 in all ten looks, with an owner's accent and with `--care`; the faces, corners and control sizes come along. Vant's third text grey and Ant Design's tertiary text, which fail contrast by default, are set to the look's secondary text.
+- **`uie kits`** searches 1,288 UI resources in 25 categories (component libraries, animation and effect kits, charts, tables, editors, calendars and other working parts, templates and blocks, icons, illustrations, 3D and media assets, design systems including the Chinese ones, native and mobile kits, inspiration, MCP servers, design skills), the 548 shadcn registries, 83 named effects and 11 style recipes, in any language, with `--stack`, `--pick` and `--safe`. Each entry lists the tells it tends to trip. The data is the UI part of the owner's `ai-master-prompt` catalogue (MIT), copied by `tools/sync-kits.mjs`; nothing is installed or vendored.
+- **`references/kits.md`**, read only when the owner names a library, wants to choose or asks for an effect or a ready part: the look first, then at most two kits per look that the stack can run; a choice card when the owner wants one; no framework added to a static page only for a kit; the catalogue's first pick for a working part; an effect with a tell risk only after telling the owner and recording it under `accepted_tells`.
+- Checked: `tests/core/kits.test.mjs`; Pico, Bootstrap, Element Plus, Vant and TDesign rendered from their published stylesheets with a theme applied. The themes that need a build step were checked against the libraries' documentation, not rendered. Pages built on kits are not benchmarked yet.
+
 ### The rewrite, phase 4: the pilot, and what the design skills teach
 
 A pre-registered pilot of the new build path against plain Claude, with tools for several judges, and the lessons of Anthropic's design skills folded into ui-build. The judging is open; no result is reported until the three judges have answered (the stopping rule).

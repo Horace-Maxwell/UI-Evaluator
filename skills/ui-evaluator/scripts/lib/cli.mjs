@@ -30,6 +30,7 @@ export const COMMANDS = {
   report: { file: 'report', summary: 'render report.md / report.html / agree-disagree.csv and lint its language' },
   study: { file: 'study', summary: 'outcomes|ci|time|seq|sus|umux|tlx|desirability|samplesize|discovery|ab|srm|rite|alpha' },
   look: { file: 'look', summary: 'write a ui-build look into the project, optionally with its own accent, ground hue or larger type' },
+  kits: { file: 'kits', summary: 'search the UI elements ui-build can offer: libraries, effects, functional components, registries, styles' },
   roll: { file: 'roll', summary: 'seeded direction deal with ledger-aware structural parameters' },
   ledger: { file: 'ledger', summary: 'add|list|check the direction ledger' },
   feedback: { file: 'feedback', summary: 'import|stats|set|themes|selftest — normalise, scrub, classify and theme user feedback' },
