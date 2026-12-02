@@ -447,3 +447,13 @@ Status: **accepted** (2026-12-02, by the owner, with release 4.0.0).
 **Decision.** The project, the repository (`Horace-Maxwell/UI-Studio`), the Claude Code and Codex plugin (`ui-studio`, so the commands are `/ui-studio:<workflow>`) and the marketplace are renamed UI-Studio. The audit engine keeps its name: the `ui-evaluator` skill, the `uie` command, the `.ui-evaluator/` folder, the `ui-evaluator:` block of DESIGN.md and the framework documents that specify it, so existing projects, runs and design files stay valid. The `ui-evaluator` npm bin stays beside a new `ui-studio` bin.
 
 **Consequences.** Old repository URLs redirect; the live demo moves to `horace-maxwell.github.io/UI-Studio` and its old address does not redirect. Installed plugins must be reinstalled under the new name. Historical results, research notes and decision records keep the old name as written at the time.
+
+## ADR-046 — The UI-Studio tools as a remote MCP server
+
+Status: **accepted** (2026-12-02, by the owner, with release 4.1.0).
+
+**Context.** The OpenAI plugin directory stopped accepting skills-only submissions, and its review flagged the package's description for promising checks that cannot run in ChatGPT, which has no shell. A plugin there may carry one remote MCP server, reached over public HTTPS.
+
+**Decision.** `mcp-server/` is a remote MCP server with ten read-only tools that need no computer of the person's: searching the design laws, the design systems and the UI resources catalogue; writing a look or a DESIGN.md as component-library themes; measuring a colour pair; and a static scan of one source file with the lint rules. It reuses the skills' own code and data, has no dependencies, speaks the Streamable HTTP transport in its stateless form (one JSON-RPC message per POST, a JSON reply, no session, no event stream), needs no account, and keeps no log of what it is sent. Every tool is annotated read-only, idempotent and closed-world, with a `noauth` security scheme and an output schema its result is tested against. The OpenAI package declares the server in `mcp.json`; the privacy policy lists every field each tool receives, generated from the tool definitions. The descriptions say what the tools do not check: nothing is rendered, so no tool can call a page accessible.
+
+**Consequences.** UI-Studio now runs a public service: it is hosted by the publisher behind a Cloudflare tunnel, and its address cannot change once listed. A change to a tool's name, inputs or outputs reaches the directory's daily scans, so tools change compatibly or under a new name. The browser checks, screenshots and the audit's isolated evaluators stay local, where the host can run commands.

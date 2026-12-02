@@ -4,7 +4,7 @@ description: Builds web pages and app screens that look finished, fit their subj
 license: Apache-2.0
 compatibility: Writes plain HTML and CSS by default and follows the project's own stack when there is one. Screenshots and checks use the uie command from the ui-evaluator skill (Node.js 20 or newer, Chromium installed on request).
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
   author: "Horace-Maxwell"
   repository: "https://github.com/Horace-Maxwell/UI-Studio"
 ---

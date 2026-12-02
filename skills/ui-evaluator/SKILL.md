@@ -4,7 +4,7 @@ description: Audits and fixes web front-end UIs to a verifiable bar — usable, 
 license: Apache-2.0
 compatibility: Node.js 20 or newer. Browser-based checks use Playwright with Chromium, installed into a cache on request.
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
   author: "Horace-Maxwell"
   repository: "https://github.com/Horace-Maxwell/UI-Studio"
 ---

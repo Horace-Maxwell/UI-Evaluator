@@ -4,10 +4,19 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 
 ## Unreleased
 
+## 4.1.0 — 2026-12-02
+
+### The UI-Studio tools as a remote MCP server (ADR-046)
+
+- `mcp-server/`: ten read-only tools for hosts without a shell, such as ChatGPT: `search_design_laws`, `get_design_law`, `list_design_systems`, `get_design_system`, `search_ui_resources`, `list_looks_and_kits`, `create_look_theme`, `theme_from_design_md`, `check_color_contrast` and `scan_ui_source`. Stateless Streamable HTTP, no dependencies, no account, no request log; Host and Origin checked; a health check and the plugin directory's domain-verification file. A Dockerfile and `mcp-server/deploy/` run it behind a Cloudflare tunnel.
+- The ui-studio skill names the tool for each `uie` command, for hosts that have the tools instead of a command line, and says that none of them renders a page.
+- `tests/core/mcp-server.test.mjs`: the transport, the descriptors, every tool against its own output schema, and invalid arguments that never echo the value.
+
 ### A package for the OpenAI plugin directory
 
-- `tools/openai-plugin/` builds a **Skills only** package for the plugin directory that ChatGPT and Codex share (`npm run package:openai`): the portable manifest with the `com.openai` interface, square icons, the three skills from their tracked files, no hooks, commands or subagents, and host-specific instructions reworded for any host. It checks the portal's limits before writing the ZIP.
-- The live site has a privacy policy, terms of use and a support page (`site/legal.mjs`), in English and Chinese, naming the publisher. UI-Studio collects nothing; the pages say what stays on the computer and which downloads happen only with consent.
+- `tools/openai-plugin/` builds the package for the plugin directory that ChatGPT and Codex share (`npm run package:openai`): the portable manifest with the `com.openai` interface, square icons, the three skills from their tracked files, the MCP server in `mcp.json`, five positive and three negative review cases that name real tools, no hooks, commands or subagents, and host-specific instructions reworded for any host. It checks the portal's limits before writing the ZIP; `--draft` marks a package whose server address or demo video is not filled in yet.
+- The description says what runs where and what is not checked, instead of promising checks a host without a shell cannot run.
+- The live site has a privacy policy, terms of use and a support page (`site/legal.mjs`), in English and Chinese, naming the publisher. The policy lists every field each tool receives and says that nothing is kept.
 - `tests/core/openai-plugin.test.mjs`.
 
 ## 4.0.0 — 2026-12-02

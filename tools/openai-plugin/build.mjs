@@ -1,11 +1,14 @@
 #!/usr/bin/env node
-// Build and check the submission ZIP for the OpenAI plugin directory (shared by ChatGPT and Codex), "Skills only" type.
-//   node tools/openai-plugin/build.mjs [verify|build] [--out <dir>]
+// Build and check the submission ZIP for the OpenAI plugin directory (shared by ChatGPT and Codex), "With MCP" type:
+// the three skills plus one remote MCP server (mcp-server/, deployed separately at the URL in mcp.json).
+//   node tools/openai-plugin/build.mjs [verify|build] [--draft] [--out <dir>]
 // `verify` checks the manifest against the portal's limits that can be checked offline (lengths, categories, https URLs,
-// square icons, prompts, the onboarding skill) and the staged package (skills only: no hooks, commands or agents; no
-// host-specific wording in the instructions; no home paths, placeholders or secrets; under the size limits).
+// square icons, prompts, the onboarding skill, one streamable-http server, exactly 5 positive and 3 negative review
+// cases that name real tools) and the staged package (no hooks, commands or agents; no host-specific wording in the
+// instructions; no home paths, placeholders or secrets; under the size limits).
 // `build` stages dist/openai-plugin/ui-studio/ from the tracked skill files and writes ui-studio-<version>.zip next to
-// it (and copies it to --out). The repository's Claude Code plugin is untouched.
+// it (and copies it to --out). Until the server's host and the demo video exist, `--draft` lets their two
+// placeholders through and says so; a ZIP for submission is built without it. The Claude Code plugin is untouched.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -21,6 +24,20 @@ const CATEGORIES = new Set(['Productivity', 'Creativity', 'Developer Tools', 'Bu
 const LIMITS = { name: 64, displayName: 30, shortDescription: 30, longDescription: 4000, developerName: 80, capabilities: [20, 120], defaultPrompt: [3, 128], keywords: 25, skillDescription: 1024, zipBytes: 100 * 1024 * 1024, zipEntries: 5000, image: 5 * 1024 * 1024 };
 const SECRET = /((?<![\w-])sk-(?:proj-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{20,})/;
 const PLACEHOLDER = /<[A-Z_]{3,}>/;
+// Filled in once the host is bought and the video recorded; only --draft (and the tests) may leave them.
+export const PENDING = ['<MCP_HOST>', '<DEMO_RECORDING_URL>'];
+const DRAFT_FILL = { '<MCP_HOST>': 'mcp.example.org', '<DEMO_RECORDING_URL>': 'https://example.org/demo' };
+const TOOL_NAMES = new Set((await import('../../mcp-server/lib/tools.mjs')).TOOLS.map((t) => t.name));
+const readFilled = (file, draft, pending) => {
+  let t = fs.readFileSync(file, 'utf8');
+  for (const ph of PENDING) {
+    if (!t.includes(ph)) continue;
+    if (!draft) fail(`${path.basename(file)} still holds ${ph}; fill it in, or build with --draft`);
+    pending.push(ph);
+    t = t.split(ph).join(DRAFT_FILL[ph]);
+  }
+  return JSON.parse(t);
+};
 
 // Instructions written for one host are reworded for any host in the package; facts about models and tools stay.
 export const NEUTRAL = [
@@ -42,9 +59,10 @@ function squareSvg(file) {
   if (!w || !h || w[1] !== h[1] || Number(w[1]) < 48) fail(`${path.basename(file)}: a square SVG of at least 48x48`);
 }
 
-/** Check the manifest; `dir` holds plugin.json, assets/ and skills/. Returns the manifest. */
-export function verifyManifest(dir, { version } = {}) {
-  const p = JSON.parse(fs.readFileSync(path.join(dir, 'plugin.json'), 'utf8'));
+/** Check the manifest; `dir` holds plugin.json, mcp.json, assets/ and skills/. Returns the manifest (with .pending). */
+export function verifyManifest(dir, { version, draft = false } = {}) {
+  const pending = [];
+  const p = readFilled(path.join(dir, 'plugin.json'), draft, pending);
   const raw = JSON.stringify(p);
   if (PLACEHOLDER.test(raw)) fail('plugin.json still holds a placeholder');
   if (SECRET.test(raw)) fail('plugin.json holds something that looks like a secret');
@@ -78,7 +96,30 @@ export function verifyManifest(dir, { version } = {}) {
   const ob = oa.onboardingSkill || '';
   if (!/^\.\/skills\/[\w-]+\/SKILL\.md$/.test(ob) || !fs.existsSync(path.join(dir, ob.slice(2)))) fail('onboardingSkill: ./skills/<name>/SKILL.md that exists');
   if (!oa.publication?.release_notes) fail('publication.release_notes is required');
+  verifyReview(oa.review);
+  const mcp = readFilled(path.join(dir, 'mcp.json'), draft, pending);
+  const servers = Object.entries(mcp.mcpServers || {});
+  if (servers.length !== 1) fail('mcp.json: exactly one MCP server');
+  const [[sname, server]] = servers;
+  if (server.type !== 'streamable-http' || !/\/mcp$/.test(server.url || '')) fail(`mcp.json: ${sname} must be streamable-http with a URL ending in /mcp`);
+  https(server.url, `mcp.json ${sname}.url`);
+  if (/\/\/(localhost|127\.|\[::1\]|[^/]*\.(local|test|localhost))(:|\/)/.test(server.url)) fail('mcp.json: the server must be public, not a local or test host');
+  for (const f of ['.mcp.json', '.app.json']) if (fs.existsSync(path.join(dir, f))) fail(`${f} must not be in the package`);
+  p.pending = [...new Set(pending)];
   return p;
+}
+
+/** Exactly 5 positive and 3 negative review cases; positive ones name tools the server has. */
+function verifyReview(review) {
+  const tc = review?.test_cases;
+  if (!tc || tc.positive?.length !== 5 || tc.negative?.length !== 3) fail('review.test_cases: exactly 5 positive and 3 negative cases');
+  for (const c of tc.positive) {
+    for (const k of ['description', 'prompt', 'tools_triggered', 'expected_behavior']) if (typeof c[k] !== 'string' || !c[k].trim()) fail(`review: a positive case lacks ${k}`);
+    for (const t of c.tools_triggered.split(/,\s*/)) if (!TOOL_NAMES.has(t)) fail(`review: "${c.description}" names ${t}, which the server does not have`);
+  }
+  for (const c of tc.negative) for (const k of ['description', 'prompt', 'expected_behavior']) if (typeof c[k] !== 'string' || !c[k].trim()) fail(`review: a negative case lacks ${k}`);
+  https(review.demo_recording_url, 'review.demo_recording_url');
+  if (review.commerce !== false) fail('review.commerce: false (UI-Studio sells nothing)');
 }
 
 function walk(dir) {
@@ -87,7 +128,7 @@ function walk(dir) {
 
 /** Check the staged package beyond the manifest. Returns { files, notes }. */
 export function verifyPackage(dir) {
-  for (const d of ['hooks', 'commands', 'agents', '.claude-plugin']) if (fs.existsSync(path.join(dir, d))) fail(`${d}/ must not be in a skills-only package`);
+  for (const d of ['hooks', 'commands', 'agents', '.claude-plugin', 'mcp-server']) if (fs.existsSync(path.join(dir, d))) fail(`${d}/ must not be in the package`);
   const files = walk(dir);
   if (files.length > LIMITS.zipEntries) fail(`${files.length} files (limit 5000)`);
   const notes = [];
@@ -116,7 +157,7 @@ export function verifyPackage(dir) {
 function stage() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(STAGE, { recursive: true });
-  fs.copyFileSync(path.join(SRC, 'plugin.json'), path.join(STAGE, 'plugin.json'));
+  for (const f of ['plugin.json', 'mcp.json']) fs.copyFileSync(path.join(SRC, f), path.join(STAGE, f));
   fs.cpSync(path.join(SRC, 'assets'), path.join(STAGE, 'assets'), { recursive: true });
   const tracked = spawnSync('git', ['ls-files', ...SKILLS.map((s) => `skills/${s}`)], { cwd: ROOT, encoding: 'utf8' }).stdout.split('\n').filter(Boolean);
   for (const rel of tracked) {
@@ -130,21 +171,23 @@ function stage() {
   }
   for (const f of ['LICENSE', 'NOTICE.md']) fs.copyFileSync(path.join(ROOT, f), path.join(STAGE, f));
   const p = JSON.parse(fs.readFileSync(path.join(SRC, 'plugin.json'), 'utf8'));
-  fs.writeFileSync(path.join(STAGE, 'README.md'), `# UI-Studio ${p.version}\n\n${p.description}\n\nStart with \`skills/ui-studio/SKILL.md\`. The checks run \`node skills/ui-evaluator/scripts/uie.mjs\` (Node.js 20 or newer); the browser checks install Chromium into a local cache only when you agree.\n\nSource, documentation and issues: ${p.repository}\n`);
+  fs.writeFileSync(path.join(STAGE, 'README.md'), `# UI-Studio ${p.version}\n\n${p.description}\n\nStart with \`skills/ui-studio/SKILL.md\`. The UI-Studio tools are a read-only remote MCP server (see mcp.json). Where the host can run commands, the local checks run \`node skills/ui-evaluator/scripts/uie.mjs\` (Node.js 20 or newer); the browser checks install Chromium into a local cache only when you agree.\n\nSource, documentation and issues: ${p.repository}\n`);
 }
 
 function main() {
   const args = process.argv.slice(2);
   const mode = args.find((a) => !a.startsWith('--')) || 'build';
   const outIdx = args.indexOf('--out');
+  const draft = args.includes('--draft') || mode === 'verify';
   const version = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude-plugin/plugin.json'), 'utf8')).version;
   stage();
-  const p = verifyManifest(STAGE, { version });
+  const p = verifyManifest(STAGE, { version, draft });
   const { files, notes } = verifyPackage(STAGE);
   console.log(`verified: ${p.name} ${p.version}, ${files} files, ${SKILLS.length} skills`);
   for (const n of notes) console.log(`  note: ${n}`);
+  for (const ph of p.pending) console.log(`  pending: ${ph} is not filled in yet (draft only, not for submission)`);
   if (mode === 'verify') return;
-  const zip = path.join(DIST, `ui-studio-${p.version}.zip`);
+  const zip = path.join(DIST, `ui-studio-${p.version}${p.pending.length ? '-draft' : ''}.zip`);
   const r = spawnSync('zip', ['-r', '-X', '-q', zip, '.'], { cwd: STAGE, encoding: 'utf8' });
   if (r.status !== 0) fail(`zip failed: ${r.stderr || r.error}`);
   const size = fs.statSync(zip).size;

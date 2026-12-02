@@ -4,7 +4,7 @@ description: The front door for all user-interface and user-experience work, fro
 license: Apache-2.0
 compatibility: Routes to the ui-build and ui-evaluator skills, which ship beside it. Their uie command needs Node.js 20 or newer; screenshots need Chromium, installed on request.
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
   author: "Horace-Maxwell"
   repository: "https://github.com/Horace-Maxwell/UI-Studio"
 ---
@@ -44,6 +44,8 @@ Knowledge, searched rather than read in full:
 - **Design systems:** `uie systems`, `uie systems show <id>`, `uie systems start <id>`: 21 major systems (Apple, Google, Microsoft, IBM, Adobe, GitHub, Salesforce, Shopify, Atlassian, Vercel, GOV.UK, the US government, the NHS, Australia's agriculture department, Radix, Ant Design, TDesign, Arco, Semi, HarmonyOS, WeChat), with their principles, published tokens, conventions and the closest look and kit.
 - **Looks:** ten curated looks in ui-build's [catalogue](../ui-build/looks/README.md), written into a project with `uie look <id>`.
 - **Components and elements:** `uie kits search <words>`: 1,288 libraries, effects, working parts, templates, icons, illustrations and design systems; `uie look <id> --kit <kit>` writes a look as the theme of sixteen component libraries; `uie kits preview` lets the owner choose a look and a kit side by side.
+
+**Without a shell.** Where the host has the UI-Studio tools instead of a command line, the same knowledge comes from them: `search_design_laws` and `get_design_law` for `uie laws`; `list_design_systems` and `get_design_system` for `uie systems`; `search_ui_resources` for `uie kits search`; `list_looks_and_kits`, `create_look_theme` and `theme_from_design_md` for `uie look`; `check_color_contrast` for one colour pair; `scan_ui_source` for a static scan of one file. None of them renders a page: say which checks did not run, and never report a page as passing the browser checks.
 
 ## 3. Choosing a system, a look and a kit
 
