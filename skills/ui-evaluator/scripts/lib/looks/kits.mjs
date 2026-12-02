@@ -4,7 +4,7 @@
 // (SLP-31, SLP-39). Every adapter lists the pairs it maps (text on its ground, button text on the button), and
 // tests/core/kits.test.mjs checks that each pair still reaches 4.5:1 in every look.
 import { lookRoles } from './generate.mjs';
-import { parseColor, toHex } from '../util/color.mjs';
+import { parseColor, toHex, toOklab, oklabToLinearSrgb } from '../util/color.mjs';
 
 const CJK_SANS = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC"';
 const quote = (f) => (/^(system-ui|-apple-system|serif|sans-serif|monospace)$/.test(f) ? f : `"${f}"`);
@@ -33,6 +33,15 @@ export function lookTheme(look) {
   };
 }
 
+/** a mixed into b by t (0..1) in OKLab, as hex: for libraries that want a list of shades rather than color-mix(). */
+function mixHex(a, b, t) {
+  const A = toOklab(parseColor(a));
+  const B = toOklab(parseColor(b));
+  const lin = oklabToLinearSrgb(A.map((v, i) => v + (B[i] - v) * t));
+  const enc = (x) => (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055);
+  const [r, g, bb] = lin.map((x) => Math.min(1, Math.max(0, enc(x))));
+  return toHex({ r, g, b: bb });
+}
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ');
 const block = (selector, vars) => `${selector} {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}`;
 const fontNote = (t) => (t.gf ? `Fonts: <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${t.gf}&display=swap"> in <head>.` : 'Fonts: the platform face; nothing to load.');
@@ -304,6 +313,88 @@ export const KITS = [
       });
     },
   },
+  {
+    id: 'arco', name: 'Arco Design', stack: ['React', 'Vue'], ext: 'css',
+    how: 'Load after the Arco stylesheet (@arco-design/web-react or web-vue dist/css/arco.css). Arco reads its brand colours as r, g, b triplets.',
+    pairs: [['--color-text-1', '--color-bg-1'], ['--color-text-2', '--color-bg-2'], ['--arco-on-primary', '--primary-6']],
+    render(t) {
+      const { H } = t;
+      const vars = {
+        'color-scheme': t.dark ? 'dark' : 'light',
+        '--primary-1': rgb(mixHex(H.primary, H.surface, 0.88)), '--primary-2': rgb(mixHex(H.primary, H.surface, 0.75)), '--primary-3': rgb(mixHex(H.primary, H.surface, 0.55)),
+        '--primary-4': rgb(mixHex(H.primary, H.surface, 0.35)), '--primary-5': rgb(H['primary-hover']), '--primary-6': rgb(H.primary), '--primary-7': rgb(H['primary-hover']),
+        '--link-6': rgb(H.primary), '--danger-6': rgb(H.error), '--success-6': rgb(H.success), '--warning-6': rgb(H.warning),
+        '--danger-1': rgb(mixHex(H.error, H.surface, 0.88)), '--success-1': rgb(mixHex(H.success, H.surface, 0.88)), '--warning-1': rgb(mixHex(H.warning, H.surface, 0.88)),
+        '--color-text-1': H['on-surface'], '--color-text-2': H['on-surface-variant'], '--color-text-3': H['on-surface-variant'], '--color-text-4': H['on-surface-variant'],
+        '--color-bg-1': H.surface, '--color-bg-2': H['surface-container'], '--color-bg-3': H['surface-container'], '--color-bg-4': H['surface-container-high'], '--color-bg-5': H['surface-container-high'], '--color-bg-white': H.surface,
+        '--color-border-1': H['outline-variant'], '--color-border-2': H.outline, '--color-border-3': H.outline, '--color-border-4': H['on-surface-variant'],
+        '--color-fill-1': H['surface-container'], '--color-fill-2': H['surface-container-high'], '--color-fill-3': H['surface-container-high'], '--color-fill-4': H['outline-variant'],
+        '--border-radius-small': `${t.radius.sm}px`, '--border-radius-medium': `${t.radius.md}px`, '--border-radius-large': `${t.radius.lg}px`,
+        '--arco-on-primary': H['on-primary'],
+      };
+      return `${header(t, this, this.how)}${block("body, body[arco-theme='dark']", vars)}\nbody { font-family: ${t.text}; }\n${block('body .arco-btn-primary:not(.arco-btn-disabled)', { color: 'var(--arco-on-primary)' })}\n`;
+    },
+  },
+  {
+    id: 'semi', name: 'Semi Design', stack: ['React'], ext: 'css',
+    how: 'Load after @douyinfe/semi-ui/dist/css/semi.css (or the theme package your build uses).',
+    pairs: [['--semi-color-text-0', '--semi-color-bg-0'], ['--semi-color-text-2', '--semi-color-bg-1'], ['--semi-look-on-primary', '--semi-color-primary']],
+    render(t) {
+      const { H } = t;
+      const vars = {
+        'color-scheme': t.dark ? 'dark' : 'light',
+        '--semi-color-primary': H.primary, '--semi-color-primary-hover': H['primary-hover'], '--semi-color-primary-active': H['primary-hover'],
+        '--semi-color-primary-light-default': mixHex(H.primary, H.surface, 0.88), '--semi-color-primary-light-hover': mixHex(H.primary, H.surface, 0.8), '--semi-color-primary-light-active': mixHex(H.primary, H.surface, 0.7),
+        '--semi-look-on-primary': H['on-primary'], '--semi-color-focus-border': H.focus, '--semi-color-link': H.primary,
+        '--semi-color-danger': H.error, '--semi-color-success': H.success, '--semi-color-warning': H.warning, '--semi-color-info': H.info,
+        '--semi-color-text-0': H['on-surface'], '--semi-color-text-1': H['on-surface'], '--semi-color-text-2': H['on-surface-variant'], '--semi-color-text-3': H['on-surface-variant'],
+        '--semi-color-bg-0': H.surface, '--semi-color-bg-1': H.surface, '--semi-color-bg-2': H['surface-container'], '--semi-color-bg-3': H['surface-container'], '--semi-color-bg-4': H['surface-container-high'],
+        '--semi-color-fill-0': H['surface-container'], '--semi-color-fill-1': H['surface-container-high'], '--semi-color-fill-2': H['outline-variant'],
+        '--semi-color-border': H['outline-variant'], '--semi-color-nav-bg': H.surface, '--semi-color-tertiary': H['on-surface-variant'],
+        '--semi-border-radius-small': `${t.radius.sm}px`, '--semi-border-radius-medium': `${t.radius.md}px`, '--semi-border-radius-large': `${t.radius.lg}px`,
+      };
+      return `${header(t, this, this.how)}${block('body, body[theme-mode="dark"]', vars)}\n:is(body, [class^="semi-"], [class*=" semi-"]) { font-family: ${t.text}; }\n${block('body .semi-button-primary:not(.semi-button-light):not(.semi-button-borderless):not(.semi-button-outline):not(.semi-button-disabled)', { color: 'var(--semi-look-on-primary)' })}\n`;
+    },
+  },
+  {
+    id: 'antd-mobile', name: 'Ant Design Mobile 5', stack: ['React', 'mobile'], ext: 'css',
+    how: 'Load after the app imports antd-mobile; the library reads these variables on :root.',
+    pairs: [['--adm-color-text', '--adm-color-background'], ['--adm-color-text-secondary', '--adm-color-box'], ['--adm-color-text-light-solid', '--adm-color-primary']],
+    render(t) {
+      const { R } = t;
+      const vars = {
+        'color-scheme': t.dark ? 'dark' : 'light',
+        '--adm-color-primary': R.primary, '--adm-color-success': R.success, '--adm-color-warning': R.warning, '--adm-color-danger': R.error,
+        '--adm-color-text': R['on-surface'], '--adm-color-text-secondary': R['on-surface-variant'], '--adm-color-weak': R['on-surface-variant'], '--adm-color-light': R['on-surface-variant'],
+        '--adm-color-border': R['outline-variant'], '--adm-color-box': R['surface-container'], '--adm-color-background': R.surface, '--adm-color-highlight': R.error,
+        '--adm-color-text-light-solid': R['on-primary'], '--adm-color-fill-content': R['surface-container'],
+        '--adm-font-family': t.text, '--adm-radius-s': `${t.radius.sm}px`, '--adm-radius-m': `${t.radius.md}px`, '--adm-radius-l': `${t.radius.lg}px`,
+        '--adm-font-size-main': t.care ? '17px' : '15px',
+      };
+      return `${header(t, this, this.how)}${block(':root, :root[data-prefers-color-scheme]', vars)}\n`;
+    },
+  },
+  {
+    id: 'mantine', name: 'Mantine 7', stack: ['React'], ext: 'json',
+    how: 'createTheme(theme) with this object (drop the _ keys) in <MantineProvider theme={theme} defaultColorScheme as _colorScheme says>.',
+    pairs: [['_check.text', '_check.body'], ['black', 'white'], ['_check.onPrimary', 'colors.look.6']],
+    render(t) {
+      const { H } = t;
+      const toward = t.dark ? H['on-surface'] : H.surface;
+      const away = t.dark ? H.surface : H['on-surface'];
+      const shades = [0.9, 0.8, 0.65, 0.5, 0.35, 0.18].map((k) => mixHex(H.primary, toward, k));
+      shades.push(H.primary, H['primary-hover'], mixHex(H['primary-hover'], away, 0.2), mixHex(H['primary-hover'], away, 0.4));
+      return jsonOut(t, this, this.how, {
+        _colorScheme: t.dark ? 'dark' : 'light',
+        _check: { text: H['on-surface'], body: H.surface, onPrimary: H['on-primary'] },
+        primaryColor: 'look', primaryShade: { light: 6, dark: 6 }, autoContrast: true, luminanceThreshold: 0.45,
+        colors: { look: shades },
+        white: t.dark ? H['on-surface'] : H.surface, black: t.dark ? H.surface : H['on-surface'],
+        fontFamily: t.text, headings: { fontFamily: t.display }, defaultRadius: t.radius.sm,
+        radius: { xs: `${t.radius.sm}px`, sm: `${t.radius.sm}px`, md: `${t.radius.md}px`, lg: `${t.radius.lg}px`, xl: `${t.radius.lg}px` },
+      });
+    },
+  },
 ];
 
 export const KIT_IDS = KITS.map((k) => k.id);
@@ -320,5 +411,7 @@ export function kitTheme(kitId, look) {
 export function themeValue(kit, text, name) {
   if (kit.ext === 'json') return name.split('.').reduce((o, k) => (o == null ? o : o[k]), JSON.parse(text));
   const m = text.match(new RegExp(`(?:^|[\\s;{])${name.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}:\\s*([^;\\n]+);`));
-  return m ? m[1].trim() : undefined;
+  if (!m) return undefined;
+  const v = m[1].trim();
+  return /^\d+,\s*\d+,\s*\d+$/.test(v) ? `rgb(${v})` : v.startsWith('var(') ? themeValue(kit, text, v.slice(4, -1)) : v;
 }

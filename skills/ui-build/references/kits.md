@@ -18,10 +18,10 @@ It writes `look.<kit>.css` or `.json` next to `look.css` with the look's colours
 | `pico`, `bootstrap` | HTML | a static page that wants ready widgets without a build step |
 | `tailwind`, `daisyui` | Tailwind | a Tailwind project; daisyUI for ready component classes |
 | `shadcn` | React, Tailwind | a React or Next project: the default there |
-| `mui` | React | an app already on Material UI |
-| `antd`, `tdesign` | React, Vue | Chinese admin and back-office tools; TDesign also mini programs |
+| `mui`, `mantine` | React | an app already on Material UI or Mantine |
+| `antd`, `tdesign`, `arco`, `semi` | React, Vue | Chinese admin and back-office tools; TDesign also mini programs |
 | `element-plus`, `naive-ui` | Vue | Vue admin tools |
-| `vant` | Vue | Chinese mobile pages and WeChat H5 |
+| `vant`, `antd-mobile` | Vue, React | Chinese mobile pages and WeChat H5 |
 | `nuxt-ui` | Nuxt | a Nuxt project |
 
 For a library not listed, map the roles of `look.css` by hand (surface, ink, ink-2, line, primary and on-primary, focus, the status pairs) and check every text pair at 4.5:1.
