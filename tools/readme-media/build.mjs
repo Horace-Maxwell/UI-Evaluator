@@ -72,6 +72,11 @@ const page = (zh, css, body) => `<!doctype html><html><head><meta charset="utf-8
 const fileUrl = (p) => pathToFileURL(p).href;
 
 // ---------------------------------------------------------------- banner and social preview
+// The mark: the plugin icon (tools/openai-plugin/assets), drawn inline; on a dark banner with the dark icon's rim.
+function markSvg(dark) {
+  const file = path.join(ROOT, 'tools/openai-plugin/assets', dark ? 'icon-dark.svg' : 'icon.svg');
+  return fs.readFileSync(file, 'utf8').replace('<svg ', '<svg class="mark" aria-hidden="true" ').replace(/<title>[^<]*<\/title>\s*/, '');
+}
 function banner(lang, social = false, dark = false) {
   const zh = lang === 'zh';
   // The dark banner is the same sheet in the README's dark theme (GitHub shows it through <picture>).
@@ -87,7 +92,8 @@ function banner(lang, social = false, dark = false) {
 ${darkVars}
 #frame { height:${social ? 440 : 320}px; }
 .inner { position:absolute; left:0; right:0; top:${social ? 60 : 0}px; height:320px; }
-.word { position:absolute; left:52px; top:58px; font-family:"Avenir Next Condensed","Avenir Next",sans-serif; font-weight:700; font-size:98px; line-height:1; letter-spacing:-1.5px; }
+.mark { position:absolute; left:52px; top:56px; width:92px; height:92px; }
+.word { position:absolute; left:162px; top:62px; font-family:"Avenir Next Condensed","Avenir Next",sans-serif; font-weight:700; font-size:86px; line-height:1; letter-spacing:-1.2px; }
 .tag { position:absolute; left:56px; top:178px; font-size:22px; line-height:1.35; color:var(--ink); font-weight:500; }
 .zh .tag { font-size:21px; line-height:1.5; }
 .spec { position:absolute; left:56px; bottom:38px; font-size:12px; color:var(--ink2); }
@@ -101,7 +107,7 @@ ${darkVars}
 .rows { position:relative; }
 .lvl { position:absolute; left:calc(100% + 22px); width:7px; border:1.5px solid var(--red); border-left:0; }
 .lvl span { position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:12px; color:var(--red); font-weight:700; font-family:"SF Mono",Menlo,monospace; }
-`, `<div class="inner"><div class="word">UI-Studio</div>
+`, `<div class="inner">${markSvg(dark)}<div class="word">UI-Studio</div>
 <div class="tag">${tagline}</div>
 <div class="spec mono">${spec}</div>
 <div class="card"><h2>${zh ? '门禁' : 'Gates'}</h2><div class="rows">${rows}</div></div></div>`);
