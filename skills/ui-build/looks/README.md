@@ -25,6 +25,10 @@ Two looks can be equally right. Then pick the one whose display face suits the s
 
 **Colour makes two pages in one look different.** `uie look <id> --accent <colour>` regenerates a look around the owner's brand colour, or a colour from the subject (jade for a tea house, the team kit, a shop's painted front), and keeps every pair accessible. A very light colour (a pale yellow) becomes a darker shade of the same hue for buttons and links, because white text must read on it; use the light colour itself for a band or an illustration.
 
+## Defaults to steer away from
+
+Generated pages fall into a few looks whatever the subject [IMP-012]: a cream ground with a high-contrast serif and a terracotta accent (near `#D97757`, Claude's own colour); near-black with one acid accent; broadsheet hairlines and dense columns; identical rounded cards with one soft shadow; and template chrome (tracked capital labels above headings, meta strings joined with dots, an arrow after link text, one italic or coloured word in a headline, 01/02/03 on things that are not steps). warm-craft, product-dark and editorial sit near the first three: when you choose one, take the accent from the subject, never terracotta, and let the subject's object carry the page. Any of these is right when the brief asks for it.
+
 ## Making a look specific
 
 Every look needs the subject's own material to stop it reading as a template. Before you build, write down:
@@ -50,7 +54,7 @@ Every look needs the subject's own material to stop it reading as a template. Be
 **Mood:** considered and confident, a magazine page. **Faces:** Instrument Serif (display, regular and italic only) and Inter; Chinese pages Noto Serif SC. **Colour:** off-white, near-black ink, one deep oxblood accent used sparingly.
 
 **Signature moves**
-- Very large display type with tight leading; an italic word for emphasis where the content has one.
+- Very large display type with tight leading, the whole line in one style.
 - Hairline rules above each section heading; generous margins; images given full width or a strict grid.
 - Captions and small metadata in the text face, never in tracked capitals.
 - Numbered lists only where order matters.

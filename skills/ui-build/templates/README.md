@@ -8,13 +8,13 @@ Open [index.html](index.html) in a browser to see them; `?look=<id>` previews an
 
 | Template | The job (page-types.md) | Start from it for | What it already does |
 |---|---|---|---|
-| [landing.html](landing.html) | Persuade | a small business, a class, an event, a place | split first screen with a drawn object and the deciding facts; offers as cards; steps; included and not; practical details with visible placeholders; the action again on an inverse band |
-| [booking.html](booking.html) | Complete | booking a slot, an appointment, a ticket, a table | step 1 of 3 with progress; real options with their detail, a full one disabled; details with `autocomplete`; check your answers with Change links; a reference and what happens next |
-| [signup.html](signup.html) | Complete | sign-up, enquiry, application, waiting list | one column; error summary and messages beside each field; choice cards; a counted text box; consent never preselected; an honest confirmation |
-| [dashboard.html](dashboard.html) | Operate | a list or queue people work through, an admin page | the one question as the heading; numbers with thresholds; filter, search, sort; add; mark done with Undo; empty and no-match states; saved in the browser with a CSV download; compact two-line rows on phones |
-| [catalogue.html](catalogue.html) | Read | a price list, a service menu, a product range | sticky section links; names and prices aligned with notes; a terms box; two columns at 1280 and in print |
-| [article.html](article.html) | Read | a guide, a help page, a notice, news | breadcrumb; reading measure with contents beside it at 1100 px; a figure, a table, steps and a warning; a clear next step |
-| [pricing.html](pricing.html) | Persuade | plans, memberships, packages | three plans at most, the suggested one saying who it suits; monthly or yearly; a comparison table; the questions people ask before paying |
+| [landing.html](landing.html) | Persuade | a small business, a class, an event, a place | split first screen with a drawn object and the deciding facts; offers; steps; practical details; the action again at the end |
+| [booking.html](booking.html) | Complete | booking a slot, an appointment, a ticket, a table | three steps with progress; options with their detail; check your answers; a reference and what happens next |
+| [signup.html](signup.html) | Complete | sign-up, enquiry, application, waiting list | error summary and messages by each field; choice cards; consent never preselected; an honest confirmation |
+| [dashboard.html](dashboard.html) | Operate | a list or queue people work through, an admin page | numbers with thresholds; filter, search, sort; add; Undo; empty states; browser storage and CSV; two-line rows on phones |
+| [catalogue.html](catalogue.html) | Read | a price list, a service menu, a product range | section links; names and prices aligned; two columns at 1280 and in print |
+| [article.html](article.html) | Read | a guide, a help page, a notice, news | reading measure with contents beside it; figure, table, steps, warning; a next step |
+| [pricing.html](pricing.html) | Persuade | plans, memberships, packages | three plans, the suggested one saying who it suits; monthly or yearly; comparison; questions before paying |
 
 A page that mixes jobs takes each part from its template: a landing page with a booking form uses landing.html above and booking.html's form below.
 

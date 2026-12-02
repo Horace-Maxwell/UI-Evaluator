@@ -2,9 +2,15 @@
 // A blind judging page for a person: every ready pair of a round, its two pages labelled X and Y at random (seeded,
 // separately from the comparators' A and B), and three questions per pair.
 //   node tools/bench/judge-page.mjs <round-dir> --seed <n> [--lang zh|en] [--title <text>] [--titles <file.json>]
+//        [--judge <id>]
 // Writes <round>/judge.html (one self-contained file, screenshots inline) and <round>/judge-key.json. The page holds no
 // key: the person copies a line of X/Y answers, and record-round.mjs reads it with judge-key.json. --titles maps an eval
 // folder name to the heading shown for its pairs (default: the eval's name).
+// With --judge (the protocol from 2026-12-01, EVID-011 to EVID-014): one page per judge, judge-<id>.html and
+// judge-key-<id>.json, with that judge's own order of pairs and own X and Y; the rubric at the top; the primary question
+// "which would you deliver to the client?" without a tie, the two others with one, and a one-line reason per pair.
+// --assets writes the screenshots beside the page (judge-<id>-img/) instead of inline, for hosts with a per-file size
+// limit; the page then needs that folder next to it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { evalOfDir, loadEvals, parseArgs, readJson, rng, shuffle, usage, writeJson } from './lib.mjs';
@@ -38,6 +44,10 @@ const TEXT = {
     done: '已生成。',
     close: '关闭',
     zoomAlt: '放大的截图',
+    rubric: '设想你是工作室负责人，要从两版里挑一版交给这位客户。请看：层级（第一眼看到什么、对不对）、字体、配色、完成度和细节、是否贴合需求（有没有呈现这个题材自己的真实信息和事物）。',
+    questionsV2: { deliver: ['你会把哪一版交付给客户？（必选一版）', '会交付'], more_beautiful: ['哪个更美？', '更美'], less_generic: ['哪个更不像模板、更不像 AI 做的？', '更不像模板'] },
+    reason: '理由：一句话说说为什么这样选（建议填写）',
+    reasonPrefix: '理由：',
   },
   en: {
     lang: 'en',
@@ -67,6 +77,10 @@ const TEXT = {
     done: 'Done.',
     close: 'Close',
     zoomAlt: 'Enlarged screenshot',
+    rubric: 'Imagine you lead the studio and must choose which of the two versions goes to this client. Weigh the hierarchy (what you see first, and whether it should be), the type, the colour, the finish and detail, and the fit to the brief (does it show this subject\'s real information and things).',
+    questionsV2: { deliver: ['Which would you deliver to the client? (choose one)', 'would deliver'], more_beautiful: ['Which is more beautiful?', 'more beautiful'], less_generic: ['Which looks less like a template, or like AI made it?', 'less template-like'] },
+    reason: 'Reason: one line on why you chose as you did (please fill in)',
+    reasonPrefix: 'reason: ',
   },
 };
 
@@ -111,6 +125,7 @@ dialog img { display:block; max-width:96vw; height:auto; }
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const dataUrl = (file) => `data:image/png;base64,${fs.readFileSync(file).toString('base64')}`;
+let assetCount = 0;
 
 const { pos, opts } = parseArgs(process.argv.slice(2));
 const round = pos[0] && path.resolve(pos[0]);
@@ -118,6 +133,20 @@ if (!round || opts.seed === undefined || opts.seed === true || !fs.existsSync(pa
   usage('usage: node tools/bench/judge-page.mjs <round-dir> --seed <n> [--lang zh|en] [--title <text>] [--titles <file.json>]   (run make-pairs.mjs first)', opts.help);
 }
 const t = TEXT[opts.lang === 'en' ? 'en' : 'zh'];
+const judge = typeof opts.judge === 'string' ? opts.judge : null;
+const assetDir = opts.assets ? `judge-${judge || 'all'}-img` : null;
+if (assetDir) { fs.rmSync(path.join(round, assetDir), { recursive: true, force: true }); fs.mkdirSync(path.join(round, assetDir)); }
+// The image source: inline, or a copy beside the page under a neutral numbered name (nothing in it names a configuration).
+const imgSrc = (file) => {
+  if (!assetDir) return dataUrl(file);
+  assetCount += 1;
+  const name = `${String(assetCount).padStart(3, '0')}.png`;
+  fs.copyFileSync(file, path.join(round, assetDir, name));
+  return `${assetDir}/${name}`;
+};
+if (judge && !/^[a-z0-9-]+$/i.test(judge)) usage('--judge takes letters, digits and hyphens');
+const QS = judge ? t.questionsV2 : t.questions;
+const FORCED = judge ? ['deliver'] : [];
 const title = typeof opts.title === 'string' ? opts.title : t.title;
 const titles = typeof opts.titles === 'string' ? readJson(opts.titles) : {};
 const random = rng(Number(opts.seed));
@@ -131,26 +160,27 @@ const sections = pairs.map((p, i) => {
   key[pid] = { eval: p.eval, run: p.pair, X, Y };
   const sites = Object.entries({ X, Y }).map(([label, config]) => {
     const screens = path.join(round, p.eval, config, `run-${p.pair}`, 'screens');
-    const shot = (w, cls, caption, word) => `<figure${cls}><figcaption>${caption}</figcaption><button class="shot" type="button" aria-label="${esc(t.zoom(label, word))}"><img src="${dataUrl(path.join(screens, `root_default_${w}-light-audit.png`))}" alt="${esc(t.alt(label, word))}"></button></figure>`;
+    const shot = (w, cls, caption, word) => `<figure${cls}><figcaption>${caption}</figcaption><button class="shot" type="button" aria-label="${esc(t.zoom(label, word))}"><img src="${imgSrc(path.join(screens, `root_default_${w}-light-audit.png`))}" alt="${esc(t.alt(label, word))}"></button></figure>`;
     return `<article class="site"><h3>${t.site(label)}</h3><div class="shots">${shot(375, '', t.narrow, t.phone)}${shot(1280, ' class="wide"', t.wide, t.desktop)}</div></article>`;
   }).join('');
-  const question = (q) => `<fieldset><legend>${t.questions[q][0]}</legend><div class="choices">${[['X', t.site('X')], ['Y', t.site('Y')], ['tie', t.tie]].map(([v, label]) => `<label><input type="radio" name="${pid}-${q}" value="${v}"> ${label}</label>`).join('')}</div></fieldset>`;
+  const question = (q) => `<fieldset><legend>${QS[q][0]}</legend><div class="choices">${[['X', t.site('X')], ['Y', t.site('Y')], ...(FORCED.includes(q) ? [] : [['tie', t.tie]])].map(([v, label]) => `<label><input type="radio" name="${pid}-${q}" value="${v}"> ${label}</label>`).join('')}</div></fieldset>`;
   return `<section class="pair" id="${pid}"><h2>${esc(t.group(i + 1, titles[p.eval] || e?.name || p.eval))}</h2>
 <details><summary>${t.request}</summary><p class="req">${esc(e?.prompt || '')}</p></details>
 <div class="sites">${sites}</div>
-<div class="questions">${Object.keys(t.questions).map(question).join('')}
-<label class="note">${t.note}<textarea name="${pid}-note" rows="2"></textarea></label></div></section>`;
+<div class="questions">${Object.keys(QS).map(question).join('')}
+<label class="note">${judge ? t.reason : t.note}<textarea name="${pid}-note" rows="2"></textarea></label></div></section>`;
 });
 // What the page needs to build the line: pair ids, their eval and run (not secret), and the words. No configurations.
 const meta = Object.fromEntries(Object.entries(key).map(([pid, k], i) => [pid, { name: t.groupName(i + 1), short: k.eval.replace(/^eval-\d+-build-/, ''), run: k.run }]));
-const words = { title, questions: Object.fromEntries(Object.entries(t.questions).map(([q, [, short]]) => [q, short])), tie: t.tie, sep: t.sep, notePrefix: t.notePrefix };
+const words = { title: judge ? `${title} · ${judge}` : title, questions: Object.fromEntries(Object.entries(QS).map(([q, [, short]]) => [q, short])), tie: t.tie, sep: t.sep, notePrefix: judge ? t.reasonPrefix : t.notePrefix };
 const html = `<!doctype html>
 <html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
+<title>${esc(judge ? `${title} · ${judge}` : title)}</title>
 <style>${CSS}</style></head>
 <body><main>
 <h1>${esc(t.heading(title, pairs.length))}</h1>
 <p class="lede">${t.lede}</p>
+${judge ? `<p class="lede"><strong>${esc(t.rubric)}</strong></p>` : ''}
 ${sections.join('\n')}
 <button class="btn" id="go" type="button">${t.go}</button>
 <p id="msg" role="status"></p>
@@ -189,6 +219,9 @@ document.getElementById('go').addEventListener('click', () => {
 </script>
 </body></html>
 `;
-fs.writeFileSync(path.join(round, 'judge.html'), html);
-writeJson(path.join(round, 'judge-key.json'), key);
-console.log(`${pairs.length} pair(s); ${path.join(round, 'judge.html')} (${Math.round(html.length / 1024)} KB) and judge-key.json`);
+const pageFile = judge ? `judge-${judge}.html` : 'judge.html';
+const keyFile = judge ? `judge-key-${judge}.json` : 'judge-key.json';
+if (judge) key._meta = { version: 2, judge, seed: Number(opts.seed), lang: t.lang, questions: Object.keys(QS) };
+fs.writeFileSync(path.join(round, pageFile), html);
+writeJson(path.join(round, keyFile), key);
+console.log(`${pairs.length} pair(s); ${path.join(round, pageFile)} (${Math.round(html.length / 1024)} KB) and ${keyFile}`);

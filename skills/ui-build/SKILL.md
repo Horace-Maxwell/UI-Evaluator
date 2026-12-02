@@ -15,18 +15,9 @@ Build the page a client would be glad to pay for: it looks finished, it is clear
 
 For one page, the steps below are the whole process. For a product with several screens or flows (a booking system, a member area, an app), run the stages in [references/process.md](references/process.md) (discover, define, structure, wireframe, visual design, prototype, validate, deliver); the steps below are how each screen is built inside them.
 
-## Contents
-
-- [The tool](#the-tool)
-- [The steps](#the-steps)
-- [The finish checklist](#the-finish-checklist)
-- [Honesty: never invent](#honesty-never-invent)
-- [The floor](#the-floor)
-- [Files](#files)
-
 ## The tool
 
-The `uie` command ships with the ui-evaluator skill, which sits next to this one: run it as `node <skills folder>/ui-evaluator/scripts/uie.mjs`. Below, `uie` means that command.
+The `uie` command ships with the ui-evaluator skill, which sits next to this one: run it as `node <skills folder>/ui-evaluator/scripts/uie.mjs`, from the project's own folder. Below, `uie` means that command.
 
 - `uie shoot <page.html | folder | url>` takes a full-page and a first-screen still at 375 and 1280 px and reports a page wider than the screen, console errors, failed requests and fonts that did not load. Exit 2 means something to read.
 - `uie doctor` says whether the browser runtime is installed. If it is not, ask the owner before `uie doctor --install` (about 110 MB). Without it, take screenshots with any browser tool you have, and say that the floor check did not run.
@@ -49,7 +40,9 @@ When the owner can choose and the brief leaves the look open, you may build the 
 
 Write the look into the project with `uie look <id>`: it writes `look.css` and `DESIGN.md`. Give it the owner's brand colour with `--accent`, or a colour from the subject (a tea house's jade, a club's kit colour), so that two products in the same look do not look alike; `--ground-hue` sets the temperature of the grounds and `--care` the larger type for older readers. The colours are solved again, so they still pass. Then fill the DESIGN.md placeholders: the name, a one-sentence description, an overview paragraph about this product, and one sentence on why the look fits.
 
-Done when: DESIGN.md names the look and says why it fits this subject.
+Before any code, add a short plan to DESIGN.md: the one thing a visitor will remember (spend the page's boldness there and keep the rest quiet), the first screen as an ASCII sketch at 1280 and 375 px, and where the accent goes. Then ask of each part: would I produce this for any similar page? Change the part that would, and note what changed. The defaults generated pages fall into are listed in [looks/README.md](looks/README.md#defaults-to-steer-away-from).
+
+Done when: DESIGN.md names the look, says why it fits this subject, and holds the plan.
 
 ### 3. Draft the page fast
 
@@ -57,7 +50,7 @@ Done when: DESIGN.md names the look and says why it fits this subject.
 2. Start from the closest page in [templates/](templates/README.md) (landing, booking, sign-up, dashboard, price list, article, plans): each is accessible, works on a phone and has its states and behaviour built in. Copy it with `prototype.js`, keep its structure and attributes, and replace every line of its sample. Without a close template, start from the base classes.
 3. Link `assets/base.css` (copy it into the project), then `look.css`, then the page's own stylesheet. Add the look's font link from [references/fonts.md](references/fonts.md). Plain HTML and CSS unless the project already has a framework or the brief needs behaviour; a form posts to a named setting or shows what happens next, and a server is added only when the brief or the project needs one.
 4. Structure the page for its job using [references/page-types.md](references/page-types.md): a page that persuades, a form people must complete, a tool people operate, a page people read. Then read only the modules this page needs, at most three: [forms.md](references/forms.md) for a form, [tools.md](references/tools.md) for a tool or dashboard, [chinese.md](references/chinese.md) for a Chinese page, older visitors or WeChat, [craft.md](references/craft.md) for images, speed and motion.
-5. Write the real content from the facts: real names, times, prices, places, steps. Never invent a missing fact. Write around it where the page can do without it; show a placeholder (`<span class="placeholder">电话：待店主提供</span>`) only where visitors need that fact, such as how to contact or find the place, and keep placeholders out of the first screen and off the main action. List every missing fact in your reply.
+5. Write the real content from the facts: real names, times, prices, places, steps. Never invent a missing fact. Write around it where the page can do without it, and leave out optional extras the brief does not give (Wi-Fi, a photo gallery, opening hours on a menu). Show a placeholder (`<span class="placeholder">电话：待店主提供</span>`) only where visitors need that fact to act, such as how to contact or find the place, and keep placeholders out of the first screen and off the main action. List every missing fact in your reply.
 6. Put the subject's real thing in the first screen: a photograph the owner supplied, the timetable itself, the price list, or a drawn object from the subject's world (a bread tag tied with string, a seed packet, a pottery glaze tile, a tram route line), drawn in inline SVG in the look's colours. Every section shows something real; an icon in a tile is not content.
 7. Use the base classes: `band` sections in two or three grounds (`band--alt`, `band--accent`, `band--inverse`), `container`, `split`, `grid`, `stack`, `cluster`, `card` for objects only, `facts`, `list-divided`, `steps`, `stats`, `chips`, `price-list`, `review-list`, `btn`, `field`, `choice`, `error-summary`. One icon family, drawn inline: Lucide (ISC) by default.
 
@@ -72,7 +65,7 @@ Run `uie shoot <page>`. Open the four stills and look at them the way the client
 1. Before a round, copy the page's files to `.ui-evaluator/best/` if this version is the best so far. Keep a short log in `.ui-evaluator/polish.md`: for each round, the gap, the fix, and whether the stills got better or worse; read it before choosing the next fix, so you never undo an earlier one.
 2. Fix the single biggest gap, and only what that fix needs. Typical first fixes: the first screen does not show the subject; the type is too timid (display larger, tighter, the look's display face); the 1280 layout is one narrow column with empty sides; sections all look the same; a control looks like the browser default.
 3. Run `uie shoot` again and compare with the previous stills. If the page got worse, or fixing one area broke another, restore `.ui-evaluator/best/` and try a different fix.
-4. Stop when the checklist passes or after three rounds. Keep the best version, not the last one.
+4. Stop when the checklist passes or after three rounds. In the last round take one thing away: the decoration that serves the brief least. Keep the best version, not the last one.
 
 ### 6. The floor
 
@@ -100,6 +93,7 @@ A page passes when a client glancing at it would believe a good studio made it f
 8. **The details are finished**: aligned edges, one radius family, spacing from the scale, no single word alone on a heading's last line, nothing clipped or overlapping.
 9. **Depth and imagery fit the look**: something to look at beyond text; shadows only where the look uses them.
 10. **Nothing is invented**, and every placeholder is visible as one.
+11. **The words do their job**: each button says what happens, an action keeps its name through the flow ("Book" leads to "Booked"), errors say what to do, sentence case; no meta strings joined with dots, no arrow appended to links.
 
 ## Honesty: never invent
 
@@ -136,16 +130,4 @@ uie lint
 
 ## Files
 
-| File | Read it |
-|---|---|
-| [looks/README.md](looks/README.md) | in step 2: the ten looks, what each fits, its signature moves |
-| `looks/<id>.css`, `looks/<id>.DESIGN.md` | in steps 2 and 3: the chosen look's tokens and design file |
-| [assets/base.css](assets/base.css) | in step 3: the classes the page is built from |
-| [references/laws.md](references/laws.md) | in step 3, once: the design laws as page actions and checks |
-| [templates/README.md](templates/README.md) | in step 3: which template to start from and how to adapt it |
-| [references/page-types.md](references/page-types.md) | in step 3: how to structure each kind of page |
-| [references/process.md](references/process.md) | for a product with several screens or flows: the stages from discovery to hand-over |
-| [references/fonts.md](references/fonts.md) | in step 3: font links, Chinese fonts and licences |
-| [forms.md](references/forms.md), [tools.md](references/tools.md), [chinese.md](references/chinese.md), [craft.md](references/craft.md) | in step 3, only those the page needs |
-| [references/critic.md](references/critic.md) | never yourself: it is the brief for the subagent in step 7 |
-| [assets/PRODUCT.md](assets/PRODUCT.md) | in step 1: the facts file |
+Each file is linked from the step that needs it. [references/critic.md](references/critic.md) is the brief for the subagent in step 7; do not read it yourself.

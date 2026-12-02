@@ -73,6 +73,17 @@ test('the verdict line is unblinded with the page key, notes included', () => {
   assert.throws(() => parseVerdictLine('x | p1(a#1) 更美=X；更不像模板=X', key), /better_overall/);
 });
 
+test('a per-judge key (2026-12-01 protocol) asks for the delivery question and reads the reason', () => {
+  const key = { _meta: { version: 2, judge: 'j1', questions: ['deliver', 'more_beautiful', 'less_generic'] }, p1: { eval: 'eval-22-build-en-x', run: 1, X: 'without_skill', Y: 'with_skill' } };
+  const [v] = parseVerdictLine('Blind · j1 | p1(en-x#1) would deliver=Y; more beautiful=About the same; less template-like=X; reason: clearer timetable', key);
+  assert.deepEqual(v, { pid: 'p1', eval: 'eval-22-build-en-x', run: 1, deliver: 'with_skill', more_beautiful: 'tie', less_generic: 'without_skill', note: 'clearer timetable' });
+  const [z] = parseVerdictLine('页面盲评 · j1 | p1(en-x#1) 会交付=X；更美=Y；更不像模板=差不多；理由：字更大', key);
+  assert.equal(z.deliver, 'without_skill');
+  assert.equal(z.note, '字更大');
+  assert.throws(() => parseVerdictLine('x | p1(en-x#1) more beautiful=X; less template-like=X', key), /deliver/);
+  assert.throws(() => parseVerdictLine('x | _meta(en-x#1) would deliver=X; more beautiful=X; less template-like=X', key), /no pair/);
+});
+
 test('variety: shingles keep order and ends, Jaccard compares them', () => {
   assert.deepEqual([...shingles(['header', 'h1', 'footer'])].sort(), ['^ header', 'footer', 'footer $', 'h1', 'h1 footer', 'header', 'header h1'].sort());
   assert.equal(jaccard(new Set(), new Set()), 1);

@@ -1,12 +1,12 @@
 # The full design process
 
-For one page, the steps in SKILL.md are the process. For a product with several screens or flows (a booking system, a member area, an app), run these stages; each ends with a file the next stage builds on, and the owner sees the result of each stage before the next if they are there to answer. The stages follow the Double Diamond (discover, define, develop, deliver) and the way product teams at large companies work, compressed for an agent.
+For a product with several screens or flows, run these stages (the Double Diamond, as product teams work it, compressed for an agent). Each ends with a file the next builds on; show the owner each result if they can answer.
 
 ## 1. Discover: what is true now
 
 - **Who and why:** the people who will use it, what they come to do, where and on what device, what they use today and what goes wrong with it. From the brief, the owner's materials and any feedback; never invented personas.
 - **Constraints:** budget, platform, existing brand and design system, legal and accessibility needs, content that exists.
-- **Reference:** two or three products the audience already uses for similar jobs, for their conventions (people expect a product to work like the others they use), not to copy their look.
+- **Reference:** two or three products the audience already uses for similar jobs, for their conventions, not their look.
 - **Output:** `PRODUCT.md` (facts labelled confirmed or inferred, top tasks, surfaces), and the questions only the owner can answer.
 
 ## 2. Define: what the product must do

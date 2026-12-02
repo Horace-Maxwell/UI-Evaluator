@@ -1,6 +1,6 @@
 # Design laws and principles
 
-The laws and principles that decide whether a page is easy to use, turned into what to do on the page and how to see it on the stills. Read this once per project, before drafting. The grade says how far to trust each one [HCI-074]: **A** a quantitative law replicated many times in HCI, **B** a reliable effect whose transfer to interfaces is plausible, **C** contested, **D** a maxim. Build on A and B; treat C and D as reminders, never as reasons to override a person's evidence. The audit skill's `heuristics.md` holds the full evidence.
+What decides whether a page is easy to use, as things to do on the page and to see on the stills. The grade says how far to trust each [HCI-074]: **A** a law replicated many times in HCI, **B** a reliable effect that plausibly transfers to interfaces, **C** contested, **D** a maxim. Build on A and B; C and D are reminders, never reasons to override a person's evidence.
 
 ## How people find and press things
 

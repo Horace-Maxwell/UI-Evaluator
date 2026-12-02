@@ -10,6 +10,8 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const SKILL_DIR = path.join(ROOT, 'skills/ui-evaluator');
 export const CONFIGS = ['with_skill', 'without_skill'];
 export const QUESTIONS = ['more_beautiful', 'less_generic', 'better_overall'];
+// The judging page from 2026-12-01 on (EVID-011): the primary question is forced, the two others allow a tie.
+export const QUESTIONS_V2 = ['deliver', 'more_beautiful', 'less_generic'];
 
 export function readJson(file, fallback) {
   try {
@@ -175,9 +177,9 @@ export function scoreOf(grading, kind = 'output') {
 }
 
 // The judging page's answer words, in both of its languages.
-const QUESTION_WORDS = { 更美: 'more_beautiful', 更不像模板: 'less_generic', 会发布: 'better_overall', 'more beautiful': 'more_beautiful', 'less template-like': 'less_generic', 'would publish': 'better_overall' };
+const QUESTION_WORDS = { 更美: 'more_beautiful', 更不像模板: 'less_generic', 会发布: 'better_overall', 会交付: 'deliver', 'more beautiful': 'more_beautiful', 'less template-like': 'less_generic', 'would publish': 'better_overall', 'would deliver': 'deliver' };
 const ANSWER_WORDS = { 技能版: 'with_skill', 基线: 'without_skill', 差不多: 'tie', skill: 'with_skill', baseline: 'without_skill', tie: 'tie', 'About the same': 'tie', X: 'X', Y: 'Y' };
-const NOTE = /[；;]\s*(?:意见：|note:\s*)([\s\S]*)$/;
+const NOTE = /[；;]\s*(?:意见：|理由：|note:\s*|reason:\s*)([\s\S]*)$/;
 
 /**
  * Read the line the judging page gives the person to copy, e.g.
@@ -185,13 +187,13 @@ const NOTE = /[；;]\s*(?:意见：|note:\s*)([\s\S]*)$/;
  * and return one verdict per pair, with X and Y unblinded and the pair mapped to eval and run through the page's key.
  * Lines from earlier pages that named the configurations themselves (技能版, 基线) are read as well.
  */
-export function parseVerdictLine(line, key) {
+export function parseVerdictLine(line, key, questions = key?._meta?.questions || QUESTIONS) {
   const out = [];
   for (const part of String(line).split('|').map((s) => s.trim())) {
     const m = /^(p\d+)\([^)]*\)\s+([\s\S]+)$/.exec(part);
     if (!m) continue;
     const [, pid, body] = m;
-    if (!key[pid]) throw new Error(`${pid} is not in the judging page's key`);
+    if (!key[pid] || pid === '_meta') throw new Error(`${pid} is not in the judging page's key`);
     const note = (NOTE.exec(body) || [])[1];
     const answers = body.replace(NOTE, '').split(/[；;]/).map((s) => s.trim()).filter(Boolean);
     const v = { pid, eval: key[pid].eval, run: key[pid].run };
@@ -201,7 +203,7 @@ export function parseVerdictLine(line, key) {
       const word = ANSWER_WORDS[ans];
       v[QUESTION_WORDS[q]] = word === 'X' || word === 'Y' ? key[pid][word] : word;
     }
-    for (const q of QUESTIONS) if (!v[q]) throw new Error(`${pid} has no answer for ${q}`);
+    for (const q of questions) if (!v[q]) throw new Error(`${pid} has no answer for ${q}`);
     if (note) v.note = note.trim();
     out.push(v);
   }
