@@ -48,6 +48,20 @@ const themeFile = obj({
 const lawBrief = (e) => ({ id: e.id, name: e.name, aka: e.aka || [], family: e.family, grade: e.grade, statement: e.statement, do: e.do });
 const lawBriefSchema = obj({ id: str(''), name: str(''), aka: arr(str(''), ''), family: str(''), grade: str(''), statement: str(''), do: str('') }, ['id', 'name', 'aka', 'family', 'grade', 'statement', 'do']);
 
+const STOP = new Set('a an the of on in at to for and or with by from about how what which when where why should does do is are be can my our your this that these those it its page screen app website site ui design'.split(' '));
+const stem = (x) => (x.length > 4 && x.endsWith('ies') ? `${x.slice(0, -3)}y` : x.length > 4 && x.endsWith('es') && !x.endsWith('ses') ? x.slice(0, -2) : x.length > 3 && x.endsWith('s') && !x.endsWith('ss') ? x.slice(0, -1) : x);
+const lawHay = (e) => norm([e.id, e.name, ...(e.aka || []), e.family, e.statement, e.do, e.check, e.misuse].join(' '));
+// A word found in few entries says more than one found in many (inverse document frequency).
+const startsWord = (hay, k) => new RegExp(`(^|[^a-z0-9])${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(hay);
+const rarity = (k) => Math.log((LAWS.laws.length + 1) / (LAWS.laws.filter((e) => startsWord(lawHay(e), k)).length + 1));
+function partialScore(e, keys, weight) {
+  const name = norm([e.id, e.name, ...(e.aka || [])].join(' '));
+  const hay = lawHay(e);
+  let s = 0;
+  for (const k of keys) if (startsWord(hay, k)) s += weight.get(k) * (startsWord(name, k) ? 3 : 1);
+  return s ? s + ({ A: 0.4, B: 0.3, C: 0.1, D: 0 }[e.grade] || 0) / 10 : 0;
+}
+
 function findLaw(q) {
   const n = norm(q);
   const L = LAWS.laws;
@@ -87,20 +101,30 @@ export const TOOLS = [
   {
     name: 'search_design_laws',
     title: 'Search design laws',
-    description: `Search UI-Studio's catalogue of ${LAWS.laws.length} design laws, principles and heuristics (Fitts's law, Hick's law, Gestalt grouping, memory limits, Nielsen's heuristics, Norman's principles and more). Each result has an evidence grade (A replicated HCI law or normative standard, B reliable effect, C contested, D rule of thumb), a one-line statement and what to do on a page. Use it when someone asks which principle applies to a design question, or wants the reasoning behind a layout choice. Matches every word of the query against names, aliases and text; with an empty query and a family or grade, lists that whole group. Use get_design_law for one entry in full.`,
+    description: `Search UI-Studio's catalogue of ${LAWS.laws.length} design laws, principles and heuristics (Fitts's law, Hick's law, Gestalt grouping, memory limits, Nielsen's heuristics, Norman's principles and more). Each result has an evidence grade (A replicated HCI law or normative standard, B reliable effect, C contested, D rule of thumb), a one-line statement and what to do on a page. Use it when someone asks which principle applies to a design question, or wants the reasoning behind a layout choice. Entries holding every word of the query (in names, aliases and text) come first; when none holds them all, entries holding the most of them are returned with a note. With an empty query and a family or grade, lists that whole group. Use get_design_law for one entry in full.`,
     inputSchema: obj({
       query: str('Words to look for, in English, such as "target size" or "choice overload"; may be empty when a family or grade is given', { maxLength: 200 }),
       family: str('Only this family', { enum: LAWS.families }),
       grade: str('Only this evidence grade', { enum: ['A', 'B', 'C', 'D'] }),
       limit: { type: 'integer', description: 'Most results to return (default 10)', minimum: 1, maximum: 30 },
     }, ['query']),
-    outputSchema: obj({ total: { type: 'integer', description: 'How many entries matched' }, results: arr(lawBriefSchema, 'The best matches first') }, ['total', 'results']),
+    outputSchema: obj({ total: { type: 'integer', description: 'How many entries matched' }, results: arr(lawBriefSchema, 'The best matches first'), note: str('Present when no entry matched every word') }, ['total', 'results']),
     run({ query, family, grade, limit = 10 }) {
       const w = words(query);
       if (!w.length && !family && !grade) throw new ToolError('Give a query, a family or a grade.');
       const order = { A: 0, B: 1, C: 2, D: 3 };
-      const hits = LAWS.laws.filter((e) => (!family || e.family === family) && (!grade || e.grade === grade)).map((e) => ({ e, s: w.length ? lawScore(e, w) : 4 - (order[e.grade] ?? 4) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s);
-      return { total: hits.length, results: hits.slice(0, limit).map((h) => lawBrief(h.e)) };
+      const pool = LAWS.laws.filter((e) => (!family || e.family === family) && (!grade || e.grade === grade));
+      let hits = pool.map((e) => ({ e, s: w.length ? lawScore(e, w) : 4 - (order[e.grade] ?? 4) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s);
+      if (hits.length || !w.length) return { total: hits.length, results: hits.slice(0, limit).map((h) => lawBrief(h.e)) };
+      // No entry holds every word: rank by how many of the meaningful words each entry holds.
+      const keys = [...new Set(w.filter((x) => !STOP.has(x)).map(stem))];
+      const weight = new Map(keys.map((k) => [k, rarity(k)]));
+      hits = pool.map((e) => ({ e, s: partialScore(e, keys, weight) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s);
+      return {
+        total: hits.length,
+        results: hits.slice(0, limit).map((h) => lawBrief(h.e)),
+        ...(hits.length ? { note: 'No entry matched every word; these match some of them, the most matched first.' } : {}),
+      };
     },
   },
   {

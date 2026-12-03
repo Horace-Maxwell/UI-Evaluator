@@ -89,6 +89,11 @@ function validateOutput(schema, value, where = 'out') {
 test('the results are the knowledge and measurements themselves', async () => {
   const motor = (await call('search_design_laws', { query: '', family: 'motor', limit: 30 })).structuredContent;
   assert.ok(motor.total > 0 && motor.results.every((r) => r.family === 'motor'), 'an empty query with a family lists the family');
+  const phrase = (await call('search_design_laws', { query: 'Pay now button size placement mobile checkout' })).structuredContent;
+  assert.ok(phrase.total > 0 && phrase.note, 'a natural phrase no entry holds in full still returns the closest entries, with a note');
+  assert.equal(phrase.results[0].id, 'rule-target-size', 'the entry holding the rarest words ranks first');
+  const exact = (await call('search_design_laws', { query: 'target size' })).structuredContent;
+  assert.ok(exact.total > 0 && !exact.note, 'an all-words match carries no note');
   const laws = (await call('search_design_laws', { query: 'target size' })).structuredContent;
   assert.ok(laws.results.some((r) => r.id === 'rule-target-size'));
   const sys = (await call('get_design_system', { system: 'material 3' })).structuredContent;

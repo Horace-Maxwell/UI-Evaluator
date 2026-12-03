@@ -9,6 +9,7 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 ### The UI-Studio tools as a remote MCP server (ADR-046)
 
 - `mcp-server/`: ten read-only tools for hosts without a shell, such as ChatGPT: `search_design_laws`, `get_design_law`, `list_design_systems`, `get_design_system`, `search_ui_resources`, `list_looks_and_kits`, `create_look_theme`, `theme_from_design_md`, `check_color_contrast` and `scan_ui_source`. Stateless Streamable HTTP, no dependencies, no account, no request log; Host and Origin checked; a health check and the plugin directory's domain-verification file. A Dockerfile and `mcp-server/deploy/` run it behind a Cloudflare tunnel.
+- `search_design_laws` lists a whole family or grade when the query is empty. When no entry holds every word of a natural phrase, it returns the entries holding the rarest of those words, with a note, instead of nothing.
 - The ui-studio skill names the tool for each `uie` command, for hosts that have the tools instead of a command line, and says that none of them renders a page.
 - `tests/core/mcp-server.test.mjs`: the transport, the descriptors, every tool against its own output schema, and invalid arguments that never echo the value.
 
