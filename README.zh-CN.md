@@ -6,10 +6,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-zh-dark.png">
-  <img src="docs/assets/banner-zh.png" width="880" alt="UI-Studio：按可核查的规则，做网页、审网页、修网页：WCAG 2.2 AA 无障碍、内容不编造、没有千篇一律的 AI 味。右侧卡片列出八道门禁：G0 证据、G1 功能、G2 无障碍、G3 工艺底线、G4 无 AI 痕迹构成 L1；加上 G5 可用性和 G6 设计评审为 L2；G7 真实用户对应 L4。">
+  <img src="docs/assets/banner-zh.png" width="880" alt="UI-Studio：从调研到交付的完整界面设计流程，检查结果都能核对：WCAG 2.2 AA 无障碍、内容不编造、没有千篇一律的 AI 味。右侧卡片列出八道门禁：G0 证据、G1 功能、G2 无障碍、G3 工艺底线、G4 无 AI 痕迹构成 L1；加上 G5 可用性和 G6 设计评审为 L2；G7 真实用户对应 L4。">
 </picture>
 
-### 让编程 agent 在真实浏览器里，按可核查的规则做网页、审网页、修网页。
+### 给编程 agent 的完整界面设计流程：从调研、设计到构建、审查和修复，检查结果都能核对。
 
 [![自动检查](https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/UI-Studio/checks.yml?branch=main&style=for-the-badge&label=checks)](https://github.com/Horace-Maxwell/UI-Studio/actions/workflows/checks.yml)
 [![许可：Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-191714?style=for-the-badge)](LICENSE)
@@ -31,7 +31,7 @@
 
 让编程智能体做一个网页，几分钟就能拿到。可惜做出来的常常是同一个页面：标题上方一行字距拉开的大写小标签，标题后半句换成强调色，一排图标卡片，再加一个没人核对过的地址。
 
-**UI-Studio** 是一个 Agent Skill，也是一个 Claude Code 插件。它给智能体的是一套方法，而不只是“审美”：从产品本身出发，而不是从默认值出发；在真实浏览器里检查渲染出来的页面；由从没看过构建者思路的评审来判断设计；一次只修一个经过验证的问题；报告里的每句话都不超过证据能支持的范围。
+**UI-Studio** 是一个 Agent Skill，也是一个 Claude Code 插件。它给智能体的是一套方法，而不只是“审美”：从产品本身出发，而不是从默认值出发；在真实浏览器里检查渲染出来的页面；由从没看过构建者思路的评审来判断设计；一次只修一个经过验证的问题；报告里的每句话都不超过证据能支持的范围。它覆盖从调研、设计到构建、审查和修复的完整流程，可以取用 10 套精选外观、16 套组件库主题、89 条设计定律和 21 个设计体系。
 
 ## 快速上手
 

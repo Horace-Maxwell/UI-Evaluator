@@ -86,8 +86,8 @@ function banner(lang, social = false, dark = false) {
   let rows = gates.map((name, i) => `<div class="row"><span class="mono gid">G${i}</span><span class="gname">${name}</span>${i <= 4 ? tick : '<span class="box"></span>'}</div>`).join('');
   // Brackets: G0–G4 make L1, G5–G6 add L2, G7 gives L4 (L3 is a person's confirmation, not a gate).
   rows += [[3, 114, 'L1'], [123, 42, 'L2'], [171, 18, 'L4']].map(([t, h, lab]) => `<div class="lvl" style="top:${t}px;height:${h}px"><span>${lab}</span></div>`).join('');
-  const tagline = zh ? '按可核查的规则，<br>做网页、审网页、修网页。' : 'Build, review and fix web pages<br>against rules you can check.';
-  const spec = zh ? 'WCAG 2.2 AA · 内容不编造 · 没有千篇一律的 AI 味' : 'WCAG 2.2 AA · no made-up content · no generic AI look';
+  const tagline = zh ? '从调研到交付的<br>完整界面设计流程。' : 'The whole UI and UX process<br>for coding agents.';
+  const spec = zh ? 'WCAG 2.2 AA · 内容不编造 · 没有千篇一律的 AI 味' : 'WCAG 2.2 AA · honest content · no generic AI look';
   return page(zh, `
 ${darkVars}
 #frame { height:${social ? 440 : 320}px; }

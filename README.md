@@ -6,10 +6,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-en-dark.png">
-  <img src="docs/assets/banner-en.png" width="880" alt="UI-Studio. Build, review and fix web pages against rules you can check: WCAG 2.2 AA, no made-up content, no generic AI look. A card lists the eight gates: G0 evidence, G1 function, G2 accessibility, G3 craft floor and G4 no AI tells make level L1; G5 usability and G6 design panel add L2; G7 real users gives L4.">
+  <img src="docs/assets/banner-en.png" width="880" alt="UI-Studio. The whole UI and UX process for coding agents, with checks you can verify: WCAG 2.2 AA, honest content, no generic AI look. A card lists the eight gates: G0 evidence, G1 function, G2 accessibility, G3 craft floor and G4 no AI tells make level L1; G5 usability and G6 design panel add L2; G7 real users gives L4.">
 </picture>
 
-### Your coding agent builds, reviews and fixes web pages in a real browser, against rules you can check.
+### The whole UI and UX process for coding agents, from research and design to build, audit and fix, with checks you can verify.
 
 [![Checks](https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/UI-Studio/checks.yml?branch=main&style=for-the-badge&label=checks)](https://github.com/Horace-Maxwell/UI-Studio/actions/workflows/checks.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-191714?style=for-the-badge)](LICENSE)
@@ -31,7 +31,7 @@
 
 Ask a coding agent for a web page and you get one in minutes. Too often it is the same page: a tracked-caps label over the headline, half the headline in the accent colour, a row of icon cards, and an address nobody checked.
 
-**UI-Studio** is an Agent Skill and Claude Code plugin that gives the agent a method instead of taste alone. It starts from the product, not from defaults. It checks the rendered page in a real browser. Critics who never saw the builder's reasoning judge the design. It fixes one verified problem at a time, and its report claims no more than the evidence shows.
+**UI-Studio** is an Agent Skill and Claude Code plugin that gives the agent a method instead of taste alone. It starts from the product, not from defaults. It checks the rendered page in a real browser. Critics who never saw the builder's reasoning judge the design. It fixes one verified problem at a time, and its report claims no more than the evidence shows. It covers the whole process, from research and design to build, audit and fix, with ten curated looks, 16 component-library themes, 89 design laws and 21 design systems to draw on.
 
 ## Quick start
 

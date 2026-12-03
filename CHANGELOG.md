@@ -4,6 +4,10 @@ All notable changes are recorded here. The project follows [Semantic Versioning]
 
 ## Unreleased
 
+- **The first screen says what UI-Studio became in 4.0.0:** "the whole UI and UX process for coding agents, from research and design to build, audit and fix, with checks you can verify", in the README subtitle and introduction (English and Chinese), the banners, the social preview image and the live site. It matches the repository's About.
+- **A11Y-18 compares link names within one language.** The 3.2.4 check of consistent identification compared the same link across every audited page, so a bilingual site failed G2 for naming its privacy link "Privacy" on the English page and "隐私" on the Chinese one. It now compares pages that declare the same primary language; a renamed link within one language still fails (`tests/browser/cross-page-drift.test.mjs`, fixture `tests/fixtures/browser/bilingual/`).
+- **The privacy, terms and support pages pass the skill's own audit**, as the two demo pages do, in light and dark at 320, 375 and 1280 px: Chinese words in English lines carry their language, Chinese headings keep zero tracking and a taller line height, the table of tool inputs can be reached by keyboard, and the support link stays in the footer on every page.
+
 ## 4.1.0 — 2026-12-02
 
 ### The UI-Studio tools as a remote MCP server (ADR-046)

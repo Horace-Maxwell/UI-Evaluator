@@ -31,7 +31,7 @@ const PAGES = {
     title: 'Terms of use · UI-Studio',
     h1: ['Terms of use', '使用条款'],
     sections: [
-      [['The software', '软件'], [`UI-Studio is published by ${PUBLISHER} under the Apache License 2.0 (<a href="${REPO}/blob/main/LICENSE">LICENSE</a>). You may use, copy and change it under that licence. Third-party sources it draws on are listed in <a href="${REPO}/blob/main/NOTICE.md">NOTICE.md</a>.`, `UI-Studio 由 ${PUBLISHER} 以 Apache License 2.0 发布（<a href="${REPO}/blob/main/LICENSE">LICENSE</a>），你可以按该许可使用、复制和修改。所借鉴的第三方来源列在 <a href="${REPO}/blob/main/NOTICE.md">NOTICE.md</a>。`]],
+      [['The software', '软件'], [`UI-Studio is published by ${PUBLISHER} under the Apache License 2.0 (<a href="${REPO}/blob/main/LICENSE">LICENSE</a>). You may use, copy and change it under that licence. Third-party sources it draws on are listed in <a href="${REPO}/blob/main/NOTICE.md">NOTICE.md</a>.`, `UI-Studio 由 ${PUBLISHER} 以 <span lang="en">Apache License 2.0</span> 发布（<a href="${REPO}/blob/main/LICENSE">LICENSE</a>），你可以按该许可使用、复制和修改。所借鉴的第三方来源列在 <a href="${REPO}/blob/main/NOTICE.md">NOTICE.md</a>。`]],
       [['No warranty', '不提供担保'], ['UI-Studio is provided as is, without warranty of any kind. Its checks report what they measured; they do not certify that a page is accessible, legal or fit for a purpose. You remain responsible for what you build and ship.', 'UI-Studio 按“现状”提供，不作任何担保。它的检查只报告实际测到的结果，不证明页面无障碍、合法或适合某种用途。你对自己构建和发布的内容负责。']],
       [['Names and design systems', '名称与设计体系'], ['Names of companies, products and design systems mentioned by UI-Studio belong to their owners and are used to describe them. UI-Studio summarises their public guidance in its own words and never asks you to copy a company\'s logo, product names, photographs or unlicensed fonts.', 'UI-Studio 提到的公司、产品和设计体系名称归各自所有者，仅用于描述。UI-Studio 用自己的话概括它们公开的规范，从不要求你使用他人的标志、产品名、照片或未获授权的字体。']],
       [['Changes and contact', '变更与联系'], [`These terms are effective from ${EFFECTIVE}. Questions: <a href="${REPO}/issues">GitHub Issues</a>.`, `本条款自 ${EFFECTIVE} 起生效。有疑问请在 <a href="${REPO}/issues">GitHub Issues</a> 提出。`]],
@@ -58,7 +58,7 @@ function toolTable() {
   return `<section>
 <h2>Tool inputs <span lang="zh-CN">工具输入一览</span></h2>
 <p>Every field the tools service can receive. <span lang="zh-CN">工具服务可能收到的全部字段。</span></p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tool inputs"><table>
 <thead><tr><th scope="col">Tool</th><th scope="col">Fields</th></tr></thead>
 <tbody>
 ${rows}
@@ -86,10 +86,10 @@ export function legalPages() {
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="bar"><nav aria-label="Site"><a class="home" href="./">UI-Studio</a><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="support.html">Support</a></li></ul></nav></header>
+<header class="bar"><nav aria-label="Site"><a class="home" href="./">UI-Studio</a><ul><li><a href="zh/" lang="zh-CN" hreflang="zh-CN">中文</a></li></ul></nav></header>
 <main id="main">
 <h1>${esc(p.h1[0])} <span lang="zh-CN">${esc(p.h1[1])}</span></h1>
-<p>Publisher 发布者: ${esc(PUBLISHER)} · Effective 生效日期: ${EFFECTIVE}</p>
+<p>Publisher <span lang="zh-CN">发布者</span>: ${esc(PUBLISHER)} · Effective <span lang="zh-CN">生效日期</span>: ${EFFECTIVE}</p>
 ${body}
 </main>
 <footer><div class="inner"><p>UI-Studio · Apache-2.0 · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a></p></div></footer>

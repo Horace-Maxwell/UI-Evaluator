@@ -1,6 +1,7 @@
 // cross-page — A11Y-18 across the in-scope routes (WCAG 3.2.3, 3.2.4, 3.2.6; TOOL-41):
 //   3.2.3  each navigation landmark repeated on several routes keeps its links in the same relative order;
-//   3.2.4  the same link in the same place of the repeated chrome (banner, navigation, footer) keeps its name;
+//   3.2.4  the same link in the same place of the repeated chrome (banner, navigation, footer) keeps its name on
+//          pages of one language (a translation names its links in its own language);
 //   3.2.6  help mechanisms (contact, chat, FAQ, help) keep their region and their relative order.
 // Also SLP-45, cross-page system drift (soft tell [CRAFT-030]): a route whose dominant text family, or (with three
 // or more routes) whose dominant control radius, differs from the rest of the site and from DESIGN.md.
@@ -83,7 +84,9 @@ function collect(helpSource) {
     const r = Math.round(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0);
     radii[r] = (radii[r] || 0) + 1;
   }
-  return { navs, chrome, help, system: { families, chars, radii } };
+  // The page's primary language: 3.2.4 compares names within one language, since a translation names links in its own.
+  const lang = (document.documentElement.getAttribute('lang') || '').trim().toLowerCase().split('-')[0];
+  return { navs, chrome, help, lang, system: { families, chars, radii } };
 }
 
 const dominant = (counts) => Object.entries(counts || {}).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
@@ -185,16 +188,17 @@ export async function run(ctx) {
       }));
     }
   }
-  // 3.2.4 — the same link in the same place keeps its name across pages.
+  // 3.2.4 — the same link in the same place keeps its name across pages of one language.
   const chromeRef = new Map();
   for (const p of pages) {
     const counts = new Map();
     for (const c of p.chrome) counts.set(c.key, (counts.get(c.key) || 0) + 1);
     for (const c of p.chrome) {
       if (counts.get(c.key) > 1 || !c.name) continue;
-      const ref = chromeRef.get(c.key);
+      const refKey = `${p.lang || ''}|${c.key}`;
+      const ref = chromeRef.get(refKey);
       if (!ref) {
-        chromeRef.set(c.key, { ps: p.ps, item: c });
+        chromeRef.set(refKey, { ps: p.ps, item: c });
         continue;
       }
       if (comparableName(ref.item.name) === comparableName(c.name)) continue;
